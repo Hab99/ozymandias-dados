@@ -1,0 +1,14 @@
+# Ambiente Python local
+.venv/
+__pycache__/
+*.pyc
+
+# Estado local do Databricks Asset Bundles (guarda caminhos do workspace e o e-mail do usuario)
+.databricks/
+
+# Configuracao de editor
+.vscode/
+
+# Segredos
+.env
+.env.*

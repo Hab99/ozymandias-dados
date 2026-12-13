@@ -1,0 +1,13 @@
+# Dashboard AI/BI "Diretoria de Operações": quanto tempo cada fase leva, onde os projetos travam e quanto retrabalho existe.
+#
+# dataset_catalog/dataset_schema: as consultas usam so o nome da tabela (FROM projetos_detalhados), e o
+# catalogo e o schema vem daqui. O mesmo JSON serve dev e prod.
+
+resources:
+  dashboards:
+    diretoria_operacoes:
+      display_name: "Diretoria de Operações"
+      file_path: ../src/dashboards/diretoria_operacoes.lvdash.json
+      warehouse_id: ${var.warehouse_id}
+      dataset_catalog: ${var.catalog}
+      dataset_schema: gold

@@ -1,0 +1,601 @@
+id_projeto,data_solicitacao,id_cliente,id_servico,titulo,canal_origem,complexidade,valor_proposta_centavos,numero_revisoes,estado_atual,motivo_encerramento,updated_at
+prj_764d7e7c8e49,2024-01-30T18:58:17-03:00,cus_a8f8e01eaee8,srv_c2baf0e02179,Conciliação de planilhas - Cerrado Logística,site,media,490000,0,entregue,,2024-03-02T11:54:23-03:00
+prj_c0539b74fa00,2024-02-01T13:34:20-03:00,cus_911b23c97589,srv_4d560a3df4e7,Robô de cadastro em sistema legado web - Jequitibá Contabilidade,indicacao,alta,1120000,1,entregue,,2024-03-26T11:45:37-03:00
+prj_966d27353495,2024-02-08T09:50:07-03:00,cus_d2762f5968fe,srv_51beb80eb7e6,Coleta documental em lote em tribunais - Jequitibá Logística,indicacao,alta,1960000,0,entregue,,2024-04-18T19:53:55-03:00
+prj_afd58fe765c6,2024-02-08T10:55:20-03:00,cus_a8f8e01eaee8,srv_3de2885951b1,Fluxo no Power Automate - Cerrado Logística,indicacao,baixa,310000,0,entregue,,2024-03-04T13:46:14-03:00
+prj_9e4c24ddb864,2024-02-23T18:07:34-03:00,cus_a8f8e01eaee8,srv_3de2885951b1,Fluxo no Power Automate - Cerrado Logística,indicacao,baixa,350000,0,entregue,,2024-03-28T07:41:49-03:00
+prj_da6415b5c2a0,2024-03-02T12:56:04-03:00,cus_a8f8e01eaee8,srv_3de2885951b1,Fluxo no Power Automate - Cerrado Logística,indicacao,baixa,310000,0,entregue,,2024-03-22T22:04:43-03:00
+prj_fc257ff18fb3,2024-03-23T21:36:05-03:00,cus_a8f8e01eaee8,srv_5716dc2e343a,Leitura de documentos com OCR - Cerrado Logística,site,baixa,740000,0,entregue,,2024-05-14T23:05:25-03:00
+prj_9ab9ae1b1d93,2024-03-30T09:38:23-03:00,cus_f1eccf8e0d99,srv_67f5ae02af5b,Robô para terminal mainframe via Citrix - Serra Azul Indústria,site,alta,2770000,0,entregue,,2024-05-22T15:42:55-03:00
+prj_0c7031eb9f85,2024-03-31T22:40:16-03:00,cus_8fa04d3a5837,srv_500e15c0b89b,Integração entre sistemas via API - Boreal Saúde,indicacao,media,900000,0,encerrado,optou_por_concorrente,2024-04-04T09:37:25-03:00
+prj_fcd771500462,2024-04-08T15:12:00-03:00,cus_a8f8e01eaee8,srv_2877f5d90f56,Robô para aplicação desktop Windows - Cerrado Logística,indicacao,media,1130000,0,entregue,,2024-05-23T19:11:09-03:00
+prj_7e3507dbf290,2024-04-10T21:29:22-03:00,cus_a8f8e01eaee8,srv_24108e9a3f77,Orquestrador de robôs com reprocessamento - Cerrado Logística,site,alta,3940000,1,encerrado,sem_resposta_do_cliente,2024-05-10T14:40:33-03:00
+prj_1cf98855719d,2024-04-12T11:22:06-03:00,cus_f1eccf8e0d99,srv_dd39d7936257,Monitoramento de robôs em produção - Serra Azul Indústria,linkedin,media,840000,0,entregue,,2024-05-16T21:54:17-03:00
+prj_a71785587200,2024-04-14T14:27:16-03:00,cus_a8f8e01eaee8,srv_51beb80eb7e6,Coleta documental em lote em tribunais - Cerrado Logística,linkedin,alta,2080000,1,entregue,,2024-06-24T22:42:44-03:00
+prj_b002c52e1966,2024-04-23T11:19:24-03:00,cus_cf84750c1fb4,srv_7eb162f14806,Pipeline de dados - Cerrado Advogados,indicacao,media,1740000,0,entregue,,2024-07-13T11:46:32-03:00
+prj_accc8e705663,2024-04-27T17:43:23-03:00,cus_7262f4e5ce9f,srv_3de2885951b1,Fluxo no Power Automate - Cerrado Saúde,site,baixa,360000,0,entregue,,2024-05-22T18:35:46-03:00
+prj_b281738ed7c7,2024-05-01T18:35:01-03:00,cus_7262f4e5ce9f,srv_2877f5d90f56,Robô para aplicação desktop Windows - Cerrado Saúde,linkedin,baixa,760000,2,entregue,,2024-07-05T08:22:20-03:00
+prj_45a917a0b443,2024-05-01T19:31:44-03:00,cus_c3944101594c,srv_4d560a3df4e7,Robô de cadastro em sistema legado web - Rota Contabilidade,evento,baixa,610000,0,encerrado,preco,2024-05-11T16:25:51-03:00
+prj_6e2748815772,2024-05-03T08:11:45-03:00,cus_25c656241a9a,srv_4d560a3df4e7,Robô de cadastro em sistema legado web - Vértice Crédito,indicacao,baixa,590000,0,entregue,,2024-06-15T22:23:34-03:00
+prj_b527ba0aa8df,2024-05-04T22:30:51-03:00,cus_911b23c97589,srv_7f7f6c0a07c0,Robô de extração em portal web - Jequitibá Contabilidade,indicacao,media,720000,0,entregue,,2024-06-15T07:34:15-03:00
+prj_bce8e033fb70,2024-05-11T11:27:21-03:00,cus_a8f8e01eaee8,srv_e6fdd7afdd84,API REST sob medida - Cerrado Logística,linkedin,media,1620000,0,entregue,,2024-06-28T14:43:46-03:00
+prj_05f0604a896e,2024-05-13T16:17:37-03:00,cus_a8f8e01eaee8,srv_67f5ae02af5b,Robô para terminal mainframe via Citrix - Cerrado Logística,indicacao,alta,2420000,1,entregue,,2024-07-13T20:52:48-03:00
+prj_cf08ac06b87d,2024-05-28T10:40:23-03:00,cus_a8f8e01eaee8,srv_51beb80eb7e6,Coleta documental em lote em tribunais - Cerrado Logística,indicacao,baixa,1290000,0,entregue,,2024-07-14T18:50:22-03:00
+prj_53c54448b61c,2024-06-13T16:36:50-03:00,cus_a8f8e01eaee8,srv_49e1cd138da0,Migração de planilhas para banco de dados - Cerrado Logística,indicacao,media,670000,0,entregue,,2024-07-17T10:49:24-03:00
+prj_afbffde4a022,2024-06-15T14:33:43-03:00,cus_fa3a88d1ccef,srv_500e15c0b89b,Integração entre sistemas via API - Litoral Advogados,site,baixa,770000,0,entregue,,2024-07-26T08:07:01-03:00
+prj_d355652e5ec7,2024-06-24T08:27:48-03:00,cus_fa3a88d1ccef,srv_24108e9a3f77,Orquestrador de robôs com reprocessamento - Litoral Advogados,evento,media,1970000,2,entregue,,2024-10-03T19:27:02-03:00
+prj_c9975b860ea7,2024-06-29T20:57:34-03:00,cus_0ff4cceccc6f,srv_0d18ab95668c,Portal web para clientes - Nexo Indústria,indicacao,media,2400000,1,entregue,,2024-09-04T22:18:49-03:00
+prj_b8a3f3fa7769,2024-07-04T09:45:38-03:00,cus_a9747473c5c6,srv_67f5ae02af5b,Robô para terminal mainframe via Citrix - Cerrado Logística,linkedin,alta,2300000,1,entregue,,2024-10-01T12:25:53-03:00
+prj_d27102f10a70,2024-07-06T20:16:05-03:00,cus_f1eccf8e0d99,srv_3de2885951b1,Fluxo no Power Automate - Serra Azul Indústria,site,media,450000,1,entregue,,2024-08-23T22:13:06-03:00
+prj_a54720e088be,2024-07-06T22:43:57-03:00,cus_a8f8e01eaee8,srv_3de2885951b1,Fluxo no Power Automate - Cerrado Logística,evento,media,360000,0,entregue,,2024-08-05T07:44:17-03:00
+prj_46e1ee40dc8a,2024-07-11T09:21:17-03:00,cus_a8f8e01eaee8,srv_5716dc2e343a,Leitura de documentos com OCR - Cerrado Logística,linkedin,baixa,870000,0,entregue,,2024-09-08T15:08:38-03:00
+prj_282767c0ca85,2024-07-12T09:12:09-03:00,cus_a8f8e01eaee8,srv_49e1cd138da0,Migração de planilhas para banco de dados - Cerrado Logística,site,baixa,530000,1,encerrado,sem_resposta_do_cliente,2024-08-14T11:25:02-03:00
+prj_852fe1b1b6b4,2024-07-12T11:44:52-03:00,cus_c8d383cfde0c,srv_67f5ae02af5b,Robô para terminal mainframe via Citrix - Horizonte Saúde,indicacao,media,2240000,0,entregue,,2024-09-18T09:46:46-03:00
+prj_6acac2868b1e,2024-07-17T13:34:09-03:00,cus_a8f8e01eaee8,srv_ba3df7ff43b4,Agente de IA sobre dados - Cerrado Logística,indicacao,media,1560000,0,entregue,,2024-09-18T22:45:59-03:00
+prj_0d6c659989aa,2024-07-20T12:24:12-03:00,cus_78ab1cf16e12,srv_7f7f6c0a07c0,Robô de extração em portal web - Atlas Indústria,site,alta,1070000,0,entregue,,2024-09-21T15:10:37-03:00
+prj_45fc6aff0d65,2024-07-20T17:17:40-03:00,cus_78ab1cf16e12,srv_d8e049de0217,Dashboard gerencial - Atlas Indústria,site,baixa,660000,1,entregue,,2024-09-17T18:51:54-03:00
+prj_79582b950e0d,2024-07-20T18:47:26-03:00,cus_78ab1cf16e12,srv_5716dc2e343a,Leitura de documentos com OCR - Atlas Indústria,site,alta,1660000,0,entregue,,2024-09-18T10:16:23-03:00
+prj_19f145cc0244,2024-07-20T22:46:11-03:00,cus_78ab1cf16e12,srv_51beb80eb7e6,Coleta documental em lote em tribunais - Atlas Indústria,linkedin,media,1360000,0,entregue,,2024-09-12T16:52:06-03:00
+prj_b39a442b0d92,2024-07-28T17:43:32-03:00,cus_a8f8e01eaee8,srv_d8e049de0217,Dashboard gerencial - Cerrado Logística,linkedin,baixa,550000,0,entregue,,2024-09-05T09:57:40-03:00
+prj_438bf10a1357,2024-08-03T10:12:50-03:00,cus_a8f8e01eaee8,srv_4d560a3df4e7,Robô de cadastro em sistema legado web - Cerrado Logística,site,media,690000,1,entregue,,2024-10-01T12:21:14-03:00
+prj_56ce3395e362,2024-08-05T18:56:49-03:00,cus_a8f8e01eaee8,srv_0d18ab95668c,Portal web para clientes - Cerrado Logística,linkedin,media,2000000,0,entregue,,2024-10-08T11:48:53-03:00
+prj_f76e173b0ce4,2024-08-07T12:44:45-03:00,cus_d2762f5968fe,srv_7f7f6c0a07c0,Robô de extração em portal web - Jequitibá Logística,linkedin,media,590000,0,entregue,,2024-09-09T15:05:29-03:00
+prj_06f4d1bb5d7b,2024-08-09T13:51:04-03:00,cus_31874cf2d1e5,srv_c2baf0e02179,Conciliação de planilhas - Rota Indústria,linkedin,baixa,410000,0,entregue,,2024-09-16T09:13:41-03:00
+prj_0bd515dd2175,2024-08-11T17:08:22-03:00,cus_f1eccf8e0d99,srv_24108e9a3f77,Orquestrador de robôs com reprocessamento - Serra Azul Indústria,site,baixa,1910000,1,entregue,,2024-09-30T15:58:47-03:00
+prj_a30a6658b1be,2024-08-11T19:41:11-03:00,cus_a8f8e01eaee8,srv_0d18ab95668c,Portal web para clientes - Cerrado Logística,linkedin,baixa,1580000,1,encerrado,sem_resposta_do_cliente,2024-09-05T12:17:45-03:00
+prj_82ace0dced3f,2024-08-14T16:35:31-03:00,cus_b0026583b709,srv_3de2885951b1,Fluxo no Power Automate - Aroeira Crédito,indicacao,media,430000,1,encerrado,optou_por_concorrente,2024-09-04T16:18:09-03:00
+prj_db40265ca5dd,2024-08-19T09:44:29-03:00,cus_a8f8e01eaee8,srv_dd39d7936257,Monitoramento de robôs em produção - Cerrado Logística,site,media,990000,0,entregue,,2024-09-27T15:04:24-03:00
+prj_d498736f6eb7,2024-08-19T18:24:01-03:00,cus_f50da5532735,srv_67f5ae02af5b,Robô para terminal mainframe via Citrix - Nexo Comércio,site,media,1780000,0,entregue,,2024-10-21T19:58:49-03:00
+prj_1d57e73431bf,2024-08-23T10:14:39-03:00,cus_31874cf2d1e5,srv_d8e049de0217,Dashboard gerencial - Rota Indústria,indicacao,baixa,680000,0,entregue,,2024-09-21T12:31:30-03:00
+prj_4844cc496761,2024-08-23T18:05:47-03:00,cus_a8f8e01eaee8,srv_7eb162f14806,Pipeline de dados - Cerrado Logística,indicacao,alta,2580000,0,entregue,,2024-11-15T13:44:40-03:00
+prj_ecabe1e93e90,2024-08-24T14:52:37-03:00,cus_a8f8e01eaee8,srv_7eb162f14806,Pipeline de dados - Cerrado Logística,indicacao,alta,2550000,0,entregue,,2024-11-18T19:45:04-03:00
+prj_b3d916f2d7aa,2024-08-25T17:53:40-03:00,cus_78ab1cf16e12,srv_5716dc2e343a,Leitura de documentos com OCR - Atlas Indústria,linkedin,baixa,880000,0,entregue,,2024-09-30T10:00:37-03:00
+prj_0f5bc40c5f32,2024-08-29T10:47:44-03:00,cus_a8f8e01eaee8,srv_2877f5d90f56,Robô para aplicação desktop Windows - Cerrado Logística,linkedin,media,990000,0,entregue,,2024-10-14T08:02:52-03:00
+prj_5d5ed747b83d,2024-08-29T13:58:04-03:00,cus_78ab1cf16e12,srv_2877f5d90f56,Robô para aplicação desktop Windows - Atlas Indústria,site,media,1160000,2,entregue,,2024-11-21T14:42:07-03:00
+prj_5b7117bd2442,2024-08-30T14:54:14-03:00,cus_a8f8e01eaee8,srv_e6fdd7afdd84,API REST sob medida - Cerrado Logística,linkedin,media,1580000,0,entregue,,2024-11-10T17:10:32-03:00
+prj_02fb28690df8,2024-08-31T21:35:57-03:00,cus_a8f8e01eaee8,srv_500e15c0b89b,Integração entre sistemas via API - Cerrado Logística,evento,media,940000,0,entregue,,2024-09-27T20:42:00-03:00
+prj_a7f517c4b40c,2024-09-01T08:09:43-03:00,cus_78ab1cf16e12,srv_7781321e83c5,Integração com Salesforce - Atlas Indústria,linkedin,media,1250000,1,encerrado,sem_resposta_do_cliente,2024-09-23T14:41:10-03:00
+prj_0175105a3fc1,2024-09-07T21:04:12-03:00,cus_78ab1cf16e12,srv_4d560a3df4e7,Robô de cadastro em sistema legado web - Atlas Indústria,site,media,910000,0,entregue,,2024-10-18T18:02:18-03:00
+prj_fe42db8f4e5a,2024-09-07T22:48:44-03:00,cus_a8f8e01eaee8,srv_24108e9a3f77,Orquestrador de robôs com reprocessamento - Cerrado Logística,evento,alta,3720000,0,entregue,,2024-11-10T09:23:28-03:00
+prj_3bea22db922e,2024-09-13T17:39:59-03:00,cus_911b23c97589,srv_3de2885951b1,Fluxo no Power Automate - Jequitibá Contabilidade,indicacao,baixa,360000,0,entregue,,2024-10-09T22:22:29-03:00
+prj_5397ff39de24,2024-09-16T10:20:01-03:00,cus_a8f8e01eaee8,srv_3de2885951b1,Fluxo no Power Automate - Cerrado Logística,linkedin,media,390000,0,entregue,,2024-10-20T09:53:28-03:00
+prj_622ecdaf5a07,2024-09-20T16:37:22-03:00,cus_a8f8e01eaee8,srv_49e1cd138da0,Migração de planilhas para banco de dados - Cerrado Logística,indicacao,baixa,540000,0,entregue,,2024-10-16T09:41:46-03:00
+prj_20d882e46b8d,2024-09-26T11:03:37-03:00,cus_b0026583b709,srv_7781321e83c5,Integração com Salesforce - Aroeira Crédito,site,media,1440000,1,encerrado,sem_resposta_do_cliente,2024-10-21T10:55:57-03:00
+prj_1c59b736fd56,2024-09-27T21:58:26-03:00,cus_a01814ad9247,srv_24108e9a3f77,Orquestrador de robôs com reprocessamento - Ipê Advogados,linkedin,baixa,2010000,0,entregue,,2024-11-11T14:45:02-03:00
+prj_a9f99d4f9545,2024-09-30T15:24:45-03:00,cus_eae005fd3470,srv_e6fdd7afdd84,API REST sob medida - Rota Indústria,linkedin,alta,2430000,0,entregue,,2024-12-06T22:01:46-03:00
+prj_32b8848074e8,2024-09-30T15:35:44-03:00,cus_911b23c97589,srv_7781321e83c5,Integração com Salesforce - Jequitibá Contabilidade,evento,baixa,1270000,0,entregue,,2024-11-06T13:55:54-03:00
+prj_c63ee24dd5b8,2024-10-03T15:53:14-03:00,cus_a8f8e01eaee8,srv_e6fdd7afdd84,API REST sob medida - Cerrado Logística,site,baixa,1460000,0,entregue,,2024-11-20T11:49:56-03:00
+prj_6755b2d42bfe,2024-10-04T13:24:10-03:00,cus_a8f8e01eaee8,srv_0d18ab95668c,Portal web para clientes - Cerrado Logística,evento,alta,2980000,0,entregue,,2024-12-14T08:20:14-03:00
+prj_c78ae6ce0a19,2024-10-08T08:34:38-03:00,cus_c3944101594c,srv_2877f5d90f56,Robô para aplicação desktop Windows - Rota Contabilidade,site,baixa,860000,1,entregue,,2024-11-12T20:29:02-03:00
+prj_53cef5240502,2024-10-09T15:33:00-03:00,cus_911b23c97589,srv_24108e9a3f77,Orquestrador de robôs com reprocessamento - Jequitibá Contabilidade,linkedin,media,2810000,0,encerrado,escopo,2024-10-16T19:21:45-03:00
+prj_2ab7413dc99b,2024-10-13T10:25:08-03:00,cus_7262f4e5ce9f,srv_49e1cd138da0,Migração de planilhas para banco de dados - Cerrado Saúde,indicacao,alta,1210000,0,encerrado,preco,2024-10-16T15:02:52-03:00
+prj_785f731313ae,2024-10-22T22:07:51-03:00,cus_a9747473c5c6,srv_49e1cd138da0,Migração de planilhas para banco de dados - Cerrado Logística,linkedin,media,740000,0,entregue,,2024-12-12T22:21:47-03:00
+prj_fc30c77c8f58,2024-10-25T18:27:51-03:00,cus_cf84750c1fb4,srv_5716dc2e343a,Leitura de documentos com OCR - Cerrado Advogados,linkedin,baixa,710000,0,entregue,,2024-12-09T09:24:37-03:00
+prj_0e832587315e,2024-10-27T12:41:55-03:00,cus_a8f8e01eaee8,srv_4d560a3df4e7,Robô de cadastro em sistema legado web - Cerrado Logística,linkedin,media,610000,3,encerrado,sem_resposta_do_cliente,2024-12-02T16:08:23-03:00
+prj_64b26ea8d514,2024-10-30T11:07:01-03:00,cus_a8f8e01eaee8,srv_e6fdd7afdd84,API REST sob medida - Cerrado Logística,site,media,1990000,0,encerrado,preco,2024-11-07T22:00:45-03:00
+prj_3ec2e72ac832,2024-11-01T10:23:34-03:00,cus_25c656241a9a,srv_e6fdd7afdd84,API REST sob medida - Vértice Crédito,indicacao,media,1680000,0,encerrado,prazo,2024-11-12T11:33:00-03:00
+prj_21d4a8606ae2,2024-11-05T11:46:15-03:00,cus_a8f8e01eaee8,srv_7781321e83c5,Integração com Salesforce - Cerrado Logística,site,baixa,1320000,0,entregue,,2024-12-15T22:47:33-03:00
+prj_203201a2a5ca,2024-11-05T13:15:26-03:00,cus_c3944101594c,srv_7eb162f14806,Pipeline de dados - Rota Contabilidade,indicacao,baixa,1680000,0,encerrado,prazo,2024-11-09T12:51:45-03:00
+prj_59410ea38c2b,2024-11-14T21:47:31-03:00,cus_fa3a88d1ccef,srv_ba3df7ff43b4,Agente de IA sobre dados - Litoral Advogados,evento,baixa,920000,0,entregue,,2025-01-15T16:55:57-03:00
+prj_075e502673ec,2024-11-15T17:30:12-03:00,cus_a01814ad9247,srv_d8e049de0217,Dashboard gerencial - Ipê Advogados,linkedin,media,680000,0,entregue,,2024-12-12T09:28:43-03:00
+prj_ccca1e14c3b8,2024-11-20T09:27:40-03:00,cus_a8f8e01eaee8,srv_7eb162f14806,Pipeline de dados - Cerrado Logística,indicacao,alta,2860000,2,encerrado,sem_resposta_do_cliente,2024-12-19T09:14:31-03:00
+prj_53398474edfc,2024-11-22T17:02:47-03:00,cus_6ff11137142d,srv_7f7f6c0a07c0,Robô de extração em portal web - Jequitibá Seguros,site,baixa,500000,0,entregue,,2024-12-27T18:04:07-03:00
+prj_fd9c70c32972,2024-11-24T20:04:43-03:00,cus_a8f8e01eaee8,srv_e6fdd7afdd84,API REST sob medida - Cerrado Logística,linkedin,media,1670000,1,encerrado,sem_resposta_do_cliente,2024-12-24T13:31:06-03:00
+prj_2191990c3c86,2024-11-30T18:56:14-03:00,cus_911b23c97589,srv_c2baf0e02179,Conciliação de planilhas - Jequitibá Contabilidade,linkedin,media,400000,2,entregue,,2025-01-29T18:24:44-03:00
+prj_6d2562495b6e,2024-12-02T12:51:49-03:00,cus_a01814ad9247,srv_ba3df7ff43b4,Agente de IA sobre dados - Ipê Advogados,site,media,1170000,2,entregue,,2025-02-28T13:50:24-03:00
+prj_a0b3da83f002,2024-12-06T19:37:36-03:00,cus_71308b76151a,srv_51beb80eb7e6,Coleta documental em lote em tribunais - Solaris Advogados,linkedin,media,1670000,0,entregue,,2025-01-29T16:30:00-03:00
+prj_087319420c6e,2024-12-08T13:15:30-03:00,cus_8ad3c8745efb,srv_51beb80eb7e6,Coleta documental em lote em tribunais - Farol Comércio,site,media,1490000,1,entregue,,2025-02-08T10:17:47-03:00
+prj_12d2d7e6387d,2024-12-08T14:55:12-03:00,cus_cf84750c1fb4,srv_2877f5d90f56,Robô para aplicação desktop Windows - Cerrado Advogados,linkedin,media,1180000,0,entregue,,2025-01-22T12:50:25-03:00
+prj_9e5baabf0478,2024-12-08T18:04:26-03:00,cus_8ad3c8745efb,srv_49e1cd138da0,Migração de planilhas para banco de dados - Farol Comércio,indicacao,media,780000,0,encerrado,sem_orcamento,2024-12-14T08:06:00-03:00
+prj_8374c273cc70,2024-12-10T16:49:07-03:00,cus_f64907d41a69,srv_4d560a3df4e7,Robô de cadastro em sistema legado web - Vértice Crédito,indicacao,alta,1050000,0,entregue,,2025-01-28T11:02:12-03:00
+prj_1e57072df05a,2024-12-10T17:05:51-03:00,cus_f64907d41a69,srv_c2baf0e02179,Conciliação de planilhas - Vértice Crédito,site,media,380000,0,entregue,,2025-01-23T11:13:30-03:00
+prj_8ad09042ef18,2024-12-11T10:26:04-03:00,cus_a8f8e01eaee8,srv_7781321e83c5,Integração com Salesforce - Cerrado Logística,indicacao,alta,2310000,0,entregue,,2025-02-06T16:33:02-03:00
+prj_a6e7e684e7e6,2024-12-16T09:02:09-03:00,cus_eae005fd3470,srv_0d18ab95668c,Portal web para clientes - Rota Indústria,indicacao,alta,2740000,1,encerrado,sem_resposta_do_cliente,2025-01-14T17:41:06-03:00
+prj_9bf072e7fab8,2024-12-16T19:45:29-03:00,cus_a8f8e01eaee8,srv_500e15c0b89b,Integração entre sistemas via API - Cerrado Logística,site,baixa,780000,0,entregue,,2025-01-23T13:46:04-03:00
+prj_b6f37bd40409,2024-12-20T12:18:36-03:00,cus_13af118ef4e8,srv_dd39d7936257,Monitoramento de robôs em produção - Pampa Crédito,evento,alta,1540000,0,entregue,,2025-02-06T10:54:31-03:00
+prj_57b6f1aaf206,2024-12-20T16:51:20-03:00,cus_13af118ef4e8,srv_d8e049de0217,Dashboard gerencial - Pampa Crédito,site,media,780000,1,entregue,,2025-02-12T22:46:06-03:00
+prj_485835db2e3b,2024-12-21T08:04:03-03:00,cus_911b23c97589,srv_d8e049de0217,Dashboard gerencial - Jequitibá Contabilidade,linkedin,baixa,590000,0,entregue,,2025-01-19T12:51:47-03:00
+prj_67d17836e7b4,2024-12-21T09:01:39-03:00,cus_a8f8e01eaee8,srv_5716dc2e343a,Leitura de documentos com OCR - Cerrado Logística,indicacao,alta,1510000,0,entregue,,2025-01-28T15:45:40-03:00
+prj_a19ccc9ab732,2024-12-23T09:05:15-03:00,cus_c3944101594c,srv_4d560a3df4e7,Robô de cadastro em sistema legado web - Rota Contabilidade,indicacao,alta,1200000,0,entregue,,2025-02-04T12:12:55-03:00
+prj_b17aff6de0d9,2024-12-31T17:03:09-03:00,cus_f50da5532735,srv_7f7f6c0a07c0,Robô de extração em portal web - Nexo Comércio,linkedin,baixa,460000,1,entregue,,2025-02-06T21:51:34-03:00
+prj_cf63961d041a,2025-01-08T10:17:56-03:00,cus_3580317ddeab,srv_7f7f6c0a07c0,Robô de extração em portal web - Boreal Comércio,linkedin,baixa,560000,1,entregue,,2025-02-15T18:56:49-03:00
+prj_b6315c550ca3,2025-01-08T10:33:55-03:00,cus_3580317ddeab,srv_ba3df7ff43b4,Agente de IA sobre dados - Boreal Comércio,indicacao,media,1530000,0,encerrado,preco,2025-01-12T15:30:44-03:00
+prj_685a9a7cb83f,2025-01-08T14:06:14-03:00,cus_3580317ddeab,srv_7eb162f14806,Pipeline de dados - Boreal Comércio,site,alta,2810000,0,entregue,,2025-03-29T17:33:29-03:00
+prj_c0eb88753439,2025-01-08T21:03:44-03:00,cus_3580317ddeab,srv_5716dc2e343a,Leitura de documentos com OCR - Boreal Comércio,linkedin,media,970000,0,entregue,,2025-02-09T10:30:06-03:00
+prj_468b22af9ca4,2025-01-08T21:34:27-03:00,cus_3580317ddeab,srv_500e15c0b89b,Integração entre sistemas via API - Boreal Comércio,linkedin,alta,1220000,3,entregue,,2025-04-08T11:42:35-03:00
+prj_71bfad6c0eba,2025-01-10T12:05:10-03:00,cus_cf84750c1fb4,srv_49e1cd138da0,Migração de planilhas para banco de dados - Cerrado Advogados,linkedin,media,700000,1,entregue,,2025-02-10T20:20:20-03:00
+prj_825dd0ea60c9,2025-01-15T21:14:00-03:00,cus_f1eccf8e0d99,srv_500e15c0b89b,Integração entre sistemas via API - Serra Azul Indústria,evento,media,1210000,0,encerrado,preco,2025-01-26T20:46:56-03:00
+prj_f224f64cfd11,2025-01-17T08:15:59-03:00,cus_639110db69ed,srv_67f5ae02af5b,Robô para terminal mainframe via Citrix - Farol Logística,linkedin,media,2230000,0,entregue,,2025-03-24T11:48:01-03:00
+prj_3781d306d5e0,2025-01-17T09:03:38-03:00,cus_639110db69ed,srv_2877f5d90f56,Robô para aplicação desktop Windows - Farol Logística,site,alta,1790000,0,entregue,,2025-03-27T09:26:51-03:00
+prj_22087d01f41c,2025-01-17T11:02:02-03:00,cus_508a15ccf0fa,srv_e6fdd7afdd84,API REST sob medida - Delta Contabilidade,linkedin,baixa,1410000,0,entregue,,2025-03-13T16:50:16-03:00
+prj_858fab602bbe,2025-01-17T14:39:43-03:00,cus_639110db69ed,srv_500e15c0b89b,Integração entre sistemas via API - Farol Logística,linkedin,media,1110000,0,encerrado,escopo,2025-01-27T22:02:06-03:00
+prj_fd5dda427193,2025-01-17T15:29:15-03:00,cus_639110db69ed,srv_ba3df7ff43b4,Agente de IA sobre dados - Farol Logística,indicacao,baixa,960000,0,entregue,,2025-03-05T09:38:31-03:00
+prj_203dfc74ecd0,2025-01-17T16:09:26-03:00,cus_639110db69ed,srv_7eb162f14806,Pipeline de dados - Farol Logística,site,baixa,1410000,0,entregue,,2025-02-24T11:47:27-03:00
+prj_80c8b0838faf,2025-01-17T16:15:21-03:00,cus_639110db69ed,srv_500e15c0b89b,Integração entre sistemas via API - Farol Logística,linkedin,baixa,830000,0,entregue,,2025-03-01T11:57:02-03:00
+prj_812fdd98b777,2025-01-17T16:56:36-03:00,cus_639110db69ed,srv_2877f5d90f56,Robô para aplicação desktop Windows - Farol Logística,evento,baixa,950000,0,entregue,,2025-03-12T17:26:42-03:00
+prj_3843b480c436,2025-01-17T17:26:10-03:00,cus_a8f8e01eaee8,srv_7eb162f14806,Pipeline de dados - Cerrado Logística,site,baixa,1840000,1,encerrado,sem_resposta_do_cliente,2025-02-10T11:53:57-03:00
+prj_03f59143a52a,2025-01-17T17:46:45-03:00,cus_639110db69ed,srv_3713b4663da0,Componente Lightning (LWC) - Farol Logística,indicacao,baixa,620000,0,encerrado,sem_orcamento,2025-01-27T16:37:22-03:00
+prj_4b7d3b08ac5b,2025-01-17T18:19:30-03:00,cus_639110db69ed,srv_0d18ab95668c,Portal web para clientes - Farol Logística,site,baixa,1990000,0,entregue,,2025-03-21T10:19:47-03:00
+prj_19d9d0b5a962,2025-01-17T18:40:00-03:00,cus_639110db69ed,srv_7781321e83c5,Integração com Salesforce - Farol Logística,linkedin,media,1340000,0,entregue,,2025-02-23T17:31:22-03:00
+prj_3e3b1a40ca05,2025-01-17T20:17:37-03:00,cus_639110db69ed,srv_3de2885951b1,Fluxo no Power Automate - Farol Logística,site,baixa,280000,0,entregue,,2025-02-16T13:58:39-03:00
+prj_1f1d5ae0d301,2025-01-17T22:25:11-03:00,cus_639110db69ed,srv_3713b4663da0,Componente Lightning (LWC) - Farol Logística,evento,media,750000,0,entregue,,2025-03-04T21:43:10-03:00
+prj_8bcd7eb40552,2025-01-17T22:47:43-03:00,cus_639110db69ed,srv_7f7f6c0a07c0,Robô de extração em portal web - Farol Logística,evento,media,600000,0,entregue,,2025-02-24T21:28:02-03:00
+prj_1b6046ee3d9e,2025-01-17T22:59:30-03:00,cus_639110db69ed,srv_0d18ab95668c,Portal web para clientes - Farol Logística,site,media,2250000,0,entregue,,2025-03-05T10:45:56-03:00
+prj_93d1a873c0f0,2025-01-18T20:28:57-03:00,cus_639110db69ed,srv_7eb162f14806,Pipeline de dados - Farol Logística,evento,media,1850000,0,entregue,,2025-03-17T22:23:16-03:00
+prj_fae2d4a8a475,2025-01-19T10:17:55-03:00,cus_a8f8e01eaee8,srv_0d18ab95668c,Portal web para clientes - Cerrado Logística,indicacao,baixa,2000000,0,entregue,,2025-03-21T13:25:41-03:00
+prj_6bd7f764f8d5,2025-01-19T14:18:24-03:00,cus_a8f8e01eaee8,srv_d8e049de0217,Dashboard gerencial - Cerrado Logística,linkedin,alta,980000,1,entregue,,2025-03-07T09:35:16-03:00
+prj_92ee48201327,2025-01-19T17:56:51-03:00,cus_a8f8e01eaee8,srv_4d560a3df4e7,Robô de cadastro em sistema legado web - Cerrado Logística,indicacao,alta,900000,2,entregue,,2025-03-11T16:15:23-03:00
+prj_366b3575d07a,2025-01-20T10:32:07-03:00,cus_f1a06ae11717,srv_7781321e83c5,Integração com Salesforce - Nexo Crédito,evento,baixa,990000,0,entregue,,2025-03-04T18:51:13-03:00
+prj_0171f5a74148,2025-01-20T12:08:10-03:00,cus_cf84750c1fb4,srv_7f7f6c0a07c0,Robô de extração em portal web - Cerrado Advogados,linkedin,baixa,600000,0,encerrado,optou_por_concorrente,2025-01-29T10:02:37-03:00
+prj_f33f24e77d2f,2025-01-21T13:14:51-03:00,cus_8ad3c8745efb,srv_2877f5d90f56,Robô para aplicação desktop Windows - Farol Comércio,indicacao,alta,1660000,1,entregue,,2025-03-28T21:25:06-03:00
+prj_99d6168db29c,2025-01-21T20:53:48-03:00,cus_a8f8e01eaee8,srv_67f5ae02af5b,Robô para terminal mainframe via Citrix - Cerrado Logística,site,baixa,1430000,1,entregue,,2025-03-09T19:40:22-03:00
+prj_1802f730e8ec,2025-01-25T09:34:19-03:00,cus_a8f8e01eaee8,srv_49e1cd138da0,Migração de planilhas para banco de dados - Cerrado Logística,evento,alta,1140000,1,encerrado,sem_orcamento,2025-02-06T07:15:22-03:00
+prj_2d6527a15a96,2025-01-25T20:50:05-03:00,cus_7262f4e5ce9f,srv_7eb162f14806,Pipeline de dados - Cerrado Saúde,indicacao,media,2120000,0,entregue,,2025-03-19T07:45:59-03:00
+prj_0cc664cb132a,2025-01-26T08:01:45-03:00,cus_0ff4cceccc6f,srv_3de2885951b1,Fluxo no Power Automate - Nexo Indústria,linkedin,media,350000,0,encerrado,sem_resposta_do_cliente,2025-02-10T16:39:24-03:00
+prj_a4ba0ef5284a,2025-01-26T09:29:38-03:00,cus_a8f8e01eaee8,srv_7eb162f14806,Pipeline de dados - Cerrado Logística,evento,media,2050000,0,entregue,,2025-04-11T22:29:11-03:00
+prj_f69a053958f4,2025-01-26T21:35:58-03:00,cus_f64907d41a69,srv_4d560a3df4e7,Robô de cadastro em sistema legado web - Vértice Crédito,indicacao,alta,1110000,0,encerrado,sem_orcamento,2025-02-06T09:26:28-03:00
+prj_3df31349459d,2025-01-27T18:04:03-03:00,cus_c3944101594c,srv_f1fac6e7170d,Customização Salesforce (Apex e Flow) - Rota Contabilidade,linkedin,baixa,1290000,0,encerrado,sem_orcamento,2025-02-06T11:02:37-03:00
+prj_c6ac61e7d3e1,2025-01-31T08:18:07-03:00,cus_a2e18141f826,srv_7eb162f14806,Pipeline de dados - Vértice Comércio,evento,media,1750000,0,entregue,,2025-04-03T14:24:13-03:00
+prj_7a8f5fad3c80,2025-01-31T08:48:49-03:00,cus_a2e18141f826,srv_dd39d7936257,Monitoramento de robôs em produção - Vértice Comércio,indicacao,media,1010000,0,entregue,,2025-03-21T07:53:29-03:00
+prj_4d7ec4b14001,2025-01-31T11:21:12-03:00,cus_a2e18141f826,srv_4d560a3df4e7,Robô de cadastro em sistema legado web - Vértice Comércio,site,media,910000,0,entregue,,2025-03-21T13:53:27-03:00
+prj_618e72a78d34,2025-01-31T14:13:14-03:00,cus_a8f8e01eaee8,srv_7f7f6c0a07c0,Robô de extração em portal web - Cerrado Logística,evento,baixa,620000,0,entregue,,2025-03-17T14:21:34-03:00
+prj_3c817b14c7d4,2025-01-31T19:51:23-03:00,cus_a2e18141f826,srv_ba3df7ff43b4,Agente de IA sobre dados - Vértice Comércio,site,media,1460000,0,entregue,,2025-03-12T17:43:48-03:00
+prj_c930c9f3dee7,2025-02-02T08:08:49-03:00,cus_639110db69ed,srv_24108e9a3f77,Orquestrador de robôs com reprocessamento - Farol Logística,indicacao,media,2780000,0,entregue,,2025-03-28T09:31:31-03:00
+prj_06c0965dd68b,2025-02-02T11:25:33-03:00,cus_a8f8e01eaee8,srv_4d560a3df4e7,Robô de cadastro em sistema legado web - Cerrado Logística,evento,media,860000,2,entregue,,2025-04-09T20:02:14-03:00
+prj_9bd7871c976b,2025-02-04T13:57:52-03:00,cus_a8f8e01eaee8,srv_5716dc2e343a,Leitura de documentos com OCR - Cerrado Logística,site,media,1190000,0,encerrado,sem_resposta_do_cliente,2025-02-24T15:20:34-03:00
+prj_536019db61e5,2025-02-05T13:01:20-03:00,cus_c8d383cfde0c,srv_7781321e83c5,Integração com Salesforce - Horizonte Saúde,linkedin,media,1450000,1,entregue,,2025-03-30T18:35:22-03:00
+prj_c912280e2cfa,2025-02-08T08:54:43-03:00,cus_a8f8e01eaee8,srv_5716dc2e343a,Leitura de documentos com OCR - Cerrado Logística,linkedin,media,890000,0,entregue,,2025-04-01T18:25:08-03:00
+prj_c84bbdf5603f,2025-02-08T22:40:29-03:00,cus_508a15ccf0fa,srv_51beb80eb7e6,Coleta documental em lote em tribunais - Delta Contabilidade,site,alta,2140000,0,entregue,,2025-04-15T21:18:59-03:00
+prj_877236d0c39b,2025-02-11T08:25:36-03:00,cus_a8f8e01eaee8,srv_4d560a3df4e7,Robô de cadastro em sistema legado web - Cerrado Logística,indicacao,alta,1320000,0,entregue,,2025-04-03T08:28:17-03:00
+prj_eb151b3a21c1,2025-02-11T14:41:48-03:00,cus_418af67b6b28,srv_7781321e83c5,Integração com Salesforce - Prisma Crédito,site,media,1330000,0,entregue,,2025-04-25T09:54:40-03:00
+prj_3fd69772c181,2025-02-11T20:04:40-03:00,cus_644bf6820c61,srv_d8e049de0217,Dashboard gerencial - Pampa Contabilidade,indicacao,media,720000,0,encerrado,escopo,2025-02-18T16:55:29-03:00
+prj_fa95ce1cb2ee,2025-02-11T21:53:08-03:00,cus_418af67b6b28,srv_0d18ab95668c,Portal web para clientes - Prisma Crédito,site,baixa,1870000,0,entregue,,2025-04-12T22:05:30-03:00
+prj_bcb37ddd51a2,2025-02-15T11:55:49-03:00,cus_a8f8e01eaee8,srv_67f5ae02af5b,Robô para terminal mainframe via Citrix - Cerrado Logística,site,media,1870000,1,entregue,,2025-04-25T10:24:49-03:00
+prj_969b1badf1d7,2025-02-16T08:08:04-03:00,cus_2b1b3e2a1515,srv_500e15c0b89b,Integração entre sistemas via API - Jequitibá Advogados,indicacao,baixa,950000,0,encerrado,prazo,2025-02-20T22:00:06-03:00
+prj_fe503fdc2294,2025-02-16T08:18:38-03:00,cus_2b1b3e2a1515,srv_0d18ab95668c,Portal web para clientes - Jequitibá Advogados,indicacao,alta,2750000,0,entregue,,2025-04-28T17:33:18-03:00
+prj_9aab1efb0838,2025-02-16T09:09:03-03:00,cus_2b1b3e2a1515,srv_500e15c0b89b,Integração entre sistemas via API - Jequitibá Advogados,indicacao,media,1050000,0,entregue,,2025-04-13T18:26:43-03:00
+prj_1c5bb4ceb79c,2025-02-16T09:36:00-03:00,cus_2b1b3e2a1515,srv_49e1cd138da0,Migração de planilhas para banco de dados - Jequitibá Advogados,indicacao,alta,840000,1,entregue,,2025-04-16T17:22:54-03:00
+prj_0c11c74dfab5,2025-02-16T10:06:08-03:00,cus_2b1b3e2a1515,srv_3713b4663da0,Componente Lightning (LWC) - Jequitibá Advogados,evento,baixa,650000,2,entregue,,2025-04-05T17:32:51-03:00
+prj_2d5f60d919bb,2025-02-16T10:10:53-03:00,cus_2b1b3e2a1515,srv_3de2885951b1,Fluxo no Power Automate - Jequitibá Advogados,indicacao,baixa,290000,2,entregue,,2025-04-10T12:33:48-03:00
+prj_232f9fbeaa5b,2025-02-16T10:16:13-03:00,cus_2b1b3e2a1515,srv_7eb162f14806,Pipeline de dados - Jequitibá Advogados,indicacao,alta,3190000,0,entregue,,2025-04-24T13:31:53-03:00
+prj_9a00a4e2f5ed,2025-02-16T11:40:25-03:00,cus_2b1b3e2a1515,srv_7781321e83c5,Integração com Salesforce - Jequitibá Advogados,site,media,1380000,0,encerrado,prazo,2025-02-22T20:47:04-03:00
+prj_12068ad612aa,2025-02-16T15:45:16-03:00,cus_2b1b3e2a1515,srv_e6fdd7afdd84,API REST sob medida - Jequitibá Advogados,indicacao,media,1580000,0,entregue,,2025-04-22T21:36:11-03:00
+prj_760272ba8862,2025-02-16T16:41:04-03:00,cus_2b1b3e2a1515,srv_7781321e83c5,Integração com Salesforce - Jequitibá Advogados,linkedin,media,1260000,1,entregue,,2025-04-27T13:29:39-03:00
+prj_1de20f2d0328,2025-02-16T17:37:42-03:00,cus_2b1b3e2a1515,srv_7781321e83c5,Integração com Salesforce - Jequitibá Advogados,indicacao,media,1520000,0,entregue,,2025-04-17T19:49:21-03:00
+prj_6f5a181ab1ca,2025-02-16T20:39:29-03:00,cus_2b1b3e2a1515,srv_2877f5d90f56,Robô para aplicação desktop Windows - Jequitibá Advogados,linkedin,media,1170000,0,entregue,,2025-04-01T14:20:59-03:00
+prj_1a4828030204,2025-02-16T21:53:25-03:00,cus_2b1b3e2a1515,srv_5716dc2e343a,Leitura de documentos com OCR - Jequitibá Advogados,linkedin,media,1090000,0,encerrado,sem_orcamento,2025-02-28T11:36:29-03:00
+prj_29b76b3780cb,2025-02-16T21:55:30-03:00,cus_2b1b3e2a1515,srv_2877f5d90f56,Robô para aplicação desktop Windows - Jequitibá Advogados,indicacao,alta,1780000,0,encerrado,sem_orcamento,2025-02-23T13:33:40-03:00
+prj_5234967d7ec4,2025-02-16T22:30:41-03:00,cus_2b1b3e2a1515,srv_3713b4663da0,Componente Lightning (LWC) - Jequitibá Advogados,linkedin,alta,1240000,0,entregue,,2025-03-28T15:13:28-03:00
+prj_f4770dfe08a5,2025-02-16T22:46:32-03:00,cus_2b1b3e2a1515,srv_2877f5d90f56,Robô para aplicação desktop Windows - Jequitibá Advogados,linkedin,media,1270000,1,entregue,,2025-04-03T08:07:01-03:00
+prj_e04e65857601,2025-02-17T21:36:41-03:00,cus_639110db69ed,srv_67f5ae02af5b,Robô para terminal mainframe via Citrix - Farol Logística,indicacao,baixa,1390000,0,encerrado,escopo,2025-02-24T18:18:55-03:00
+prj_76c863e0e8aa,2025-02-22T13:14:56-03:00,cus_0ff4cceccc6f,srv_dd39d7936257,Monitoramento de robôs em produção - Nexo Indústria,linkedin,media,990000,0,entregue,,2025-03-24T11:22:00-03:00
+prj_b0b561e7c580,2025-02-22T22:16:24-03:00,cus_78ab1cf16e12,srv_4d560a3df4e7,Robô de cadastro em sistema legado web - Atlas Indústria,indicacao,media,740000,0,encerrado,cliente_desistiu,2025-03-17T13:38:07-03:00
+prj_e592ee7c6831,2025-02-24T12:55:04-03:00,cus_a01814ad9247,srv_ba3df7ff43b4,Agente de IA sobre dados - Ipê Advogados,site,media,1410000,0,entregue,,2025-04-08T17:26:39-03:00
+prj_c4c4a450710e,2025-02-24T19:49:46-03:00,cus_f1eccf8e0d99,srv_0d18ab95668c,Portal web para clientes - Serra Azul Indústria,site,alta,2810000,0,entregue,,2025-05-16T09:23:58-03:00
+prj_c421fa752a2b,2025-02-25T13:49:28-03:00,cus_4e62d52db97a,srv_0d18ab95668c,Portal web para clientes - Solaris Comércio,indicacao,media,2130000,1,encerrado,preco,2025-03-18T21:58:44-03:00
+prj_ece136fe85d0,2025-02-25T15:41:37-03:00,cus_639110db69ed,srv_3de2885951b1,Fluxo no Power Automate - Farol Logística,linkedin,baixa,300000,1,entregue,,2025-04-11T08:52:05-03:00
+prj_039325354a1d,2025-02-27T09:08:55-03:00,cus_a8f8e01eaee8,srv_dd39d7936257,Monitoramento de robôs em produção - Cerrado Logística,site,media,850000,0,entregue,,2025-04-06T21:10:00-03:00
+prj_1f1d1b20be91,2025-02-28T10:43:25-03:00,cus_71308b76151a,srv_7eb162f14806,Pipeline de dados - Solaris Advogados,site,baixa,1500000,0,entregue,,2025-05-14T11:12:47-03:00
+prj_7e346174ea3b,2025-03-01T13:35:20-03:00,cus_2b1b3e2a1515,srv_dd39d7936257,Monitoramento de robôs em produção - Jequitibá Advogados,indicacao,media,800000,2,encerrado,optou_por_concorrente,2025-03-26T14:34:45-03:00
+prj_460d113d2851,2025-03-01T15:42:07-03:00,cus_508a15ccf0fa,srv_5716dc2e343a,Leitura de documentos com OCR - Delta Contabilidade,site,baixa,900000,1,encerrado,sem_orcamento,2025-03-17T10:14:55-03:00
+prj_fcd6c18e2b54,2025-03-03T17:41:01-03:00,cus_2b1b3e2a1515,srv_51beb80eb7e6,Coleta documental em lote em tribunais - Jequitibá Advogados,indicacao,baixa,1330000,0,entregue,,2025-04-29T18:02:17-03:00
+prj_1d24048071a7,2025-03-05T08:12:25-03:00,cus_639110db69ed,srv_500e15c0b89b,Integração entre sistemas via API - Farol Logística,site,baixa,910000,0,encerrado,sem_orcamento,2025-03-15T14:28:28-03:00
+prj_803bd70b054d,2025-03-07T10:49:17-03:00,cus_0ff4cceccc6f,srv_3713b4663da0,Componente Lightning (LWC) - Nexo Indústria,indicacao,media,750000,0,entregue,,2025-04-27T16:54:26-03:00
+prj_5b7f7f663b26,2025-03-07T17:30:21-03:00,cus_639110db69ed,srv_5716dc2e343a,Leitura de documentos com OCR - Farol Logística,linkedin,media,880000,0,entregue,,2025-04-18T09:17:43-03:00
+prj_6c20ee708153,2025-03-08T18:21:04-03:00,cus_8fa04d3a5837,srv_3de2885951b1,Fluxo no Power Automate - Boreal Saúde,linkedin,alta,550000,1,entregue,,2025-04-20T19:09:08-03:00
+prj_3381001fa3ff,2025-03-15T16:51:40-03:00,cus_13af118ef4e8,srv_c2baf0e02179,Conciliação de planilhas - Pampa Crédito,linkedin,media,420000,0,entregue,,2025-04-12T23:16:04-03:00
+prj_f74ba82f2de9,2025-03-16T09:48:36-03:00,cus_96658dc10aa5,srv_51beb80eb7e6,Coleta documental em lote em tribunais - Atlas Saúde,indicacao,baixa,1160000,1,entregue,,2025-05-01T15:42:25-03:00
+prj_ea58faafb404,2025-03-16T11:52:37-03:00,cus_96658dc10aa5,srv_d8e049de0217,Dashboard gerencial - Atlas Saúde,linkedin,baixa,620000,0,entregue,,2025-04-26T23:04:18-03:00
+prj_8af7e6544d5c,2025-03-16T21:21:07-03:00,cus_96658dc10aa5,srv_ba3df7ff43b4,Agente de IA sobre dados - Atlas Saúde,indicacao,baixa,1090000,0,entregue,,2025-04-25T21:40:15-03:00
+prj_7ed62e8c44c5,2025-03-16T22:17:11-03:00,cus_96658dc10aa5,srv_3713b4663da0,Componente Lightning (LWC) - Atlas Saúde,evento,alta,1100000,0,entregue,,2025-04-28T14:51:56-03:00
+prj_c917a68e4623,2025-03-16T22:24:24-03:00,cus_96658dc10aa5,srv_5716dc2e343a,Leitura de documentos com OCR - Atlas Saúde,linkedin,alta,1660000,0,entregue,,2025-04-30T19:00:20-03:00
+prj_363fbae910b8,2025-03-17T11:18:10-03:00,cus_8fa04d3a5837,srv_3713b4663da0,Componente Lightning (LWC) - Boreal Saúde,site,media,960000,1,entregue,,2025-05-17T22:57:39-03:00
+prj_f487b599d46c,2025-03-19T08:31:25-03:00,cus_2b1b3e2a1515,srv_67f5ae02af5b,Robô para terminal mainframe via Citrix - Jequitibá Advogados,site,alta,2670000,0,entregue,,2025-05-23T17:02:20-03:00
+prj_7a4382176e77,2025-03-20T15:32:14-03:00,cus_1a38731e1fbe,srv_f1fac6e7170d,Customização Salesforce (Apex e Flow) - Aurora Seguros,indicacao,baixa,1480000,0,entregue,,2025-04-28T10:16:57-03:00
+prj_79e546e7dd3e,2025-03-20T18:22:55-03:00,cus_1a38731e1fbe,srv_7eb162f14806,Pipeline de dados - Aurora Seguros,linkedin,media,2290000,0,entregue,,2025-06-06T11:09:05-03:00
+prj_6b4d3d1a39b9,2025-03-20T20:42:53-03:00,cus_1a38731e1fbe,srv_0d18ab95668c,Portal web para clientes - Aurora Seguros,indicacao,media,2440000,0,entregue,,2025-06-05T18:30:08-03:00
+prj_825d22b42966,2025-03-21T09:58:28-03:00,cus_2b1b3e2a1515,srv_3713b4663da0,Componente Lightning (LWC) - Jequitibá Advogados,linkedin,baixa,690000,1,encerrado,sem_resposta_do_cliente,2025-04-16T16:07:52-03:00
+prj_ca857fe44014,2025-03-22T11:39:07-03:00,cus_2b1b3e2a1515,srv_2877f5d90f56,Robô para aplicação desktop Windows - Jequitibá Advogados,linkedin,media,1280000,0,encerrado,prazo,2025-04-01T22:16:29-03:00
+prj_288c22220148,2025-03-24T13:30:39-03:00,cus_f1eccf8e0d99,srv_4d560a3df4e7,Robô de cadastro em sistema legado web - Serra Azul Indústria,site,media,770000,0,entregue,,2025-04-21T23:57:59-03:00
+prj_1c8739d31e8a,2025-03-24T20:25:15-03:00,cus_a8f8e01eaee8,srv_dd39d7936257,Monitoramento de robôs em produção - Cerrado Logística,site,media,880000,0,encerrado,preco,2025-03-30T18:42:41-03:00
+prj_dc1c4e12e4ac,2025-03-25T19:23:39-03:00,cus_f1eccf8e0d99,srv_3713b4663da0,Componente Lightning (LWC) - Serra Azul Indústria,indicacao,media,800000,0,entregue,,2025-05-05T22:26:31-03:00
+prj_deaa543e1edb,2025-03-29T21:27:26-03:00,cus_a01814ad9247,srv_3713b4663da0,Componente Lightning (LWC) - Ipê Advogados,linkedin,media,830000,1,entregue,,2025-05-17T09:12:05-03:00
+prj_4849032c4875,2025-03-30T14:25:04-03:00,cus_2b1b3e2a1515,srv_3de2885951b1,Fluxo no Power Automate - Jequitibá Advogados,indicacao,media,370000,0,entregue,,2025-04-30T18:15:49-03:00
+prj_1d0678b755f8,2025-04-02T16:27:33-03:00,cus_2b1b3e2a1515,srv_c2baf0e02179,Conciliação de planilhas - Jequitibá Advogados,site,alta,650000,0,encerrado,mudanca_de_prioridade,2025-04-22T10:40:31-03:00
+prj_dc902b7a41b6,2025-04-03T13:06:09-03:00,cus_8fa04d3a5837,srv_c2baf0e02179,Conciliação de planilhas - Boreal Saúde,linkedin,baixa,270000,1,entregue,,2025-05-01T18:08:10-03:00
+prj_600fc79cfbce,2025-04-04T10:17:53-03:00,cus_911b23c97589,srv_ba3df7ff43b4,Agente de IA sobre dados - Jequitibá Contabilidade,linkedin,media,1490000,0,encerrado,escopo,2025-04-13T09:33:11-03:00
+prj_9dae8912cf70,2025-04-05T19:10:59-03:00,cus_a8f8e01eaee8,srv_7f7f6c0a07c0,Robô de extração em portal web - Cerrado Logística,indicacao,baixa,610000,0,entregue,,2025-05-09T11:36:41-03:00
+prj_95f5f2ac3e24,2025-04-07T08:06:45-03:00,cus_a8f8e01eaee8,srv_5716dc2e343a,Leitura de documentos com OCR - Cerrado Logística,evento,media,1050000,0,entregue,,2025-05-10T19:14:37-03:00
+prj_5f642a5317cb,2025-04-07T15:39:17-03:00,cus_a8f8e01eaee8,srv_67f5ae02af5b,Robô para terminal mainframe via Citrix - Cerrado Logística,site,alta,2240000,2,entregue,,2025-06-27T14:03:18-03:00
+prj_4e09c596ab45,2025-04-08T11:41:05-03:00,cus_2b1b3e2a1515,srv_2877f5d90f56,Robô para aplicação desktop Windows - Jequitibá Advogados,site,baixa,930000,1,encerrado,sem_resposta_do_cliente,2025-05-06T09:18:53-03:00
+prj_d3b060d80fa7,2025-04-08T15:06:01-03:00,cus_2b1b3e2a1515,srv_67f5ae02af5b,Robô para terminal mainframe via Citrix - Jequitibá Advogados,indicacao,media,1740000,0,entregue,,2025-06-01T11:17:12-03:00
+prj_8afb9b2db766,2025-04-08T17:03:10-03:00,cus_a8f8e01eaee8,srv_51beb80eb7e6,Coleta documental em lote em tribunais - Cerrado Logística,indicacao,media,1730000,0,encerrado,sem_resposta_do_cliente,2025-05-02T17:58:42-03:00
+prj_dbd0afca6c07,2025-04-12T14:57:58-03:00,cus_a8f8e01eaee8,srv_c2baf0e02179,Conciliação de planilhas - Cerrado Logística,linkedin,media,440000,1,entregue,,2025-05-24T14:46:43-03:00
+prj_05155381e4dc,2025-04-12T15:37:36-03:00,cus_a8f8e01eaee8,srv_49e1cd138da0,Migração de planilhas para banco de dados - Cerrado Logística,indicacao,alta,1120000,1,entregue,,2025-06-09T21:04:54-03:00
+prj_d31c63fbbaab,2025-04-14T14:10:13-03:00,cus_a8f8e01eaee8,srv_51beb80eb7e6,Coleta documental em lote em tribunais - Cerrado Logística,indicacao,baixa,950000,1,entregue,,2025-06-18T09:19:28-03:00
+prj_356fdc0aebc8,2025-04-16T17:45:04-03:00,cus_a8f8e01eaee8,srv_5716dc2e343a,Leitura de documentos com OCR - Cerrado Logística,linkedin,media,1160000,1,encerrado,sem_resposta_do_cliente,2025-05-07T16:40:00-03:00
+prj_0ab832eabac7,2025-04-16T21:10:50-03:00,cus_78ab1cf16e12,srv_500e15c0b89b,Integração entre sistemas via API - Atlas Indústria,site,media,900000,0,entregue,,2025-06-14T22:51:55-03:00
+prj_5c7af83dca9d,2025-04-19T08:42:13-03:00,cus_a8f8e01eaee8,srv_4d560a3df4e7,Robô de cadastro em sistema legado web - Cerrado Logística,linkedin,media,950000,0,entregue,,2025-05-19T10:22:26-03:00
+prj_df331eb0e8ff,2025-04-19T11:13:20-03:00,cus_c9cd13d1ae9f,srv_7f7f6c0a07c0,Robô de extração em portal web - Maré Indústria,linkedin,alta,1060000,0,entregue,,2025-06-11T12:26:30-03:00
+prj_38151095648e,2025-04-22T22:25:33-03:00,cus_78ab1cf16e12,srv_7eb162f14806,Pipeline de dados - Atlas Indústria,site,media,2210000,1,encerrado,sem_resposta_do_cliente,2025-05-19T11:05:04-03:00
+prj_6713250d6615,2025-04-25T19:39:27-03:00,cus_a8f8e01eaee8,srv_3de2885951b1,Fluxo no Power Automate - Cerrado Logística,linkedin,media,330000,2,entregue,,2025-06-14T13:13:13-03:00
+prj_40e07e0f7cfb,2025-04-26T21:57:12-03:00,cus_71308b76151a,srv_7eb162f14806,Pipeline de dados - Solaris Advogados,site,media,2130000,0,entregue,,2025-06-22T14:49:13-03:00
+prj_a7b3b6f91358,2025-04-29T08:47:32-03:00,cus_cf84750c1fb4,srv_dd39d7936257,Monitoramento de robôs em produção - Cerrado Advogados,indicacao,media,810000,0,entregue,,2025-05-24T10:19:46-03:00
+prj_7f8736f193f3,2025-05-03T11:11:27-03:00,cus_2b1b3e2a1515,srv_7eb162f14806,Pipeline de dados - Jequitibá Advogados,linkedin,alta,2710000,1,encerrado,optou_por_concorrente,2025-06-03T11:12:39-03:00
+prj_a9fb9d7433b3,2025-05-04T13:37:47-03:00,cus_a8f8e01eaee8,srv_7eb162f14806,Pipeline de dados - Cerrado Logística,site,baixa,1590000,0,entregue,,2025-06-23T08:41:24-03:00
+prj_57e23419d8e6,2025-05-06T14:24:44-03:00,cus_a8f8e01eaee8,srv_0d18ab95668c,Portal web para clientes - Cerrado Logística,site,baixa,1690000,0,entregue,,2025-07-11T08:22:48-03:00
+prj_65e5f13f7086,2025-05-06T20:40:03-03:00,cus_96658dc10aa5,srv_7f7f6c0a07c0,Robô de extração em portal web - Atlas Saúde,linkedin,alta,1100000,0,entregue,,2025-06-08T17:31:02-03:00
+prj_acd4180ab0dc,2025-05-08T17:06:51-03:00,cus_96658dc10aa5,srv_c2baf0e02179,Conciliação de planilhas - Atlas Saúde,linkedin,baixa,300000,2,entregue,,2025-06-28T12:58:51-03:00
+prj_a091129b2f18,2025-05-09T10:18:32-03:00,cus_508a15ccf0fa,srv_500e15c0b89b,Integração entre sistemas via API - Delta Contabilidade,site,baixa,890000,0,encerrado,escopo,2025-05-15T08:21:56-03:00
+prj_cdba8621da62,2025-05-09T13:04:03-03:00,cus_a8f8e01eaee8,srv_c2baf0e02179,Conciliação de planilhas - Cerrado Logística,site,baixa,300000,1,entregue,,2025-06-12T07:14:42-03:00
+prj_a360c4cb37b7,2025-05-09T16:06:05-03:00,cus_7262f4e5ce9f,srv_24108e9a3f77,Orquestrador de robôs com reprocessamento - Cerrado Saúde,evento,baixa,2080000,0,entregue,,2025-07-16T17:35:09-03:00
+prj_0cce769ba2a8,2025-05-10T18:59:54-03:00,cus_3580317ddeab,srv_f1fac6e7170d,Customização Salesforce (Apex e Flow) - Boreal Comércio,site,baixa,1370000,0,entregue,,2025-06-19T12:32:05-03:00
+prj_3727a7a5f89f,2025-05-14T10:52:22-03:00,cus_f1eccf8e0d99,srv_7eb162f14806,Pipeline de dados - Serra Azul Indústria,linkedin,baixa,1490000,1,encerrado,sem_resposta_do_cliente,2025-06-09T12:31:51-03:00
+prj_21178e9f0b44,2025-05-14T11:27:53-03:00,cus_a01814ad9247,srv_2877f5d90f56,Robô para aplicação desktop Windows - Ipê Advogados,evento,media,1330000,0,encerrado,preco,2025-05-20T22:25:10-03:00
+prj_5b9a289ab58d,2025-05-15T08:48:17-03:00,cus_4209c24e0be2,srv_3de2885951b1,Fluxo no Power Automate - Cerrado Seguros,linkedin,baixa,360000,0,entregue,,2025-06-06T17:22:57-03:00
+prj_cc4282cd1474,2025-05-15T14:31:57-03:00,cus_4209c24e0be2,srv_3de2885951b1,Fluxo no Power Automate - Cerrado Seguros,indicacao,media,440000,0,entregue,,2025-06-06T22:21:26-03:00
+prj_7aecc9537dde,2025-05-15T14:38:48-03:00,cus_4209c24e0be2,srv_c2baf0e02179,Conciliação de planilhas - Cerrado Seguros,linkedin,media,420000,0,encerrado,preco,2025-05-22T09:03:23-03:00
+prj_b79a0c86c986,2025-05-15T15:43:13-03:00,cus_4209c24e0be2,srv_500e15c0b89b,Integração entre sistemas via API - Cerrado Seguros,site,media,1200000,0,entregue,,2025-06-27T11:00:37-03:00
+prj_dd112af90e84,2025-05-15T15:46:44-03:00,cus_4209c24e0be2,srv_c2baf0e02179,Conciliação de planilhas - Cerrado Seguros,evento,media,510000,0,entregue,,2025-06-14T14:27:44-03:00
+prj_7bf18cf4a740,2025-05-15T16:32:04-03:00,cus_4209c24e0be2,srv_c2baf0e02179,Conciliação de planilhas - Cerrado Seguros,indicacao,media,440000,0,entregue,,2025-06-29T18:26:47-03:00
+prj_6e8984f4d820,2025-05-15T22:34:40-03:00,cus_4209c24e0be2,srv_7781321e83c5,Integração com Salesforce - Cerrado Seguros,indicacao,media,1380000,2,encerrado,sem_resposta_do_cliente,2025-06-16T16:22:03-03:00
+prj_58a641901527,2025-05-16T16:53:06-03:00,cus_4209c24e0be2,srv_67f5ae02af5b,Robô para terminal mainframe via Citrix - Cerrado Seguros,indicacao,media,1490000,1,entregue,,2025-07-16T12:36:38-03:00
+prj_f4e2b0db113d,2025-05-16T21:39:46-03:00,cus_a8f8e01eaee8,srv_3de2885951b1,Fluxo no Power Automate - Cerrado Logística,evento,media,440000,0,entregue,,2025-07-07T14:40:15-03:00
+prj_8b5b73dfd701,2025-05-18T16:38:57-03:00,cus_4209c24e0be2,srv_7f7f6c0a07c0,Robô de extração em portal web - Cerrado Seguros,linkedin,baixa,520000,1,entregue,,2025-07-12T19:00:05-03:00
+prj_b5c43078197d,2025-05-20T13:33:10-03:00,cus_2b1b3e2a1515,srv_f1fac6e7170d,Customização Salesforce (Apex e Flow) - Jequitibá Advogados,indicacao,alta,2420000,0,encerrado,sem_resposta_do_cliente,2025-06-11T14:11:06-03:00
+prj_2cb941fcd02c,2025-05-21T12:16:29-03:00,cus_25d1cb23f872,srv_5716dc2e343a,Leitura de documentos com OCR - Maré Comércio,evento,alta,1650000,0,encerrado,preco,2025-06-01T19:08:05-03:00
+prj_327429910cc8,2025-05-21T12:29:20-03:00,cus_25d1cb23f872,srv_24108e9a3f77,Orquestrador de robôs com reprocessamento - Maré Comércio,indicacao,baixa,2160000,0,entregue,,2025-07-14T08:55:53-03:00
+prj_5e2467ba1130,2025-05-21T22:51:57-03:00,cus_d4db3db9eccb,srv_f1fac6e7170d,Customização Salesforce (Apex e Flow) - Maré Comércio,indicacao,media,1870000,0,entregue,,2025-07-24T16:53:04-03:00
+prj_d342b5872bba,2025-05-23T18:36:28-03:00,cus_c3944101594c,srv_51beb80eb7e6,Coleta documental em lote em tribunais - Rota Contabilidade,linkedin,baixa,1350000,0,entregue,,2025-07-17T19:03:20-03:00
+prj_c46ea4cd58f1,2025-05-24T17:25:23-03:00,cus_78ab1cf16e12,srv_e6fdd7afdd84,API REST sob medida - Atlas Indústria,site,baixa,1440000,1,entregue,,2025-07-27T18:26:58-03:00
+prj_7af468fdfa69,2025-05-26T22:33:27-03:00,cus_71308b76151a,srv_e6fdd7afdd84,API REST sob medida - Solaris Advogados,indicacao,baixa,1220000,2,encerrado,prazo,2025-06-22T11:57:09-03:00
+prj_a012c6c2c790,2025-05-27T17:56:10-03:00,cus_66677d443e5e,srv_51beb80eb7e6,Coleta documental em lote em tribunais - Prisma Contabilidade,indicacao,baixa,1390000,0,entregue,,2025-07-16T11:44:22-03:00
+prj_ecf91c938462,2025-05-29T14:08:22-03:00,cus_2b1b3e2a1515,srv_2877f5d90f56,Robô para aplicação desktop Windows - Jequitibá Advogados,evento,media,1260000,0,entregue,,2025-07-10T16:03:29-03:00
+prj_7aa1219a7a93,2025-05-31T13:46:07-03:00,cus_418af67b6b28,srv_500e15c0b89b,Integração entre sistemas via API - Prisma Crédito,site,baixa,680000,1,encerrado,optou_por_concorrente,2025-06-19T16:53:32-03:00
+prj_bf7c41220871,2025-06-02T09:25:58-03:00,cus_0343c0763f76,srv_c2baf0e02179,Conciliação de planilhas - Atlas Seguros,site,alta,730000,0,encerrado,escopo,2025-06-11T18:21:01-03:00
+prj_0472f9f6ec64,2025-06-02T22:04:07-03:00,cus_a8f8e01eaee8,srv_7eb162f14806,Pipeline de dados - Cerrado Logística,evento,media,1920000,0,entregue,,2025-07-23T19:46:57-03:00
+prj_32a6f3f12c46,2025-06-03T17:02:17-03:00,cus_f1a06ae11717,srv_3713b4663da0,Componente Lightning (LWC) - Nexo Crédito,indicacao,media,880000,1,entregue,,2025-07-23T21:15:12-03:00
+prj_b1b8106de27e,2025-06-04T20:56:11-03:00,cus_639110db69ed,srv_d8e049de0217,Dashboard gerencial - Farol Logística,linkedin,baixa,590000,0,entregue,,2025-07-29T20:15:31-03:00
+prj_b26a51a576b4,2025-06-05T20:51:31-03:00,cus_71308b76151a,srv_2877f5d90f56,Robô para aplicação desktop Windows - Solaris Advogados,evento,media,1120000,0,entregue,,2025-08-03T19:04:31-03:00
+prj_1182e8e7c907,2025-06-07T11:12:40-03:00,cus_0343c0763f76,srv_d8e049de0217,Dashboard gerencial - Atlas Seguros,linkedin,baixa,650000,0,entregue,,2025-07-19T21:54:43-03:00
+prj_ba0d24f5cff5,2025-06-08T08:34:00-03:00,cus_4209c24e0be2,srv_24108e9a3f77,Orquestrador de robôs com reprocessamento - Cerrado Seguros,indicacao,media,2540000,0,entregue,,2025-08-25T11:06:20-03:00
+prj_1c86cf6f0285,2025-06-08T08:57:42-03:00,cus_a2e18141f826,srv_f1fac6e7170d,Customização Salesforce (Apex e Flow) - Vértice Comércio,linkedin,baixa,1320000,1,entregue,,2025-07-21T18:07:14-03:00
+prj_965a18c567bc,2025-06-08T21:19:39-03:00,cus_6ff11137142d,srv_7f7f6c0a07c0,Robô de extração em portal web - Jequitibá Seguros,site,baixa,420000,1,entregue,,2025-07-19T09:17:08-03:00
+prj_668d3c8bdab5,2025-06-09T14:44:48-03:00,cus_78ab1cf16e12,srv_2877f5d90f56,Robô para aplicação desktop Windows - Atlas Indústria,indicacao,baixa,850000,0,entregue,,2025-07-25T07:59:02-03:00
+prj_a28eaff6e1fa,2025-06-11T10:29:28-03:00,cus_2b1b3e2a1515,srv_5716dc2e343a,Leitura de documentos com OCR - Jequitibá Advogados,linkedin,media,740000,2,entregue,,2025-08-21T13:05:26-03:00
+prj_6ebb7a1752b0,2025-06-11T18:41:03-03:00,cus_d4db3db9eccb,srv_7f7f6c0a07c0,Robô de extração em portal web - Maré Comércio,site,alta,980000,0,entregue,,2025-07-18T21:14:00-03:00
+prj_71a679251094,2025-06-13T12:28:32-03:00,cus_a8f8e01eaee8,srv_0d18ab95668c,Portal web para clientes - Cerrado Logística,linkedin,baixa,1840000,0,entregue,,2025-08-13T18:31:07-03:00
+prj_ac475be8c263,2025-06-14T12:39:34-03:00,cus_78ab1cf16e12,srv_500e15c0b89b,Integração entre sistemas via API - Atlas Indústria,linkedin,media,1060000,1,encerrado,sem_resposta_do_cliente,2025-07-11T12:35:02-03:00
+prj_400840cbae9a,2025-06-15T12:03:15-03:00,cus_d2762f5968fe,srv_7eb162f14806,Pipeline de dados - Jequitibá Logística,site,alta,2860000,0,entregue,,2025-09-10T16:35:36-03:00
+prj_69184fe9dc1d,2025-06-16T15:42:31-03:00,cus_78ab1cf16e12,srv_49e1cd138da0,Migração de planilhas para banco de dados - Atlas Indústria,indicacao,alta,950000,0,entregue,,2025-08-05T18:10:43-03:00
+prj_a1a20f5ed75d,2025-06-18T09:02:58-03:00,cus_a8f8e01eaee8,srv_c2baf0e02179,Conciliação de planilhas - Cerrado Logística,evento,media,460000,2,entregue,,2025-08-03T13:52:32-03:00
+prj_1e69d7ef08b3,2025-06-18T10:40:46-03:00,cus_a8f8e01eaee8,srv_51beb80eb7e6,Coleta documental em lote em tribunais - Cerrado Logística,indicacao,baixa,1200000,0,entregue,,2025-08-09T18:26:25-03:00
+prj_76a990f1f928,2025-06-18T14:05:02-03:00,cus_418af67b6b28,srv_e6fdd7afdd84,API REST sob medida - Prisma Crédito,linkedin,media,1800000,0,entregue,,2025-07-31T10:18:35-03:00
+prj_758fc8fa0614,2025-06-19T21:04:47-03:00,cus_d4db3db9eccb,srv_f1fac6e7170d,Customização Salesforce (Apex e Flow) - Maré Comércio,site,media,1420000,0,encerrado,optou_por_concorrente,2025-06-29T16:18:28-03:00
+prj_6d2d2c6c43b6,2025-06-22T15:38:11-03:00,cus_884be6e0ce9a,srv_4d560a3df4e7,Robô de cadastro em sistema legado web - Rota Contabilidade,evento,media,720000,0,entregue,,2025-07-13T07:57:46-03:00
+prj_074a588f5231,2025-06-24T13:58:53-03:00,cus_0914bdf6e1fe,srv_2877f5d90f56,Robô para aplicação desktop Windows - Aroeira Crédito,indicacao,media,1120000,0,entregue,,2025-08-11T08:04:29-03:00
+prj_ab6be073abdd,2025-06-24T14:08:54-03:00,cus_0914bdf6e1fe,srv_3713b4663da0,Componente Lightning (LWC) - Aroeira Crédito,linkedin,alta,1210000,1,encerrado,sem_orcamento,2025-07-08T11:08:52-03:00
+prj_57a03c178620,2025-06-24T18:31:27-03:00,cus_0914bdf6e1fe,srv_3713b4663da0,Componente Lightning (LWC) - Aroeira Crédito,indicacao,baixa,700000,0,entregue,,2025-08-05T08:52:06-03:00
+prj_4616fd6efe20,2025-06-25T08:15:35-03:00,cus_25c656241a9a,srv_49e1cd138da0,Migração de planilhas para banco de dados - Vértice Crédito,site,baixa,460000,1,entregue,,2025-08-12T21:24:17-03:00
+prj_f979549bc44c,2025-06-25T20:02:42-03:00,cus_79d52b75f259,srv_f1fac6e7170d,Customização Salesforce (Apex e Flow) - Delta Indústria,site,baixa,1210000,0,encerrado,prazo,2025-07-02T14:31:20-03:00
+prj_6a14727271b4,2025-06-27T08:05:25-03:00,cus_2b1b3e2a1515,srv_5716dc2e343a,Leitura de documentos com OCR - Jequitibá Advogados,indicacao,baixa,740000,0,entregue,,2025-07-22T23:55:20-03:00
+prj_52ec03caae95,2025-06-27T15:08:36-03:00,cus_66677d443e5e,srv_2877f5d90f56,Robô para aplicação desktop Windows - Prisma Contabilidade,site,media,1070000,0,entregue,,2025-08-05T13:28:35-03:00
+prj_24ce3160551a,2025-06-30T15:36:06-03:00,cus_0914bdf6e1fe,srv_3713b4663da0,Componente Lightning (LWC) - Aroeira Crédito,site,alta,1480000,0,entregue,,2025-08-02T18:50:58-03:00
+prj_8b6acc4396af,2025-07-02T19:01:31-03:00,cus_78ab1cf16e12,srv_dd39d7936257,Monitoramento de robôs em produção - Atlas Indústria,indicacao,media,890000,0,entregue,,2025-08-13T14:33:56-03:00
+prj_a7e60e4ec71c,2025-07-05T08:55:59-03:00,cus_b42a15933072,srv_7781321e83c5,Integração com Salesforce - Prisma Advogados,site,baixa,1030000,0,entregue,,2025-08-13T12:08:26-03:00
+prj_b1766ffc05fb,2025-07-05T09:36:29-03:00,cus_a8f8e01eaee8,srv_2877f5d90f56,Robô para aplicação desktop Windows - Cerrado Logística,indicacao,media,1040000,0,entregue,,2025-09-02T20:02:57-03:00
+prj_e92c5b926279,2025-07-05T22:39:46-03:00,cus_b42a15933072,srv_67f5ae02af5b,Robô para terminal mainframe via Citrix - Prisma Advogados,linkedin,media,2120000,0,entregue,,2025-08-30T14:21:34-03:00
+prj_30c7809b3401,2025-07-06T18:31:07-03:00,cus_2b1b3e2a1515,srv_ba3df7ff43b4,Agente de IA sobre dados - Jequitibá Advogados,site,alta,2150000,1,encerrado,sem_resposta_do_cliente,2025-07-30T16:16:49-03:00
+prj_81c4d9434bc9,2025-07-08T10:24:43-03:00,cus_3580317ddeab,srv_dd39d7936257,Monitoramento de robôs em produção - Boreal Comércio,indicacao,baixa,840000,0,entregue,,2025-08-18T10:37:20-03:00
+prj_6bd8f4a3ec3e,2025-07-08T18:48:51-03:00,cus_0914bdf6e1fe,srv_e6fdd7afdd84,API REST sob medida - Aroeira Crédito,site,baixa,1560000,0,entregue,,2025-08-11T17:38:16-03:00
+prj_db84aa96f629,2025-07-09T08:24:51-03:00,cus_639110db69ed,srv_4d560a3df4e7,Robô de cadastro em sistema legado web - Farol Logística,linkedin,baixa,640000,0,entregue,,2025-08-15T13:23:14-03:00
+prj_70fff474a7a3,2025-07-09T20:48:58-03:00,cus_2b1b3e2a1515,srv_dd39d7936257,Monitoramento de robôs em produção - Jequitibá Advogados,evento,baixa,720000,1,entregue,,2025-08-14T09:14:26-03:00
+prj_537574b0567a,2025-07-12T15:28:24-03:00,cus_2b1b3e2a1515,srv_ba3df7ff43b4,Agente de IA sobre dados - Jequitibá Advogados,linkedin,media,1120000,1,entregue,,2025-09-07T18:08:58-03:00
+prj_2cff45f81bdc,2025-07-14T13:49:19-03:00,cus_f50da5532735,srv_d8e049de0217,Dashboard gerencial - Nexo Comércio,indicacao,media,580000,1,entregue,,2025-09-05T23:59:03-03:00
+prj_969ecc239f3a,2025-07-21T11:41:49-03:00,cus_25c656241a9a,srv_51beb80eb7e6,Coleta documental em lote em tribunais - Vértice Crédito,linkedin,baixa,1020000,0,encerrado,escopo,2025-07-29T07:28:27-03:00
+prj_af051764c234,2025-07-23T08:13:55-03:00,cus_8fa04d3a5837,srv_3de2885951b1,Fluxo no Power Automate - Boreal Saúde,indicacao,media,380000,0,entregue,,2025-08-18T08:45:51-03:00
+prj_9cbf4d7de70c,2025-07-23T09:47:33-03:00,cus_4209c24e0be2,srv_5716dc2e343a,Leitura de documentos com OCR - Cerrado Seguros,indicacao,baixa,690000,0,entregue,,2025-08-23T19:24:17-03:00
+prj_ff3c6eb0fd0b,2025-07-25T20:39:26-03:00,cus_0914bdf6e1fe,srv_5716dc2e343a,Leitura de documentos com OCR - Aroeira Crédito,site,baixa,890000,0,entregue,,2025-09-17T13:44:12-03:00
+prj_6dbf7fbcdc35,2025-07-26T16:23:31-03:00,cus_a8f8e01eaee8,srv_49e1cd138da0,Migração de planilhas para banco de dados - Cerrado Logística,linkedin,baixa,500000,0,entregue,,2025-08-18T23:44:13-03:00
+prj_cbacc3c6bb8e,2025-07-26T20:14:49-03:00,cus_cf84750c1fb4,srv_0d18ab95668c,Portal web para clientes - Cerrado Advogados,linkedin,baixa,2040000,0,encerrado,preco,2025-08-02T10:02:53-03:00
+prj_62c8570ebac0,2025-07-28T11:27:22-03:00,cus_639110db69ed,srv_f1fac6e7170d,Customização Salesforce (Apex e Flow) - Farol Logística,indicacao,alta,2440000,0,entregue,,2025-09-20T07:30:53-03:00
+prj_a113384e62e9,2025-07-28T16:43:59-03:00,cus_f64907d41a69,srv_4d560a3df4e7,Robô de cadastro em sistema legado web - Vértice Crédito,linkedin,alta,1160000,2,encerrado,escopo,2025-08-25T09:59:44-03:00
+prj_7ad7c891a8d7,2025-07-29T08:05:29-03:00,cus_9d2dd4770a79,srv_4d560a3df4e7,Robô de cadastro em sistema legado web - Maré Indústria,linkedin,media,810000,2,entregue,,2025-09-17T15:38:42-03:00
+prj_0d9bb3b5556f,2025-07-29T10:25:32-03:00,cus_9d2dd4770a79,srv_4d560a3df4e7,Robô de cadastro em sistema legado web - Maré Indústria,evento,media,700000,2,entregue,,2025-09-08T20:29:30-03:00
+prj_7efa38a5d600,2025-07-29T10:27:20-03:00,cus_78ab1cf16e12,srv_e6fdd7afdd84,API REST sob medida - Atlas Indústria,indicacao,media,1450000,0,entregue,,2025-09-07T14:07:54-03:00
+prj_0ba40fdb105f,2025-07-29T11:11:01-03:00,cus_9d2dd4770a79,srv_7eb162f14806,Pipeline de dados - Maré Indústria,evento,baixa,1610000,1,entregue,,2025-09-17T22:21:51-03:00
+prj_7983efc08eda,2025-07-29T15:01:37-03:00,cus_9d2dd4770a79,srv_67f5ae02af5b,Robô para terminal mainframe via Citrix - Maré Indústria,site,baixa,1360000,1,encerrado,prazo,2025-08-13T19:42:17-03:00
+prj_94fc712b5567,2025-08-02T08:12:33-03:00,cus_cf84750c1fb4,srv_24108e9a3f77,Orquestrador de robôs com reprocessamento - Cerrado Advogados,indicacao,baixa,1970000,2,encerrado,sem_resposta_do_cliente,2025-09-01T13:54:50-03:00
+prj_cc2e4560d38c,2025-08-02T22:56:33-03:00,cus_2b1b3e2a1515,srv_24108e9a3f77,Orquestrador de robôs com reprocessamento - Jequitibá Advogados,site,media,2370000,0,encerrado,cliente_desistiu,2025-08-14T09:11:26-03:00
+prj_73afccd98014,2025-08-03T08:12:02-03:00,cus_9d2dd4770a79,srv_4d560a3df4e7,Robô de cadastro em sistema legado web - Maré Indústria,evento,alta,1180000,1,entregue,,2025-10-07T16:53:10-03:00
+prj_695f30c59563,2025-08-04T08:17:46-03:00,cus_c3944101594c,srv_c2baf0e02179,Conciliação de planilhas - Rota Contabilidade,linkedin,media,470000,0,entregue,,2025-09-17T09:27:48-03:00
+prj_ccaeb64c74c2,2025-08-04T14:17:18-03:00,cus_b0026583b709,srv_3713b4663da0,Componente Lightning (LWC) - Aroeira Crédito,site,alta,1090000,3,encerrado,sem_resposta_do_cliente,2025-09-23T12:02:39-03:00
+prj_f365185deafb,2025-08-05T11:01:13-03:00,cus_a8f8e01eaee8,srv_5716dc2e343a,Leitura de documentos com OCR - Cerrado Logística,evento,media,870000,1,encerrado,sem_resposta_do_cliente,2025-09-04T13:42:53-03:00
+prj_38079a8e7e3b,2025-08-06T18:29:47-03:00,cus_78ab1cf16e12,srv_c2baf0e02179,Conciliação de planilhas - Atlas Indústria,indicacao,baixa,350000,0,entregue,,2025-09-03T21:33:12-03:00
+prj_4a74e570f964,2025-08-06T20:51:52-03:00,cus_96658dc10aa5,srv_500e15c0b89b,Integração entre sistemas via API - Atlas Saúde,indicacao,baixa,800000,0,entregue,,2025-09-01T08:00:05-03:00
+prj_356243476b71,2025-08-07T11:00:16-03:00,cus_a8f8e01eaee8,srv_7f7f6c0a07c0,Robô de extração em portal web - Cerrado Logística,linkedin,media,720000,1,entregue,,2025-09-16T12:25:37-03:00
+prj_ec8566f0282f,2025-08-11T15:18:52-03:00,cus_2b1b3e2a1515,srv_d8e049de0217,Dashboard gerencial - Jequitibá Advogados,indicacao,alta,1000000,1,entregue,,2025-09-29T15:49:56-03:00
+prj_486dce576e1a,2025-08-15T21:17:47-03:00,cus_78ab1cf16e12,srv_49e1cd138da0,Migração de planilhas para banco de dados - Atlas Indústria,site,alta,980000,0,entregue,,2025-10-05T19:09:28-03:00
+prj_d3de7fba4d6d,2025-08-16T10:16:29-03:00,cus_639110db69ed,srv_f1fac6e7170d,Customização Salesforce (Apex e Flow) - Farol Logística,indicacao,baixa,1200000,0,entregue,,2025-10-01T23:22:20-03:00
+prj_d8f148fba05a,2025-08-24T10:27:36-03:00,cus_8fa04d3a5837,srv_7eb162f14806,Pipeline de dados - Boreal Saúde,site,media,2220000,0,entregue,,2025-10-09T17:21:43-03:00
+prj_317046b93080,2025-09-02T09:46:14-03:00,cus_25c656241a9a,srv_2877f5d90f56,Robô para aplicação desktop Windows - Vértice Crédito,site,media,1090000,0,entregue,,2025-10-21T17:19:33-03:00
+prj_98a547b209a1,2025-09-05T14:15:11-03:00,cus_36595eecf105,srv_e6fdd7afdd84,API REST sob medida - Tapajós Logística,indicacao,baixa,1380000,0,entregue,,2025-11-01T15:15:06-03:00
+prj_15661feb05c5,2025-09-08T20:59:49-03:00,cus_a8f8e01eaee8,srv_2877f5d90f56,Robô para aplicação desktop Windows - Cerrado Logística,evento,media,1160000,0,entregue,,2025-10-28T13:42:02-03:00
+prj_05d1c7ad6828,2025-09-12T09:31:19-03:00,cus_2b1b3e2a1515,srv_4d560a3df4e7,Robô de cadastro em sistema legado web - Jequitibá Advogados,evento,baixa,620000,0,entregue,,2025-10-15T20:45:22-03:00
+prj_8b7489366eb4,2025-09-12T20:13:26-03:00,cus_7262f4e5ce9f,srv_67f5ae02af5b,Robô para terminal mainframe via Citrix - Cerrado Saúde,indicacao,media,2100000,0,entregue,,2025-11-12T17:01:32-03:00
+prj_d54e7948c1c0,2025-09-14T19:23:00-03:00,cus_c9cd13d1ae9f,srv_7f7f6c0a07c0,Robô de extração em portal web - Maré Indústria,indicacao,media,590000,0,entregue,,2025-10-12T17:54:01-03:00
+prj_c91654e6473e,2025-09-15T16:07:30-03:00,cus_a8f8e01eaee8,srv_7eb162f14806,Pipeline de dados - Cerrado Logística,site,baixa,1790000,0,entregue,,2025-10-22T16:09:36-03:00
+prj_ecf608263c1e,2025-09-15T16:18:49-03:00,cus_a8f8e01eaee8,srv_dd39d7936257,Monitoramento de robôs em produção - Cerrado Logística,indicacao,alta,1350000,0,entregue,,2025-11-11T17:53:11-03:00
+prj_c538620860cb,2025-09-16T11:46:49-03:00,cus_fa3a88d1ccef,srv_5716dc2e343a,Leitura de documentos com OCR - Litoral Advogados,linkedin,baixa,700000,0,entregue,,2025-10-14T19:01:12-03:00
+prj_7c4f48e4a7a0,2025-09-16T13:56:26-03:00,cus_25d1cb23f872,srv_5716dc2e343a,Leitura de documentos com OCR - Maré Comércio,indicacao,media,870000,1,entregue,,2025-11-18T20:35:29-03:00
+prj_9a31797d8ce5,2025-09-18T18:10:44-03:00,cus_a8f8e01eaee8,srv_24108e9a3f77,Orquestrador de robôs com reprocessamento - Cerrado Logística,linkedin,baixa,2320000,0,entregue,,2025-11-26T13:46:25-03:00
+prj_2777607671dc,2025-09-21T08:54:39-03:00,cus_2b1b3e2a1515,srv_ba3df7ff43b4,Agente de IA sobre dados - Jequitibá Advogados,linkedin,baixa,1180000,0,entregue,,2025-11-09T23:31:24-03:00
+prj_2efe4238e3e7,2025-09-21T13:03:56-03:00,cus_25c656241a9a,srv_2877f5d90f56,Robô para aplicação desktop Windows - Vértice Crédito,site,baixa,730000,2,encerrado,prazo,2025-10-15T19:45:24-03:00
+prj_d554fadf7633,2025-09-21T22:46:00-03:00,cus_a8f8e01eaee8,srv_7f7f6c0a07c0,Robô de extração em portal web - Cerrado Logística,indicacao,media,610000,0,entregue,,2025-10-24T18:11:55-03:00
+prj_e17f348d9ed6,2025-09-22T20:13:50-03:00,cus_639110db69ed,srv_0d18ab95668c,Portal web para clientes - Farol Logística,evento,baixa,1850000,1,entregue,,2025-11-30T08:14:44-03:00
+prj_4cbffa9da822,2025-09-24T21:33:25-03:00,cus_a8f8e01eaee8,srv_7f7f6c0a07c0,Robô de extração em portal web - Cerrado Logística,linkedin,baixa,540000,1,encerrado,sem_resposta_do_cliente,2025-10-15T09:24:12-03:00
+prj_3145d4c56370,2025-09-26T08:27:13-03:00,cus_c3944101594c,srv_2877f5d90f56,Robô para aplicação desktop Windows - Rota Contabilidade,indicacao,alta,1490000,2,encerrado,sem_resposta_do_cliente,2025-10-24T09:46:54-03:00
+prj_f0a19255671e,2025-09-29T12:05:38-03:00,cus_a8f8e01eaee8,srv_7eb162f14806,Pipeline de dados - Cerrado Logística,evento,baixa,1510000,0,entregue,,2025-11-25T09:08:40-03:00
+prj_e825049ad899,2025-09-29T12:57:56-03:00,cus_d2762f5968fe,srv_2877f5d90f56,Robô para aplicação desktop Windows - Jequitibá Logística,indicacao,media,1120000,0,entregue,,2025-11-26T17:45:46-03:00
+prj_6c092d0a9f4f,2025-09-30T17:22:17-03:00,cus_c8d383cfde0c,srv_67f5ae02af5b,Robô para terminal mainframe via Citrix - Horizonte Saúde,indicacao,baixa,1390000,1,entregue,,2025-11-28T23:13:03-03:00
+prj_092e9fab2457,2025-10-01T09:23:46-03:00,cus_a8f8e01eaee8,srv_51beb80eb7e6,Coleta documental em lote em tribunais - Cerrado Logística,indicacao,alta,2320000,0,entregue,,2025-11-19T20:10:17-03:00
+prj_289a5e38ad4b,2025-10-04T08:22:56-03:00,cus_a8f8e01eaee8,srv_2877f5d90f56,Robô para aplicação desktop Windows - Cerrado Logística,linkedin,baixa,970000,1,entregue,,2025-11-16T14:14:29-03:00
+prj_55ad66554b94,2025-10-04T09:09:39-03:00,cus_1a38731e1fbe,srv_7eb162f14806,Pipeline de dados - Aurora Seguros,indicacao,baixa,1750000,0,entregue,,2025-11-27T09:30:33-03:00
+prj_d34794cc5d04,2025-10-09T18:42:29-03:00,cus_a8f8e01eaee8,srv_ba3df7ff43b4,Agente de IA sobre dados - Cerrado Logística,linkedin,baixa,980000,0,entregue,,2025-11-21T08:54:05-03:00
+prj_3b36c46e2312,2025-10-09T19:04:06-03:00,cus_a8f8e01eaee8,srv_3de2885951b1,Fluxo no Power Automate - Cerrado Logística,site,media,350000,1,encerrado,sem_resposta_do_cliente,2025-11-10T13:41:51-03:00
+prj_12b9ee57b281,2025-10-11T19:09:55-03:00,cus_639110db69ed,srv_f1fac6e7170d,Customização Salesforce (Apex e Flow) - Farol Logística,indicacao,baixa,1230000,0,entregue,,2025-11-29T21:26:03-03:00
+prj_de1f1619467b,2025-10-13T16:22:20-03:00,cus_a8f8e01eaee8,srv_24108e9a3f77,Orquestrador de robôs com reprocessamento - Cerrado Logística,site,alta,4250000,0,entregue,,2026-01-12T09:00:33-03:00
+prj_61a2eb14a491,2025-10-13T20:48:22-03:00,cus_1a38731e1fbe,srv_2877f5d90f56,Robô para aplicação desktop Windows - Aurora Seguros,site,alta,1790000,1,entregue,,2025-12-23T19:07:06-03:00
+prj_78460474927c,2025-10-14T15:42:35-03:00,cus_2b1b3e2a1515,srv_3713b4663da0,Componente Lightning (LWC) - Jequitibá Advogados,site,media,980000,0,entregue,,2025-12-01T07:26:21-03:00
+prj_37ea3bed7866,2025-10-14T21:06:40-03:00,cus_eae005fd3470,srv_500e15c0b89b,Integração entre sistemas via API - Rota Indústria,linkedin,media,930000,0,encerrado,sem_orcamento,2025-10-24T20:24:15-03:00
+prj_d10327bafa9f,2025-10-14T21:49:34-03:00,cus_2b1b3e2a1515,srv_ba3df7ff43b4,Agente de IA sobre dados - Jequitibá Advogados,linkedin,baixa,1250000,0,encerrado,prazo,2025-10-21T14:24:01-03:00
+prj_4b814a84742f,2025-10-16T19:28:33-03:00,cus_36595eecf105,srv_0d18ab95668c,Portal web para clientes - Tapajós Logística,site,alta,3230000,2,entregue,,2026-01-26T07:39:51-03:00
+prj_8bf6d88b12dd,2025-10-16T22:58:52-03:00,cus_71308b76151a,srv_7f7f6c0a07c0,Robô de extração em portal web - Solaris Advogados,indicacao,media,630000,1,entregue,,2025-12-01T11:55:20-03:00
+prj_39819a9d9226,2025-10-18T13:51:55-03:00,cus_ec8d75866856,srv_f1fac6e7170d,Customização Salesforce (Apex e Flow) - Solaris Seguros,evento,media,1560000,0,encerrado,sem_orcamento,2025-10-23T17:14:47-03:00
+prj_dcaaf6a5451e,2025-10-18T14:08:52-03:00,cus_ec8d75866856,srv_7eb162f14806,Pipeline de dados - Solaris Seguros,site,baixa,1410000,0,entregue,,2025-12-18T10:10:48-03:00
+prj_bdcddaab6822,2025-10-18T18:49:20-03:00,cus_ec8d75866856,srv_c2baf0e02179,Conciliação de planilhas - Solaris Seguros,indicacao,alta,640000,0,entregue,,2025-11-21T23:43:47-03:00
+prj_b0e28479a8f0,2025-10-18T20:11:01-03:00,cus_ec8d75866856,srv_67f5ae02af5b,Robô para terminal mainframe via Citrix - Solaris Seguros,evento,baixa,1480000,1,encerrado,sem_resposta_do_cliente,2025-11-12T13:32:57-03:00
+prj_131eb238328e,2025-10-18T22:09:03-03:00,cus_ec8d75866856,srv_51beb80eb7e6,Coleta documental em lote em tribunais - Solaris Seguros,linkedin,media,1600000,0,entregue,,2025-12-09T22:05:35-03:00
+prj_f2c5a2da4094,2025-10-18T22:38:06-03:00,cus_ec8d75866856,srv_2877f5d90f56,Robô para aplicação desktop Windows - Solaris Seguros,linkedin,media,1120000,0,entregue,,2025-11-28T11:22:13-03:00
+prj_9708c2c6b5e5,2025-10-19T22:13:33-03:00,cus_a8f8e01eaee8,srv_4d560a3df4e7,Robô de cadastro em sistema legado web - Cerrado Logística,indicacao,media,940000,1,encerrado,sem_resposta_do_cliente,2025-11-13T11:22:20-03:00
+prj_7b92a41dbb19,2025-10-22T18:31:17-03:00,cus_cf84750c1fb4,srv_24108e9a3f77,Orquestrador de robôs com reprocessamento - Cerrado Advogados,indicacao,baixa,1910000,0,entregue,,2025-12-10T11:08:53-03:00
+prj_bc58196e2064,2025-10-22T19:12:44-03:00,cus_96658dc10aa5,srv_0d18ab95668c,Portal web para clientes - Atlas Saúde,site,media,1900000,0,entregue,,2025-12-28T15:29:26-03:00
+prj_f5f21b991e2c,2025-10-23T15:00:29-03:00,cus_2b1b3e2a1515,srv_dd39d7936257,Monitoramento de robôs em produção - Jequitibá Advogados,evento,baixa,670000,0,entregue,,2025-11-25T18:03:48-03:00
+prj_92de0df8e9eb,2025-10-23T22:59:37-03:00,cus_639110db69ed,srv_51beb80eb7e6,Coleta documental em lote em tribunais - Farol Logística,linkedin,alta,2120000,1,encerrado,sem_resposta_do_cliente,2025-11-19T13:20:26-03:00
+prj_4b4fafafda3d,2025-10-26T17:32:25-03:00,cus_6ff11137142d,srv_49e1cd138da0,Migração de planilhas para banco de dados - Jequitibá Seguros,site,baixa,660000,0,entregue,,2025-12-25T17:08:23-03:00
+prj_dcf8987873bb,2025-10-27T08:13:14-03:00,cus_2b1b3e2a1515,srv_0d18ab95668c,Portal web para clientes - Jequitibá Advogados,evento,baixa,1640000,0,entregue,,2025-12-09T20:51:00-03:00
+prj_2e18b22bf44f,2025-10-27T18:22:30-03:00,cus_639110db69ed,srv_c2baf0e02179,Conciliação de planilhas - Farol Logística,indicacao,alta,730000,0,entregue,,2025-12-20T10:50:04-03:00
+prj_23cc6ecc60b6,2025-10-30T10:42:11-03:00,cus_78ab1cf16e12,srv_d8e049de0217,Dashboard gerencial - Atlas Indústria,linkedin,media,670000,0,entregue,,2025-12-12T22:45:10-03:00
+prj_d5d44c348fa9,2025-11-05T18:11:33-03:00,cus_a8f8e01eaee8,srv_5716dc2e343a,Leitura de documentos com OCR - Cerrado Logística,evento,alta,1410000,0,entregue,,2025-12-17T11:22:33-03:00
+prj_a1d8507bd7aa,2025-11-08T21:43:24-03:00,cus_4209c24e0be2,srv_24108e9a3f77,Orquestrador de robôs com reprocessamento - Cerrado Seguros,linkedin,baixa,2290000,0,encerrado,prazo,2025-11-13T08:36:53-03:00
+prj_1ff49f0a9435,2025-11-10T15:48:06-03:00,cus_639110db69ed,srv_4d560a3df4e7,Robô de cadastro em sistema legado web - Farol Logística,linkedin,baixa,510000,1,encerrado,preco,2025-11-26T14:44:10-03:00
+prj_ec1a1adc4a36,2025-11-11T13:01:14-03:00,cus_cf84750c1fb4,srv_2877f5d90f56,Robô para aplicação desktop Windows - Cerrado Advogados,site,alta,1650000,0,entregue,,2026-01-18T09:12:37-03:00
+prj_cde4c36f14d8,2025-11-13T20:45:34-03:00,cus_0914bdf6e1fe,srv_3713b4663da0,Componente Lightning (LWC) - Aroeira Crédito,site,media,930000,0,encerrado,mudanca_de_prioridade,2025-12-05T10:57:43-03:00
+prj_279c058a321a,2025-11-15T09:21:08-03:00,cus_2b1b3e2a1515,srv_c2baf0e02179,Conciliação de planilhas - Jequitibá Advogados,indicacao,alta,550000,0,entregue,,2025-12-20T19:58:13-03:00
+prj_9d69cf347ab7,2025-11-15T21:14:47-03:00,cus_9d2dd4770a79,srv_c2baf0e02179,Conciliação de planilhas - Maré Indústria,site,alta,570000,1,encerrado,preco,2025-11-29T20:54:05-03:00
+prj_b8fdff81ef74,2025-11-19T15:33:38-03:00,cus_2b1b3e2a1515,srv_ba3df7ff43b4,Agente de IA sobre dados - Jequitibá Advogados,linkedin,baixa,1180000,0,entregue,,2026-01-12T08:11:27-03:00
+prj_2bbf1e35c4ac,2025-11-20T10:24:35-03:00,cus_f50da5532735,srv_49e1cd138da0,Migração de planilhas para banco de dados - Nexo Comércio,linkedin,alta,890000,2,entregue,,2026-01-21T14:07:34-03:00
+prj_ccdf1d3ebb34,2025-11-20T17:12:27-03:00,cus_884be6e0ce9a,srv_49e1cd138da0,Migração de planilhas para banco de dados - Rota Contabilidade,linkedin,baixa,670000,0,entregue,,2026-01-06T20:09:43-03:00
+prj_0b56ec02db4b,2025-11-24T12:09:41-03:00,cus_2b1b3e2a1515,srv_67f5ae02af5b,Robô para terminal mainframe via Citrix - Jequitibá Advogados,evento,alta,3320000,0,entregue,,2026-01-23T10:48:38-03:00
+prj_2ce4599df924,2025-11-25T10:45:34-03:00,cus_639110db69ed,srv_0d18ab95668c,Portal web para clientes - Farol Logística,indicacao,alta,3040000,1,entregue,,2026-03-19T13:36:20-03:00
+prj_c09d557fbc44,2025-11-28T21:27:50-03:00,cus_0914bdf6e1fe,srv_f1fac6e7170d,Customização Salesforce (Apex e Flow) - Aroeira Crédito,site,baixa,1160000,0,entregue,,2026-01-28T15:43:03-03:00
+prj_633bffffaed0,2025-11-29T14:02:57-03:00,cus_1a38731e1fbe,srv_5716dc2e343a,Leitura de documentos com OCR - Aurora Seguros,site,baixa,950000,0,entregue,,2026-01-11T21:34:59-03:00
+prj_00256416b908,2025-11-29T18:37:23-03:00,cus_36595eecf105,srv_24108e9a3f77,Orquestrador de robôs com reprocessamento - Tapajós Logística,indicacao,media,2620000,0,entregue,,2026-01-15T13:37:59-03:00
+prj_293572d3fb63,2025-12-01T15:59:24-03:00,cus_ec8d75866856,srv_24108e9a3f77,Orquestrador de robôs com reprocessamento - Solaris Seguros,indicacao,media,2940000,1,entregue,,2026-02-08T13:56:40-03:00
+prj_1d6a62d59c19,2025-12-02T12:47:59-03:00,cus_639110db69ed,srv_4d560a3df4e7,Robô de cadastro em sistema legado web - Farol Logística,site,media,820000,0,entregue,,2026-01-05T17:56:43-03:00
+prj_614789ed54ec,2025-12-02T19:49:26-03:00,cus_c3944101594c,srv_c2baf0e02179,Conciliação de planilhas - Rota Contabilidade,site,media,400000,0,entregue,,2025-12-31T23:29:57-03:00
+prj_057eccfa15f3,2025-12-03T08:43:06-03:00,cus_c3944101594c,srv_24108e9a3f77,Orquestrador de robôs com reprocessamento - Rota Contabilidade,linkedin,baixa,2020000,1,entregue,,2026-02-21T15:41:18-03:00
+prj_835f996307f5,2025-12-05T08:28:56-03:00,cus_a8f8e01eaee8,srv_67f5ae02af5b,Robô para terminal mainframe via Citrix - Cerrado Logística,indicacao,media,1690000,0,entregue,,2026-02-01T08:25:06-03:00
+prj_73131038b2df,2025-12-06T08:59:11-03:00,cus_2b1b3e2a1515,srv_c2baf0e02179,Conciliação de planilhas - Jequitibá Advogados,indicacao,media,520000,0,entregue,,2026-01-08T10:41:47-03:00
+prj_0e60ec161f39,2025-12-06T13:50:42-03:00,cus_96658dc10aa5,srv_49e1cd138da0,Migração de planilhas para banco de dados - Atlas Saúde,indicacao,media,570000,1,encerrado,cliente_desistiu,2026-01-07T09:21:29-03:00
+prj_2568221b8fd7,2025-12-07T13:22:52-03:00,cus_a01814ad9247,srv_5716dc2e343a,Leitura de documentos com OCR - Ipê Advogados,indicacao,media,1170000,0,entregue,,2026-02-01T07:56:58-03:00
+prj_57ff55481d28,2025-12-08T18:17:42-03:00,cus_f1eccf8e0d99,srv_7f7f6c0a07c0,Robô de extração em portal web - Serra Azul Indústria,indicacao,alta,1020000,1,encerrado,sem_resposta_do_cliente,2026-01-05T10:30:10-03:00
+prj_bf2c1fd1f34a,2025-12-10T12:27:25-03:00,cus_a8f8e01eaee8,srv_51beb80eb7e6,Coleta documental em lote em tribunais - Cerrado Logística,linkedin,baixa,1150000,1,entregue,,2026-02-10T11:57:09-03:00
+prj_e79a52b22c3a,2025-12-12T08:08:51-03:00,cus_71308b76151a,srv_0d18ab95668c,Portal web para clientes - Solaris Advogados,site,media,2310000,1,entregue,,2026-02-25T11:55:31-03:00
+prj_61f863f4c1ae,2025-12-13T13:39:31-03:00,cus_25d1cb23f872,srv_f1fac6e7170d,Customização Salesforce (Apex e Flow) - Maré Comércio,site,baixa,1490000,0,entregue,,2026-01-28T12:06:59-03:00
+prj_454c976ec5bc,2025-12-13T18:29:31-03:00,cus_2b1b3e2a1515,srv_0d18ab95668c,Portal web para clientes - Jequitibá Advogados,site,media,2290000,0,entregue,,2026-02-12T21:22:52-03:00
+prj_cc876b1ca987,2025-12-17T22:38:02-03:00,cus_8fa04d3a5837,srv_51beb80eb7e6,Coleta documental em lote em tribunais - Boreal Saúde,evento,alta,2320000,0,entregue,,2026-02-13T18:29:39-03:00
+prj_32c192f17661,2025-12-19T18:14:58-03:00,cus_4209c24e0be2,srv_0d18ab95668c,Portal web para clientes - Cerrado Seguros,linkedin,baixa,2010000,0,encerrado,preco,2025-12-26T09:48:32-03:00
+prj_3cdfa05226d2,2025-12-20T15:13:39-03:00,cus_2b1b3e2a1515,srv_51beb80eb7e6,Coleta documental em lote em tribunais - Jequitibá Advogados,indicacao,alta,2210000,0,entregue,,2026-02-16T20:48:08-03:00
+prj_a8702d9710e6,2025-12-25T08:24:13-03:00,cus_78ab1cf16e12,srv_7f7f6c0a07c0,Robô de extração em portal web - Atlas Indústria,site,alta,970000,1,entregue,,2026-02-12T16:08:45-03:00
+prj_393aa0a93bbd,2025-12-25T20:35:54-03:00,cus_ec8d75866856,srv_f1fac6e7170d,Customização Salesforce (Apex e Flow) - Solaris Seguros,indicacao,baixa,1240000,1,encerrado,sem_resposta_do_cliente,2026-01-23T13:22:07-03:00
+prj_79e58450334a,2025-12-27T10:32:47-03:00,cus_0ff4cceccc6f,srv_7eb162f14806,Pipeline de dados - Nexo Indústria,evento,media,1520000,2,entregue,,2026-03-17T11:08:42-03:00
+prj_f2435fb4ac7e,2025-12-27T14:06:22-03:00,cus_884be6e0ce9a,srv_dd39d7936257,Monitoramento de robôs em produção - Rota Contabilidade,site,media,800000,0,entregue,,2026-01-30T23:29:48-03:00
+prj_548b9bb7df82,2026-01-03T14:39:03-03:00,cus_418af67b6b28,srv_0d18ab95668c,Portal web para clientes - Prisma Crédito,linkedin,alta,2740000,0,entregue,,2026-04-11T08:29:32-03:00
+prj_c3f02831b07e,2026-01-03T21:26:04-03:00,cus_78ab1cf16e12,srv_49e1cd138da0,Migração de planilhas para banco de dados - Atlas Indústria,site,media,750000,1,encerrado,sem_resposta_do_cliente,2026-02-02T13:40:39-03:00
+prj_975e1b27ead5,2026-01-04T08:33:54-03:00,cus_a8f8e01eaee8,srv_5716dc2e343a,Leitura de documentos com OCR - Cerrado Logística,site,media,900000,0,entregue,,2026-02-16T10:25:53-03:00
+prj_99d8dfd21cd9,2026-01-07T13:11:18-03:00,cus_a8f8e01eaee8,srv_67f5ae02af5b,Robô para terminal mainframe via Citrix - Cerrado Logística,site,media,1810000,2,encerrado,sem_resposta_do_cliente,2026-02-10T10:17:15-03:00
+prj_96dd6c82a890,2026-01-08T09:49:57-03:00,cus_a01814ad9247,srv_e6fdd7afdd84,API REST sob medida - Ipê Advogados,linkedin,alta,2200000,0,entregue,,2026-04-10T12:07:25-03:00
+prj_d294f5a82815,2026-01-08T21:49:12-03:00,cus_71308b76151a,srv_2877f5d90f56,Robô para aplicação desktop Windows - Solaris Advogados,indicacao,alta,1960000,0,entregue,,2026-03-18T15:46:28-03:00
+prj_2dd1d45b6454,2026-01-11T09:24:03-03:00,cus_1a38731e1fbe,srv_3de2885951b1,Fluxo no Power Automate - Aurora Seguros,site,media,440000,1,entregue,,2026-02-14T17:49:14-03:00
+prj_5c7f35cefea3,2026-01-14T08:54:43-03:00,cus_a8f8e01eaee8,srv_f1fac6e7170d,Customização Salesforce (Apex e Flow) - Cerrado Logística,site,baixa,1520000,0,encerrado,sem_orcamento,2026-01-21T11:29:24-03:00
+prj_cc58bcb4e4bd,2026-01-16T13:05:51-03:00,cus_a8f8e01eaee8,srv_500e15c0b89b,Integração entre sistemas via API - Cerrado Logística,site,media,1040000,1,entregue,,2026-03-21T09:16:58-03:00
+prj_d9b69c3f58a4,2026-01-17T15:00:28-03:00,cus_8fa04d3a5837,srv_dd39d7936257,Monitoramento de robôs em produção - Boreal Saúde,linkedin,media,890000,1,entregue,,2026-03-02T07:19:23-03:00
+prj_b32281f33eac,2026-01-17T17:41:03-03:00,cus_639110db69ed,srv_d8e049de0217,Dashboard gerencial - Farol Logística,evento,alta,940000,0,entregue,,2026-03-01T17:47:23-03:00
+prj_d09f5fc439e8,2026-01-17T20:38:49-03:00,cus_0343c0763f76,srv_dd39d7936257,Monitoramento de robôs em produção - Atlas Seguros,evento,baixa,730000,0,entregue,,2026-02-28T14:36:37-03:00
+prj_d5c4b30ab917,2026-01-18T11:27:07-03:00,cus_96658dc10aa5,srv_24108e9a3f77,Orquestrador de robôs com reprocessamento - Atlas Saúde,site,baixa,2030000,0,entregue,,2026-03-12T14:29:09-03:00
+prj_e7515d4b0d82,2026-01-18T16:51:37-03:00,cus_a8f8e01eaee8,srv_500e15c0b89b,Integração entre sistemas via API - Cerrado Logística,linkedin,baixa,920000,0,entregue,,2026-02-21T19:41:04-03:00
+prj_8098580d2253,2026-01-21T13:05:44-03:00,cus_639110db69ed,srv_2877f5d90f56,Robô para aplicação desktop Windows - Farol Logística,site,alta,1700000,0,entregue,,2026-03-16T13:18:22-03:00
+prj_2913cb764507,2026-01-22T12:53:30-03:00,cus_a8f8e01eaee8,srv_3de2885951b1,Fluxo no Power Automate - Cerrado Logística,linkedin,media,370000,2,encerrado,sem_resposta_do_cliente,2026-02-25T17:54:14-03:00
+prj_7951ec7b22be,2026-01-22T19:02:59-03:00,cus_78ab1cf16e12,srv_7781321e83c5,Integração com Salesforce - Atlas Indústria,site,baixa,1130000,2,encerrado,sem_resposta_do_cliente,2026-02-23T13:44:52-03:00
+prj_76ba45725c66,2026-01-23T11:56:37-03:00,cus_ec8d75866856,srv_5716dc2e343a,Leitura de documentos com OCR - Solaris Seguros,indicacao,baixa,850000,0,encerrado,escopo,2026-01-27T17:24:26-03:00
+prj_ec3f6c13275e,2026-01-26T10:08:23-03:00,cus_2b1b3e2a1515,srv_3713b4663da0,Componente Lightning (LWC) - Jequitibá Advogados,site,baixa,690000,0,entregue,,2026-03-16T18:26:18-03:00
+prj_73fe6a934151,2026-01-27T08:16:05-03:00,cus_6ff11137142d,srv_4d560a3df4e7,Robô de cadastro em sistema legado web - Jequitibá Seguros,site,baixa,590000,0,entregue,,2026-02-28T08:39:48-03:00
+prj_2cc6c3c21e50,2026-01-27T18:27:10-03:00,cus_639110db69ed,srv_7f7f6c0a07c0,Robô de extração em portal web - Farol Logística,site,baixa,500000,1,entregue,,2026-03-25T08:18:23-03:00
+prj_df4800048910,2026-01-28T13:40:57-03:00,cus_884be6e0ce9a,srv_e6fdd7afdd84,API REST sob medida - Rota Contabilidade,indicacao,alta,2830000,0,encerrado,preco,2026-02-05T17:23:34-03:00
+prj_15b98c207c8b,2026-01-28T22:06:40-03:00,cus_2b1b3e2a1515,srv_2877f5d90f56,Robô para aplicação desktop Windows - Jequitibá Advogados,indicacao,alta,1510000,1,entregue,,2026-04-12T21:56:46-03:00
+prj_d03cd20abaae,2026-01-30T16:04:22-03:00,cus_66677d443e5e,srv_7eb162f14806,Pipeline de dados - Prisma Contabilidade,indicacao,media,1930000,0,entregue,,2026-03-28T14:19:06-03:00
+prj_dce202f536ef,2026-01-31T08:05:20-03:00,cus_f1eccf8e0d99,srv_f1fac6e7170d,Customização Salesforce (Apex e Flow) - Serra Azul Indústria,indicacao,media,1490000,0,entregue,,2026-03-25T22:08:09-03:00
+prj_5247a092d93e,2026-01-31T19:48:04-03:00,cus_a8f8e01eaee8,srv_49e1cd138da0,Migração de planilhas para banco de dados - Cerrado Logística,indicacao,media,670000,1,encerrado,sem_resposta_do_cliente,2026-02-23T10:31:20-03:00
+prj_93f06c2638dd,2026-02-02T19:07:39-03:00,cus_3580317ddeab,srv_d8e049de0217,Dashboard gerencial - Boreal Comércio,linkedin,baixa,630000,0,encerrado,preco,2026-02-12T17:43:37-03:00
+prj_04643f52d9c0,2026-02-03T11:23:00-03:00,cus_a8f8e01eaee8,srv_f1fac6e7170d,Customização Salesforce (Apex e Flow) - Cerrado Logística,linkedin,media,1650000,0,entregue,,2026-04-04T15:21:05-03:00
+prj_a2aa378c659e,2026-02-04T12:23:52-03:00,cus_2b1b3e2a1515,srv_ba3df7ff43b4,Agente de IA sobre dados - Jequitibá Advogados,linkedin,alta,2060000,0,entregue,,2026-03-15T17:25:26-03:00
+prj_732fc932ab96,2026-02-04T13:37:46-03:00,cus_d2762f5968fe,srv_c2baf0e02179,Conciliação de planilhas - Jequitibá Logística,site,media,390000,1,encerrado,optou_por_concorrente,2026-02-18T10:57:40-03:00
+prj_8150e0c9c948,2026-02-06T16:14:11-03:00,cus_a8f8e01eaee8,srv_4d560a3df4e7,Robô de cadastro em sistema legado web - Cerrado Logística,linkedin,baixa,610000,1,entregue,,2026-04-15T11:30:18-03:00
+prj_b2a0f8512121,2026-02-07T16:49:42-03:00,cus_a8f8e01eaee8,srv_2877f5d90f56,Robô para aplicação desktop Windows - Cerrado Logística,indicacao,baixa,1090000,0,encerrado,prazo,2026-02-11T16:04:47-03:00
+prj_6f0f5fdcc7ee,2026-02-08T15:39:11-03:00,cus_2b1b3e2a1515,srv_24108e9a3f77,Orquestrador de robôs com reprocessamento - Jequitibá Advogados,linkedin,baixa,1810000,0,encerrado,cliente_desistiu,2026-03-02T10:55:42-03:00
+prj_c7edea0271e4,2026-02-08T17:41:25-03:00,cus_78ab1cf16e12,srv_500e15c0b89b,Integração entre sistemas via API - Atlas Indústria,linkedin,alta,1460000,0,entregue,,2026-03-19T08:13:30-03:00
+prj_b1c8d50a1e39,2026-02-09T10:45:32-03:00,cus_8ad3c8745efb,srv_67f5ae02af5b,Robô para terminal mainframe via Citrix - Farol Comércio,indicacao,baixa,1580000,0,encerrado,cliente_desistiu,2026-02-26T12:44:41-03:00
+prj_8da4f9166fa8,2026-02-10T10:55:22-03:00,cus_4e62d52db97a,srv_67f5ae02af5b,Robô para terminal mainframe via Citrix - Solaris Comércio,evento,alta,2490000,0,entregue,,2026-05-07T10:25:41-03:00
+prj_53df70701ba6,2026-02-16T13:15:55-03:00,cus_a8f8e01eaee8,srv_51beb80eb7e6,Coleta documental em lote em tribunais - Cerrado Logística,indicacao,media,1120000,2,entregue,,2026-04-19T14:00:18-03:00
+prj_72fefdc23772,2026-02-16T18:52:18-03:00,cus_a8f8e01eaee8,srv_7f7f6c0a07c0,Robô de extração em portal web - Cerrado Logística,indicacao,media,640000,1,entregue,,2026-04-04T09:43:01-03:00
+prj_55625d91ccec,2026-02-18T13:15:33-03:00,cus_3580317ddeab,srv_f1fac6e7170d,Customização Salesforce (Apex e Flow) - Boreal Comércio,indicacao,media,1620000,0,encerrado,sem_resposta_do_cliente,2026-03-20T09:47:57-03:00
+prj_cc3effe97232,2026-02-25T17:17:19-03:00,cus_f50da5532735,srv_0d18ab95668c,Portal web para clientes - Nexo Comércio,linkedin,alta,3280000,1,entregue,,2026-05-27T20:45:48-03:00
+prj_5b3d7f2a1e7c,2026-02-26T09:53:50-03:00,cus_a8f8e01eaee8,srv_f1fac6e7170d,Customização Salesforce (Apex e Flow) - Cerrado Logística,indicacao,media,1390000,2,entregue,,2026-05-21T16:37:11-03:00
+prj_e58118d12687,2026-02-28T21:47:46-03:00,cus_a8f8e01eaee8,srv_7eb162f14806,Pipeline de dados - Cerrado Logística,linkedin,media,1810000,0,entregue,,2026-04-24T22:35:43-03:00
+prj_6bf82001e470,2026-03-02T08:36:02-03:00,cus_f1eccf8e0d99,srv_4d560a3df4e7,Robô de cadastro em sistema legado web - Serra Azul Indústria,site,alta,1040000,0,entregue,,2026-04-19T18:30:38-03:00
+prj_2dd93719f8d9,2026-03-02T21:04:31-03:00,cus_4209c24e0be2,srv_7f7f6c0a07c0,Robô de extração em portal web - Cerrado Seguros,indicacao,media,740000,0,entregue,,2026-03-29T10:05:52-03:00
+prj_c853bc5542e1,2026-03-03T18:28:23-03:00,cus_a8f8e01eaee8,srv_ba3df7ff43b4,Agente de IA sobre dados - Cerrado Logística,linkedin,media,1340000,0,entregue,,2026-04-19T10:45:36-03:00
+prj_6dffd94336fd,2026-03-07T12:54:45-03:00,cus_a8f8e01eaee8,srv_3de2885951b1,Fluxo no Power Automate - Cerrado Logística,linkedin,baixa,370000,0,entregue,,2026-04-24T16:40:05-03:00
+prj_0e659ebac2ad,2026-03-08T15:08:49-03:00,cus_7262f4e5ce9f,srv_3de2885951b1,Fluxo no Power Automate - Cerrado Saúde,linkedin,media,400000,0,entregue,,2026-04-18T18:36:38-03:00
+prj_9de2fd3ff952,2026-03-08T19:31:19-03:00,cus_2b1b3e2a1515,srv_500e15c0b89b,Integração entre sistemas via API - Jequitibá Advogados,indicacao,media,1050000,1,encerrado,cliente_desistiu,2026-04-06T16:30:27-03:00
+prj_15dcb535c90b,2026-03-09T20:59:28-03:00,cus_2b1b3e2a1515,srv_2877f5d90f56,Robô para aplicação desktop Windows - Jequitibá Advogados,indicacao,baixa,930000,0,entregue,,2026-04-28T12:02:04-03:00
+prj_fc9c9a0f6676,2026-03-10T13:50:56-03:00,cus_78ab1cf16e12,srv_2877f5d90f56,Robô para aplicação desktop Windows - Atlas Indústria,site,media,1030000,0,entregue,,2026-04-22T14:06:04-03:00
+prj_520619e01096,2026-03-11T15:32:04-03:00,cus_a8f8e01eaee8,srv_d8e049de0217,Dashboard gerencial - Cerrado Logística,linkedin,media,660000,0,entregue,,2026-05-01T11:31:58-03:00
+prj_1b46f9d7669a,2026-03-12T21:27:15-03:00,cus_a8f8e01eaee8,srv_24108e9a3f77,Orquestrador de robôs com reprocessamento - Cerrado Logística,linkedin,baixa,2000000,0,entregue,,2026-05-02T18:29:52-03:00
+prj_ca63d3d0baad,2026-03-14T09:08:50-03:00,cus_3580317ddeab,srv_7eb162f14806,Pipeline de dados - Boreal Comércio,linkedin,media,1750000,0,entregue,,2026-05-20T23:19:02-03:00
+prj_56ff66fda812,2026-03-15T09:46:10-03:00,cus_639110db69ed,srv_7eb162f14806,Pipeline de dados - Farol Logística,site,baixa,1360000,2,encerrado,sem_resposta_do_cliente,2026-04-16T14:36:20-03:00
+prj_37275969459b,2026-03-16T11:14:14-03:00,cus_f50da5532735,srv_7f7f6c0a07c0,Robô de extração em portal web - Nexo Comércio,site,media,740000,0,entregue,,2026-04-18T07:57:48-03:00
+prj_74e60f83af84,2026-03-17T14:24:46-03:00,cus_a8f8e01eaee8,srv_d8e049de0217,Dashboard gerencial - Cerrado Logística,linkedin,media,660000,0,entregue,,2026-04-16T10:51:20-03:00
+prj_7263e1e077aa,2026-03-19T20:12:36-03:00,cus_639110db69ed,srv_ba3df7ff43b4,Agente de IA sobre dados - Farol Logística,indicacao,baixa,930000,2,encerrado,escopo,2026-04-19T12:32:16-03:00
+prj_bacc5ea6bf2c,2026-03-20T22:15:12-03:00,cus_a8f8e01eaee8,srv_0d18ab95668c,Portal web para clientes - Cerrado Logística,indicacao,baixa,1680000,0,entregue,,2026-06-12T16:30:18-03:00
+prj_d076ddad317e,2026-03-23T16:12:04-03:00,cus_a01814ad9247,srv_7eb162f14806,Pipeline de dados - Ipê Advogados,linkedin,media,2260000,0,entregue,,2026-06-04T22:03:51-03:00
+prj_f33bc9d72abb,2026-03-24T11:35:55-03:00,cus_b0026583b709,srv_e6fdd7afdd84,API REST sob medida - Aroeira Crédito,linkedin,media,1530000,1,entregue,,2026-05-16T07:48:13-03:00
+prj_f477649bc78a,2026-03-24T17:11:47-03:00,cus_639110db69ed,srv_d8e049de0217,Dashboard gerencial - Farol Logística,indicacao,media,890000,0,encerrado,preco,2026-03-29T20:16:56-03:00
+prj_d7d2f88fbdec,2026-03-24T22:25:32-03:00,cus_a8f8e01eaee8,srv_51beb80eb7e6,Coleta documental em lote em tribunais - Cerrado Logística,indicacao,alta,1920000,1,encerrado,sem_resposta_do_cliente,2026-04-20T12:39:33-03:00
+prj_6ddd5c02d213,2026-03-25T21:16:44-03:00,cus_a8f8e01eaee8,srv_5716dc2e343a,Leitura de documentos com OCR - Cerrado Logística,indicacao,baixa,870000,0,entregue,,2026-05-02T08:53:43-03:00
+prj_c22941161152,2026-03-27T13:23:57-03:00,cus_8fa04d3a5837,srv_7f7f6c0a07c0,Robô de extração em portal web - Boreal Saúde,linkedin,media,710000,0,entregue,,2026-05-17T19:10:09-03:00
+prj_3864cb10b7c2,2026-03-27T21:00:55-03:00,cus_fa3a88d1ccef,srv_49e1cd138da0,Migração de planilhas para banco de dados - Litoral Advogados,site,baixa,650000,0,entregue,,2026-04-27T14:06:06-03:00
+prj_4b861f69b036,2026-03-27T22:50:08-03:00,cus_2b1b3e2a1515,srv_500e15c0b89b,Integração entre sistemas via API - Jequitibá Advogados,indicacao,baixa,890000,0,entregue,,2026-05-17T17:18:30-03:00
+prj_aea2d49e7dc2,2026-03-28T17:48:47-03:00,cus_a8f8e01eaee8,srv_3de2885951b1,Fluxo no Power Automate - Cerrado Logística,linkedin,alta,640000,0,entregue,,2026-05-15T20:10:39-03:00
+prj_609b7c1a93fe,2026-03-28T21:48:09-03:00,cus_a8f8e01eaee8,srv_4d560a3df4e7,Robô de cadastro em sistema legado web - Cerrado Logística,linkedin,media,680000,1,entregue,,2026-05-22T23:25:23-03:00
+prj_8cc199137886,2026-04-01T08:30:10-03:00,cus_3580317ddeab,srv_dd39d7936257,Monitoramento de robôs em produção - Boreal Comércio,indicacao,media,850000,1,entregue,,2026-05-27T21:45:59-03:00
+prj_062e54242e44,2026-04-03T18:58:01-03:00,cus_418af67b6b28,srv_e6fdd7afdd84,API REST sob medida - Prisma Crédito,linkedin,media,1620000,0,entregue,,2026-05-31T12:12:26-03:00
+prj_7e1f48c4a9d6,2026-04-04T09:58:05-03:00,cus_0343c0763f76,srv_51beb80eb7e6,Coleta documental em lote em tribunais - Atlas Seguros,evento,media,1630000,0,entregue,,2026-05-31T11:54:30-03:00
+prj_cece12fc09b3,2026-04-08T08:16:39-03:00,cus_13af118ef4e8,srv_4d560a3df4e7,Robô de cadastro em sistema legado web - Pampa Crédito,indicacao,media,880000,0,entregue,,2026-06-09T13:55:20-03:00
+prj_258861bbad32,2026-04-08T14:37:48-03:00,cus_0914bdf6e1fe,srv_7eb162f14806,Pipeline de dados - Aroeira Crédito,indicacao,media,1890000,0,entregue,,2026-06-14T23:40:04-03:00
+prj_6d98567ecb8f,2026-04-11T17:00:29-03:00,cus_2b1b3e2a1515,srv_d8e049de0217,Dashboard gerencial - Jequitibá Advogados,site,alta,1170000,0,entregue,,2026-05-24T08:17:35-03:00
+prj_dcf07d7d3fcb,2026-04-11T20:59:05-03:00,cus_2b1b3e2a1515,srv_7781321e83c5,Integração com Salesforce - Jequitibá Advogados,linkedin,media,1590000,0,entregue,,2026-05-17T17:54:45-03:00
+prj_1c798fe197ff,2026-04-15T19:45:25-03:00,cus_a8f8e01eaee8,srv_c2baf0e02179,Conciliação de planilhas - Cerrado Logística,linkedin,media,330000,1,entregue,,2026-05-25T23:39:34-03:00
+prj_98a911876c7a,2026-04-16T19:31:27-03:00,cus_c3944101594c,srv_51beb80eb7e6,Coleta documental em lote em tribunais - Rota Contabilidade,linkedin,media,1660000,0,entregue,,2026-06-30T10:09:01-03:00
+prj_653331401b49,2026-04-18T16:42:38-03:00,cus_8fa04d3a5837,srv_500e15c0b89b,Integração entre sistemas via API - Boreal Saúde,site,baixa,940000,0,entregue,,2026-05-20T08:42:25-03:00
+prj_97d38ab9d352,2026-04-20T08:29:02-03:00,cus_78ab1cf16e12,srv_5716dc2e343a,Leitura de documentos com OCR - Atlas Indústria,site,baixa,810000,0,entregue,,2026-05-22T12:58:33-03:00
+prj_8b2dfd839b5d,2026-04-20T11:58:03-03:00,cus_eae005fd3470,srv_d8e049de0217,Dashboard gerencial - Rota Indústria,indicacao,alta,900000,1,entregue,,2026-06-01T21:22:50-03:00
+prj_400945ce932c,2026-04-23T12:56:34-03:00,cus_639110db69ed,srv_0d18ab95668c,Portal web para clientes - Farol Logística,linkedin,media,2600000,0,entregue,,2026-07-06T11:01:47-03:00
+prj_6e0c42e9f817,2026-04-26T11:18:49-03:00,cus_cf84750c1fb4,srv_7eb162f14806,Pipeline de dados - Cerrado Advogados,site,media,2080000,0,entregue,,2026-06-28T11:58:58-03:00
+prj_ab02e10418b4,2026-04-26T15:49:35-03:00,cus_884be6e0ce9a,srv_5716dc2e343a,Leitura de documentos com OCR - Rota Contabilidade,evento,alta,1610000,0,encerrado,prazo,2026-05-02T23:31:57-03:00
+prj_53bc06119af4,2026-04-26T22:21:19-03:00,cus_2b1b3e2a1515,srv_3de2885951b1,Fluxo no Power Automate - Jequitibá Advogados,indicacao,alta,660000,0,entregue,,2026-06-01T23:02:16-03:00
+prj_b9ede33fbad4,2026-04-27T20:25:09-03:00,cus_639110db69ed,srv_dd39d7936257,Monitoramento de robôs em produção - Farol Logística,indicacao,media,740000,1,entregue,,2026-06-06T23:57:17-03:00
+prj_fcff9ed9459e,2026-04-30T14:34:38-03:00,cus_71308b76151a,srv_e6fdd7afdd84,API REST sob medida - Solaris Advogados,linkedin,alta,2700000,0,entregue,,2026-06-23T13:27:23-03:00
+prj_de773d4f9ad1,2026-05-02T22:27:27-03:00,cus_f64907d41a69,srv_51beb80eb7e6,Coleta documental em lote em tribunais - Vértice Crédito,evento,baixa,1330000,0,entregue,,2026-06-16T17:17:04-03:00
+prj_8b248c7e0e4d,2026-05-03T12:21:30-03:00,cus_c3944101594c,srv_ba3df7ff43b4,Agente de IA sobre dados - Rota Contabilidade,evento,media,1080000,2,entregue,,2026-06-24T18:32:11-03:00
+prj_03125cdd7228,2026-05-04T09:43:48-03:00,cus_f50da5532735,srv_e6fdd7afdd84,API REST sob medida - Nexo Comércio,indicacao,alta,2360000,1,entregue,,2026-07-18T17:42:56-03:00
+prj_a898dac4f736,2026-05-05T18:07:48-03:00,cus_b0026583b709,srv_24108e9a3f77,Orquestrador de robôs com reprocessamento - Aroeira Crédito,evento,alta,3350000,0,entregue,,2026-07-26T10:14:37-03:00
+prj_dd8abf0a9278,2026-05-07T15:06:33-03:00,cus_f50da5532735,srv_51beb80eb7e6,Coleta documental em lote em tribunais - Nexo Comércio,evento,baixa,1110000,0,entregue,,2026-06-20T12:01:55-03:00
+prj_24522ef61e5f,2026-05-09T20:06:14-03:00,cus_c3944101594c,srv_dd39d7936257,Monitoramento de robôs em produção - Rota Contabilidade,indicacao,baixa,710000,0,entregue,,2026-06-08T12:40:20-03:00
+prj_01c080383c91,2026-05-10T08:06:39-03:00,cus_f1eccf8e0d99,srv_5716dc2e343a,Leitura de documentos com OCR - Serra Azul Indústria,evento,media,1090000,0,entregue,,2026-06-19T08:16:17-03:00
+prj_d98d214fc2ab,2026-05-12T08:58:25-03:00,cus_418af67b6b28,srv_7f7f6c0a07c0,Robô de extração em portal web - Prisma Crédito,indicacao,alta,860000,0,entregue,,2026-06-27T20:01:52-03:00
+prj_d53294885dd4,2026-05-13T10:38:29-03:00,cus_a2e18141f826,srv_c2baf0e02179,Conciliação de planilhas - Vértice Comércio,site,media,500000,0,encerrado,prazo,2026-05-23T14:08:08-03:00
+prj_889654b2ce92,2026-05-14T21:56:37-03:00,cus_639110db69ed,srv_2877f5d90f56,Robô para aplicação desktop Windows - Farol Logística,site,media,890000,2,entregue,,2026-07-10T07:25:04-03:00
+prj_15c18944b44b,2026-05-16T18:45:21-03:00,cus_0914bdf6e1fe,srv_ba3df7ff43b4,Agente de IA sobre dados - Aroeira Crédito,site,media,1150000,2,entregue,,2026-08-05T21:36:13-03:00
+prj_3ea0dd43cc7a,2026-05-16T18:50:46-03:00,cus_a01814ad9247,srv_c2baf0e02179,Conciliação de planilhas - Ipê Advogados,indicacao,baixa,380000,0,entregue,,2026-06-07T13:45:58-03:00
+prj_39f4fc02ce5b,2026-05-18T17:58:36-03:00,cus_7262f4e5ce9f,srv_500e15c0b89b,Integração entre sistemas via API - Cerrado Saúde,indicacao,baixa,850000,1,encerrado,sem_resposta_do_cliente,2026-06-15T13:56:01-03:00
+prj_57790735d094,2026-05-21T17:58:19-03:00,cus_71308b76151a,srv_51beb80eb7e6,Coleta documental em lote em tribunais - Solaris Advogados,site,baixa,1160000,0,entregue,,2026-06-25T15:34:12-03:00
+prj_0301a06c54a1,2026-05-22T15:32:38-03:00,cus_0343c0763f76,srv_51beb80eb7e6,Coleta documental em lote em tribunais - Atlas Seguros,indicacao,baixa,1020000,0,entregue,,2026-07-05T17:14:55-03:00
+prj_199fbb1754ab,2026-05-23T21:13:50-03:00,cus_a8f8e01eaee8,srv_7f7f6c0a07c0,Robô de extração em portal web - Cerrado Logística,linkedin,baixa,570000,0,entregue,,2026-07-13T09:15:44-03:00
+prj_a9274d42288a,2026-05-25T09:05:26-03:00,cus_2b1b3e2a1515,srv_ba3df7ff43b4,Agente de IA sobre dados - Jequitibá Advogados,linkedin,media,1140000,0,entregue,,2026-07-22T16:07:31-03:00
+prj_2081a7805b83,2026-05-25T13:28:43-03:00,cus_78ab1cf16e12,srv_7f7f6c0a07c0,Robô de extração em portal web - Atlas Indústria,indicacao,media,700000,1,encerrado,sem_resposta_do_cliente,2026-06-18T10:48:32-03:00
+prj_d738177c228a,2026-05-25T21:57:36-03:00,cus_c9cd13d1ae9f,srv_24108e9a3f77,Orquestrador de robôs com reprocessamento - Maré Indústria,linkedin,baixa,2130000,1,encerrado,mudanca_de_prioridade,2026-06-29T09:08:02-03:00
+prj_18f426dd5071,2026-05-26T08:28:40-03:00,cus_1a38731e1fbe,srv_c2baf0e02179,Conciliação de planilhas - Aurora Seguros,linkedin,alta,610000,0,entregue,,2026-07-07T20:07:35-03:00
+prj_71f27f0fd1a9,2026-05-26T20:11:32-03:00,cus_eae005fd3470,srv_3de2885951b1,Fluxo no Power Automate - Rota Indústria,site,baixa,260000,2,encerrado,sem_resposta_do_cliente,2026-06-30T12:52:01-03:00
+prj_ddf0d124282a,2026-05-26T20:21:25-03:00,cus_c8d383cfde0c,srv_ba3df7ff43b4,Agente de IA sobre dados - Horizonte Saúde,linkedin,baixa,1180000,1,encerrado,prazo,2026-06-16T20:20:31-03:00
+prj_ad8264e38eeb,2026-05-26T21:35:14-03:00,cus_2b1b3e2a1515,srv_51beb80eb7e6,Coleta documental em lote em tribunais - Jequitibá Advogados,site,media,1730000,0,entregue,,2026-07-18T15:49:06-03:00
+prj_d5b654383ecd,2026-05-28T15:26:49-03:00,cus_78ab1cf16e12,srv_67f5ae02af5b,Robô para terminal mainframe via Citrix - Atlas Indústria,indicacao,alta,2450000,1,entregue,,2026-08-28T23:53:47-03:00
+prj_c80069fbd4c7,2026-05-30T17:45:55-03:00,cus_78ab1cf16e12,srv_67f5ae02af5b,Robô para terminal mainframe via Citrix - Atlas Indústria,evento,media,1760000,0,entregue,,2026-08-12T19:08:49-03:00
+prj_05112d7f12ec,2026-06-04T20:40:02-03:00,cus_2b1b3e2a1515,srv_dd39d7936257,Monitoramento de robôs em produção - Jequitibá Advogados,indicacao,media,1040000,0,entregue,,2026-07-10T09:10:12-03:00
+prj_83c386481a95,2026-06-04T21:44:50-03:00,cus_d4db3db9eccb,srv_7f7f6c0a07c0,Robô de extração em portal web - Maré Comércio,site,baixa,630000,0,entregue,,2026-07-13T18:44:01-03:00
+prj_9d43502314ce,2026-06-04T22:36:41-03:00,cus_0ff4cceccc6f,srv_c2baf0e02179,Conciliação de planilhas - Nexo Indústria,linkedin,baixa,310000,2,encerrado,preco,2026-07-02T23:26:02-03:00
+prj_3063ae7f41ff,2026-06-05T12:38:56-03:00,cus_c9cd13d1ae9f,srv_2877f5d90f56,Robô para aplicação desktop Windows - Maré Indústria,site,baixa,1020000,0,encerrado,optou_por_concorrente,2026-06-13T14:12:11-03:00
+prj_cd7514b11fe5,2026-06-07T14:21:02-03:00,cus_78ab1cf16e12,srv_4d560a3df4e7,Robô de cadastro em sistema legado web - Atlas Indústria,site,media,760000,0,entregue,,2026-08-04T23:27:08-03:00
+prj_17f4f88cddfe,2026-06-11T10:16:39-03:00,cus_a8f8e01eaee8,srv_7f7f6c0a07c0,Robô de extração em portal web - Cerrado Logística,site,alta,1160000,1,encerrado,sem_resposta_do_cliente,2026-07-07T11:56:29-03:00
+prj_6c905f13ba7e,2026-06-11T21:29:49-03:00,cus_a8f8e01eaee8,srv_67f5ae02af5b,Robô para terminal mainframe via Citrix - Cerrado Logística,evento,baixa,1460000,2,encerrado,sem_resposta_do_cliente,2026-07-21T09:35:37-03:00
+prj_938f2b906c08,2026-06-12T11:45:03-03:00,cus_4209c24e0be2,srv_ba3df7ff43b4,Agente de IA sobre dados - Cerrado Seguros,evento,baixa,920000,0,entregue,,2026-08-08T15:29:55-03:00
+prj_c9947eba25b8,2026-06-13T18:23:57-03:00,cus_a8f8e01eaee8,srv_51beb80eb7e6,Coleta documental em lote em tribunais - Cerrado Logística,indicacao,baixa,1250000,1,entregue,,2026-08-01T20:04:44-03:00
+prj_8d3619298337,2026-06-15T09:38:18-03:00,cus_df9e0b31fa20,srv_ba3df7ff43b4,Agente de IA sobre dados - Aroeira Advogados,linkedin,media,1340000,1,entregue,,2026-08-17T14:22:18-03:00
+prj_0f6322ae6013,2026-06-15T13:06:15-03:00,cus_2b1b3e2a1515,srv_4d560a3df4e7,Robô de cadastro em sistema legado web - Jequitibá Advogados,site,baixa,630000,0,entregue,,2026-07-17T12:23:03-03:00
+prj_95e7f61442b4,2026-06-15T14:50:56-03:00,cus_a9747473c5c6,srv_2877f5d90f56,Robô para aplicação desktop Windows - Cerrado Logística,site,baixa,1050000,0,entregue,,2026-07-28T08:01:31-03:00
+prj_aa25e8da2fd1,2026-06-18T09:01:10-03:00,cus_6ff11137142d,srv_ba3df7ff43b4,Agente de IA sobre dados - Jequitibá Seguros,site,baixa,1130000,0,encerrado,sem_orcamento,2026-06-28T10:25:14-03:00
+prj_866cfb2b3754,2026-06-19T13:28:53-03:00,cus_639110db69ed,srv_4d560a3df4e7,Robô de cadastro em sistema legado web - Farol Logística,indicacao,baixa,590000,0,entregue,,2026-08-04T11:16:21-03:00
+prj_a62562cac8df,2026-06-21T13:20:46-03:00,cus_d2762f5968fe,srv_49e1cd138da0,Migração de planilhas para banco de dados - Jequitibá Logística,linkedin,alta,960000,0,entregue,,2026-08-18T17:25:42-03:00
+prj_6e1b670f67c2,2026-06-21T15:59:25-03:00,cus_cf84750c1fb4,srv_2877f5d90f56,Robô para aplicação desktop Windows - Cerrado Advogados,linkedin,alta,1600000,0,entregue,,2026-08-18T17:59:31-03:00
+prj_c391a1328626,2026-06-23T20:46:23-03:00,cus_884be6e0ce9a,srv_2877f5d90f56,Robô para aplicação desktop Windows - Rota Contabilidade,site,alta,1570000,0,entregue,,2026-08-22T22:56:18-03:00
+prj_ddcb894347aa,2026-06-23T21:07:56-03:00,cus_ec8d75866856,srv_7f7f6c0a07c0,Robô de extração em portal web - Solaris Seguros,indicacao,media,640000,1,entregue,,2026-07-30T07:50:13-03:00
+prj_48c08457464a,2026-06-24T13:40:00-03:00,cus_f64907d41a69,srv_e6fdd7afdd84,API REST sob medida - Vértice Crédito,site,alta,2790000,0,entregue,,2026-08-18T10:24:21-03:00
+prj_0c8bf152d74c,2026-06-24T21:09:01-03:00,cus_cf84750c1fb4,srv_49e1cd138da0,Migração de planilhas para banco de dados - Cerrado Advogados,indicacao,alta,1140000,0,entregue,,2026-07-29T12:10:30-03:00
+prj_3436873728ff,2026-06-26T16:15:26-03:00,cus_a01814ad9247,srv_f1fac6e7170d,Customização Salesforce (Apex e Flow) - Ipê Advogados,linkedin,media,1650000,0,entregue,,2026-08-11T16:47:58-03:00
+prj_bf0a8f68998b,2026-06-30T14:24:28-03:00,cus_66677d443e5e,srv_4d560a3df4e7,Robô de cadastro em sistema legado web - Prisma Contabilidade,indicacao,media,820000,0,encerrado,prazo,2026-07-10T15:52:22-03:00
+prj_2fd4332ea71a,2026-07-03T15:24:39-03:00,cus_418af67b6b28,srv_0d18ab95668c,Portal web para clientes - Prisma Crédito,site,baixa,1640000,1,entregue,,2026-09-01T13:39:02-03:00
+prj_5abac34bae98,2026-07-03T15:55:45-03:00,cus_2b1b3e2a1515,srv_500e15c0b89b,Integração entre sistemas via API - Jequitibá Advogados,evento,baixa,900000,0,entregue,,2026-08-21T20:46:21-03:00
+prj_4d59616b7779,2026-07-03T21:22:29-03:00,cus_a8f8e01eaee8,srv_5716dc2e343a,Leitura de documentos com OCR - Cerrado Logística,linkedin,media,1130000,0,encerrado,sem_orcamento,2026-07-13T19:32:09-03:00
+prj_c2dc09c180ad,2026-07-04T12:27:28-03:00,cus_96658dc10aa5,srv_500e15c0b89b,Integração entre sistemas via API - Atlas Saúde,indicacao,media,1130000,0,entregue,,2026-08-20T15:29:38-03:00
+prj_e7ad3be20356,2026-07-04T14:27:17-03:00,cus_d2762f5968fe,srv_3de2885951b1,Fluxo no Power Automate - Jequitibá Logística,site,media,460000,1,entregue,,2026-09-02T18:26:46-03:00
+prj_1ed6d4366cfc,2026-07-05T10:44:01-03:00,cus_2b1b3e2a1515,srv_c2baf0e02179,Conciliação de planilhas - Jequitibá Advogados,indicacao,media,490000,1,encerrado,prazo,2026-07-25T10:22:59-03:00
+prj_b273f93c1cad,2026-07-05T12:04:06-03:00,cus_2b1b3e2a1515,srv_4d560a3df4e7,Robô de cadastro em sistema legado web - Jequitibá Advogados,indicacao,baixa,590000,0,entregue,,2026-08-06T20:08:06-03:00
+prj_c8cc684db5b2,2026-07-06T16:22:12-03:00,cus_d2762f5968fe,srv_51beb80eb7e6,Coleta documental em lote em tribunais - Jequitibá Logística,site,media,1300000,1,entregue,,2026-09-06T18:56:06-03:00
+prj_30183922b4e8,2026-07-10T09:52:45-03:00,cus_7262f4e5ce9f,srv_ba3df7ff43b4,Agente de IA sobre dados - Cerrado Saúde,site,media,950000,2,entregue,,2026-09-14T10:16:34-03:00
+prj_862c9e66c9a5,2026-07-11T21:47:54-03:00,cus_2b1b3e2a1515,srv_ba3df7ff43b4,Agente de IA sobre dados - Jequitibá Advogados,linkedin,alta,2100000,1,encerrado,sem_resposta_do_cliente,2026-08-04T13:51:28-03:00
+prj_644a79cd36b5,2026-07-13T22:00:56-03:00,cus_a8f8e01eaee8,srv_49e1cd138da0,Migração de planilhas para banco de dados - Cerrado Logística,linkedin,media,800000,0,encerrado,sem_orcamento,2026-07-20T21:53:14-03:00
+prj_340bffcbda98,2026-07-14T17:29:55-03:00,cus_a8f8e01eaee8,srv_d8e049de0217,Dashboard gerencial - Cerrado Logística,linkedin,baixa,580000,0,entregue,,2026-09-02T19:29:30-03:00
+prj_553a01599cfe,2026-07-14T19:21:15-03:00,cus_639110db69ed,srv_e6fdd7afdd84,API REST sob medida - Farol Logística,linkedin,alta,2190000,0,entregue,,2026-09-16T12:53:07-03:00
+prj_0ced6b07bf9d,2026-07-15T22:42:57-03:00,cus_a8f8e01eaee8,srv_24108e9a3f77,Orquestrador de robôs com reprocessamento - Cerrado Logística,evento,alta,3360000,0,em_homologacao,,2026-09-21T17:15:12-03:00
+prj_e226a768de0e,2026-07-16T13:55:06-03:00,cus_a8f8e01eaee8,srv_500e15c0b89b,Integração entre sistemas via API - Cerrado Logística,linkedin,media,960000,1,encerrado,sem_resposta_do_cliente,2026-08-12T09:22:34-03:00
+prj_769b80ab9300,2026-07-18T09:44:38-03:00,cus_96658dc10aa5,srv_67f5ae02af5b,Robô para terminal mainframe via Citrix - Atlas Saúde,evento,media,1820000,0,entregue,,2026-08-29T21:04:59-03:00
+prj_b624c2836bb4,2026-07-22T18:28:31-03:00,cus_a8f8e01eaee8,srv_ba3df7ff43b4,Agente de IA sobre dados - Cerrado Logística,indicacao,media,1050000,1,encerrado,prazo,2026-08-08T16:57:48-03:00
+prj_8b5f74aae338,2026-07-22T19:25:28-03:00,cus_639110db69ed,srv_24108e9a3f77,Orquestrador de robôs com reprocessamento - Farol Logística,site,media,2180000,2,em_desenvolvimento,,2026-08-21T18:04:42-03:00
+prj_273fd952fe77,2026-07-23T10:12:12-03:00,cus_78ab1cf16e12,srv_d8e049de0217,Dashboard gerencial - Atlas Indústria,linkedin,media,710000,0,entregue,,2026-08-22T13:57:59-03:00
+prj_037ce599c1c3,2026-07-23T14:44:04-03:00,cus_ec8d75866856,srv_f1fac6e7170d,Customização Salesforce (Apex e Flow) - Solaris Seguros,indicacao,baixa,1440000,0,entregue,,2026-09-10T15:33:09-03:00
+prj_4e3fd50bf28c,2026-07-25T11:19:40-03:00,cus_a8f8e01eaee8,srv_7781321e83c5,Integração com Salesforce - Cerrado Logística,indicacao,media,1180000,1,entregue,,2026-09-14T12:21:35-03:00
+prj_5fcf3219b1c1,2026-07-25T20:12:12-03:00,cus_f64907d41a69,srv_67f5ae02af5b,Robô para terminal mainframe via Citrix - Vértice Crédito,indicacao,baixa,1550000,0,entregue,,2026-09-12T14:45:26-03:00
+prj_9766cd4326d1,2026-07-25T22:49:26-03:00,cus_639110db69ed,srv_4d560a3df4e7,Robô de cadastro em sistema legado web - Farol Logística,linkedin,baixa,670000,1,entregue,,2026-09-14T19:15:48-03:00
+prj_331bc38a6173,2026-07-27T08:47:36-03:00,cus_d36c11b261a6,srv_d8e049de0217,Dashboard gerencial - Ipê Advogados,site,alta,1080000,0,entregue,,2026-09-10T21:24:04-03:00
+prj_6a9f2613dacc,2026-07-27T18:35:27-03:00,cus_f1eccf8e0d99,srv_500e15c0b89b,Integração entre sistemas via API - Serra Azul Indústria,site,alta,1180000,2,em_desenvolvimento,,2026-09-02T09:39:46-03:00
+prj_8bb814ccda30,2026-07-27T22:28:56-03:00,cus_639110db69ed,srv_4d560a3df4e7,Robô de cadastro em sistema legado web - Farol Logística,linkedin,media,940000,0,entregue,,2026-09-01T19:55:47-03:00
+prj_28d42725f611,2026-07-29T12:28:24-03:00,cus_f1eccf8e0d99,srv_0d18ab95668c,Portal web para clientes - Serra Azul Indústria,site,baixa,1730000,0,entregue,,2026-09-05T17:19:26-03:00
+prj_fca7e61410b7,2026-08-01T17:51:25-03:00,cus_c9cd13d1ae9f,srv_f1fac6e7170d,Customização Salesforce (Apex e Flow) - Maré Indústria,indicacao,baixa,1070000,1,encerrado,optou_por_concorrente,2026-08-14T13:08:21-03:00
+prj_766587075d41,2026-08-02T19:40:03-03:00,cus_f1eccf8e0d99,srv_ba3df7ff43b4,Agente de IA sobre dados - Serra Azul Indústria,linkedin,baixa,950000,0,entregue,,2026-09-07T19:27:45-03:00
+prj_2b9b541c73a0,2026-08-03T10:37:06-03:00,cus_639110db69ed,srv_c2baf0e02179,Conciliação de planilhas - Farol Logística,evento,baixa,290000,1,entregue,,2026-09-14T23:31:29-03:00
+prj_b86ad0f8fa33,2026-08-03T18:04:23-03:00,cus_a8f8e01eaee8,srv_3713b4663da0,Componente Lightning (LWC) - Cerrado Logística,indicacao,baixa,570000,1,em_homologacao,,2026-09-18T15:29:01-03:00
+prj_f80aea0265de,2026-08-04T09:36:08-03:00,cus_25c656241a9a,srv_500e15c0b89b,Integração entre sistemas via API - Vértice Crédito,indicacao,media,1090000,0,entregue,,2026-09-17T17:26:28-03:00
+prj_37280c983c64,2026-08-05T10:07:38-03:00,cus_2b1b3e2a1515,srv_67f5ae02af5b,Robô para terminal mainframe via Citrix - Jequitibá Advogados,linkedin,alta,2340000,2,em_desenvolvimento,,2026-08-31T14:39:32-03:00
+prj_f234d4650724,2026-08-05T12:24:42-03:00,cus_fa3a88d1ccef,srv_d8e049de0217,Dashboard gerencial - Litoral Advogados,evento,baixa,650000,0,entregue,,2026-09-18T08:34:44-03:00
+prj_ac0e73077ddc,2026-08-05T13:11:00-03:00,cus_fa3a88d1ccef,srv_7eb162f14806,Pipeline de dados - Litoral Advogados,indicacao,baixa,1600000,0,entregue,,2026-09-20T22:01:08-03:00
+prj_906ae95d0c5c,2026-08-09T09:14:19-03:00,cus_a8f8e01eaee8,srv_dd39d7936257,Monitoramento de robôs em produção - Cerrado Logística,indicacao,media,720000,3,aguardando_sinal,,2026-09-23T08:27:52-03:00
+prj_e17adfd98b33,2026-08-12T13:44:17-03:00,cus_eae005fd3470,srv_500e15c0b89b,Integração entre sistemas via API - Rota Indústria,linkedin,alta,1650000,0,em_homologacao,,2026-09-17T11:25:42-03:00
+prj_b4d703391424,2026-08-13T08:51:44-03:00,cus_639110db69ed,srv_0d18ab95668c,Portal web para clientes - Farol Logística,evento,alta,3640000,0,em_desenvolvimento,,2026-08-23T14:03:20-03:00
+prj_fe66c4fa35ed,2026-08-13T17:24:09-03:00,cus_a8f8e01eaee8,srv_67f5ae02af5b,Robô para terminal mainframe via Citrix - Cerrado Logística,indicacao,media,1890000,1,em_desenvolvimento,,2026-09-07T15:33:00-03:00
+prj_1cfcdf01f840,2026-08-15T14:31:24-03:00,cus_b0026583b709,srv_24108e9a3f77,Orquestrador de robôs com reprocessamento - Aroeira Crédito,linkedin,baixa,2180000,0,em_desenvolvimento,,2026-08-27T15:44:15-03:00
+prj_cc55f0770a7d,2026-08-17T12:40:48-03:00,cus_78ab1cf16e12,srv_5716dc2e343a,Leitura de documentos com OCR - Atlas Indústria,linkedin,media,1160000,0,encerrado,escopo,2026-08-24T19:07:47-03:00
+prj_a9a45be4a589,2026-08-20T10:56:51-03:00,cus_639110db69ed,srv_f1fac6e7170d,Customização Salesforce (Apex e Flow) - Farol Logística,site,alta,2370000,0,em_desenvolvimento,,2026-08-28T21:14:40-03:00
+prj_8c58fff0a15c,2026-08-20T11:36:32-03:00,cus_a8f8e01eaee8,srv_0d18ab95668c,Portal web para clientes - Cerrado Logística,site,media,2290000,0,em_desenvolvimento,,2026-09-03T22:59:25-03:00
+prj_2cae93a289d7,2026-08-23T11:36:36-03:00,cus_cf84750c1fb4,srv_d8e049de0217,Dashboard gerencial - Cerrado Advogados,indicacao,alta,1040000,0,em_desenvolvimento,,2026-09-07T22:16:04-03:00
+prj_0eff6a6b689a,2026-08-25T15:40:54-03:00,cus_2b1b3e2a1515,srv_3de2885951b1,Fluxo no Power Automate - Jequitibá Advogados,linkedin,media,350000,0,em_desenvolvimento,,2026-09-16T19:18:55-03:00
+prj_5fe12b57a350,2026-08-25T20:10:50-03:00,cus_0ff4cceccc6f,srv_dd39d7936257,Monitoramento de robôs em produção - Nexo Indústria,linkedin,media,1030000,0,em_homologacao,,2026-09-16T10:31:50-03:00
+prj_f37599aa147b,2026-08-27T11:17:55-03:00,cus_78ab1cf16e12,srv_dd39d7936257,Monitoramento de robôs em produção - Atlas Indústria,site,alta,1280000,0,em_desenvolvimento,,2026-09-10T18:43:13-03:00
+prj_78c09d8baa33,2026-08-28T10:32:51-03:00,cus_71308b76151a,srv_4d560a3df4e7,Robô de cadastro em sistema legado web - Solaris Advogados,evento,baixa,670000,0,em_desenvolvimento,,2026-09-12T22:00:30-03:00
+prj_0fcc85202c2d,2026-08-30T13:28:59-03:00,cus_639110db69ed,srv_49e1cd138da0,Migração de planilhas para banco de dados - Farol Logística,evento,alta,980000,1,proposta_enviada,,2026-09-21T13:50:10-03:00
+prj_43125b58e2a8,2026-09-01T11:12:18-03:00,cus_6ff11137142d,srv_51beb80eb7e6,Coleta documental em lote em tribunais - Jequitibá Seguros,evento,media,1270000,2,proposta_enviada,,2026-09-16T15:25:03-03:00
+prj_fceae86bf311,2026-09-04T22:46:21-03:00,cus_2b1b3e2a1515,srv_4d560a3df4e7,Robô de cadastro em sistema legado web - Jequitibá Advogados,indicacao,baixa,660000,1,aguardando_sinal,,2026-09-22T21:11:37-03:00
+prj_1e93eed6502a,2026-09-06T17:06:30-03:00,cus_a01814ad9247,srv_3de2885951b1,Fluxo no Power Automate - Ipê Advogados,indicacao,baixa,290000,0,encerrado,escopo,2026-09-12T10:31:17-03:00
+prj_44f64befb9f9,2026-09-06T18:38:50-03:00,cus_3580317ddeab,srv_0d18ab95668c,Portal web para clientes - Boreal Comércio,linkedin,baixa,1670000,0,em_desenvolvimento,,2026-09-16T08:03:54-03:00
+prj_bb9e88f856eb,2026-09-07T22:42:17-03:00,cus_a8f8e01eaee8,srv_24108e9a3f77,Orquestrador de robôs com reprocessamento - Cerrado Logística,indicacao,media,2970000,0,aguardando_sinal,,2026-09-18T13:19:58-03:00
+prj_c3245e357eed,2026-09-08T09:29:07-03:00,cus_639110db69ed,srv_4d560a3df4e7,Robô de cadastro em sistema legado web - Farol Logística,evento,media,720000,1,proposta_enviada,,2026-09-22T17:26:42-03:00
+prj_d387fcd8cea8,2026-09-09T19:30:34-03:00,cus_a2e18141f826,srv_ba3df7ff43b4,Agente de IA sobre dados - Vértice Comércio,indicacao,media,1440000,1,revisao_solicitada,,2026-09-20T20:49:04-03:00
+prj_24a64a6b0760,2026-09-11T08:51:47-03:00,cus_a8f8e01eaee8,srv_dd39d7936257,Monitoramento de robôs em produção - Cerrado Logística,indicacao,media,770000,0,aguardando_sinal,,2026-09-21T15:13:52-03:00
+prj_c6e4472d983a,2026-09-13T12:25:24-03:00,cus_2b1b3e2a1515,srv_dd39d7936257,Monitoramento de robôs em produção - Jequitibá Advogados,linkedin,media,1050000,0,encerrado,preco,2026-09-17T20:52:22-03:00
+prj_168843992b91,2026-09-15T21:44:46-03:00,cus_4e62d52db97a,srv_67f5ae02af5b,Robô para terminal mainframe via Citrix - Solaris Comércio,site,baixa,1800000,0,em_desenvolvimento,,2026-09-22T20:18:38-03:00
+prj_9f57dbfc60ca,2026-09-15T22:02:12-03:00,cus_a8f8e01eaee8,srv_4d560a3df4e7,Robô de cadastro em sistema legado web - Cerrado Logística,linkedin,baixa,720000,0,proposta_enviada,,2026-09-21T11:58:26-03:00
+prj_a51f4e7c95e2,2026-09-17T15:10:10-03:00,cus_639110db69ed,srv_c2baf0e02179,Conciliação de planilhas - Farol Logística,indicacao,media,460000,0,proposta_enviada,,2026-09-21T10:34:28-03:00
+prj_e0f0fe7941f7,2026-09-17T16:17:51-03:00,cus_8fa04d3a5837,srv_51beb80eb7e6,Coleta documental em lote em tribunais - Boreal Saúde,indicacao,media,,0,solicitado,,2026-09-17T16:17:51-03:00
+prj_794f9276d454,2026-09-17T22:08:10-03:00,cus_78ab1cf16e12,srv_f1fac6e7170d,Customização Salesforce (Apex e Flow) - Atlas Indústria,site,baixa,1300000,0,aguardando_sinal,,2026-09-22T20:44:39-03:00
+prj_eba0330c6a9a,2026-09-18T08:33:49-03:00,cus_a8f8e01eaee8,srv_2877f5d90f56,Robô para aplicação desktop Windows - Cerrado Logística,site,baixa,1030000,0,proposta_enviada,,2026-09-22T09:18:48-03:00
+prj_74c8a3a44fdc,2026-09-19T22:00:32-03:00,cus_cf84750c1fb4,srv_3de2885951b1,Fluxo no Power Automate - Cerrado Advogados,linkedin,baixa,330000,0,proposta_enviada,,2026-09-22T10:36:29-03:00

@@ -1,0 +1,1338 @@
+{
+  "datasets": [
+    {
+      "name": "fin_recebido",
+      "displayName": "KPIs de recebimento",
+      "queryLines": [
+        "-- Recebido = caixa: cobrancas confirmadas, no periodo da CONFIRMACAO.\n",
+        "SELECT\n",
+        "  coalesce(sum(valor_recebido), 0) AS valor_recebido,\n",
+        "  coalesce(sum(CASE WHEN tipo_pagamento = 'sinal' THEN valor_recebido END), 0) AS recebido_sinal,\n",
+        "  coalesce(sum(CASE WHEN tipo_pagamento = 'final' THEN valor_recebido END), 0) AS recebido_final,\n",
+        "  round(avg(dias_para_pagar), 1) AS dias_medios_para_pagar\n",
+        "FROM pagamentos_detalhados\n",
+        "WHERE status = 'confirmado'\n",
+        "  AND data_confirmacao BETWEEN to_date(:periodo.min) AND to_date(:periodo.max)\n",
+        "  AND (:tipo_pagamento = 'Todos' OR tipo_pagamento_nome = :tipo_pagamento)\n"
+      ],
+      "parameters": [
+        {
+          "displayName": "periodo",
+          "keyword": "periodo",
+          "dataType": "DATETIME",
+          "complexType": "RANGE",
+          "defaultSelection": {
+            "range": {
+              "dataType": "DATETIME",
+              "min": {
+                "value": "2024-01-30T00:00:00.000"
+              },
+              "max": {
+                "value": "2026-09-23T23:59:59.000"
+              }
+            }
+          }
+        },
+        {
+          "displayName": "tipo_pagamento",
+          "keyword": "tipo_pagamento",
+          "dataType": "STRING",
+          "defaultSelection": {
+            "values": {
+              "dataType": "STRING",
+              "values": [
+                {
+                  "value": "Todos"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "fin_vencido",
+      "displayName": "KPI de cobrancas vencidas",
+      "queryLines": [
+        "-- Vencidas no periodo do VENCIMENTO. Inclui as que depois foram reemitidas e pagas: o vencimento aconteceu.\n",
+        "SELECT coalesce(sum(valor_vencido), 0) AS valor_vencido, count(*) AS cobrancas_vencidas\n",
+        "FROM pagamentos_detalhados\n",
+        "WHERE status = 'vencido'\n",
+        "  AND data_vencimento BETWEEN to_date(:periodo.min) AND to_date(:periodo.max)\n",
+        "  AND (:tipo_pagamento = 'Todos' OR tipo_pagamento_nome = :tipo_pagamento)\n"
+      ],
+      "parameters": [
+        {
+          "displayName": "periodo",
+          "keyword": "periodo",
+          "dataType": "DATETIME",
+          "complexType": "RANGE",
+          "defaultSelection": {
+            "range": {
+              "dataType": "DATETIME",
+              "min": {
+                "value": "2024-01-30T00:00:00.000"
+              },
+              "max": {
+                "value": "2026-09-23T23:59:59.000"
+              }
+            }
+          }
+        },
+        {
+          "displayName": "tipo_pagamento",
+          "keyword": "tipo_pagamento",
+          "dataType": "STRING",
+          "defaultSelection": {
+            "values": {
+              "dataType": "STRING",
+              "values": [
+                {
+                  "value": "Todos"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "fin_mensal",
+      "displayName": "Recebido por mes de confirmacao",
+      "queryLines": [
+        "SELECT to_date(concat(ano_mes_confirmacao, '-01')) AS mes, tipo_pagamento_nome AS tipo, sum(valor_recebido) AS valor_recebido\n",
+        "FROM pagamentos_detalhados\n",
+        "WHERE status = 'confirmado'\n",
+        "  AND data_confirmacao BETWEEN to_date(:periodo.min) AND to_date(:periodo.max)\n",
+        "  AND (:tipo_pagamento = 'Todos' OR tipo_pagamento_nome = :tipo_pagamento)\n",
+        "GROUP BY ano_mes_confirmacao, tipo_pagamento_nome\n"
+      ],
+      "parameters": [
+        {
+          "displayName": "periodo",
+          "keyword": "periodo",
+          "dataType": "DATETIME",
+          "complexType": "RANGE",
+          "defaultSelection": {
+            "range": {
+              "dataType": "DATETIME",
+              "min": {
+                "value": "2024-01-30T00:00:00.000"
+              },
+              "max": {
+                "value": "2026-09-23T23:59:59.000"
+              }
+            }
+          }
+        },
+        {
+          "displayName": "tipo_pagamento",
+          "keyword": "tipo_pagamento",
+          "dataType": "STRING",
+          "defaultSelection": {
+            "values": {
+              "dataType": "STRING",
+              "values": [
+                {
+                  "value": "Todos"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "fin_status",
+      "displayName": "Cobrancas por status",
+      "queryLines": [
+        "-- Todas as cobrancas GERADAS no periodo, pelo status de hoje.\n",
+        "SELECT\n",
+        "  CASE status WHEN 'confirmado' THEN 'Confirmada' WHEN 'vencido' THEN 'Vencida' WHEN 'pendente' THEN 'Pendente' END AS status,\n",
+        "  count(*) AS cobrancas,\n",
+        "  sum(valor) AS valor\n",
+        "FROM pagamentos_detalhados\n",
+        "WHERE data_geracao BETWEEN to_date(:periodo.min) AND to_date(:periodo.max)\n",
+        "  AND (:tipo_pagamento = 'Todos' OR tipo_pagamento_nome = :tipo_pagamento)\n",
+        "GROUP BY status\n"
+      ],
+      "parameters": [
+        {
+          "displayName": "periodo",
+          "keyword": "periodo",
+          "dataType": "DATETIME",
+          "complexType": "RANGE",
+          "defaultSelection": {
+            "range": {
+              "dataType": "DATETIME",
+              "min": {
+                "value": "2024-01-30T00:00:00.000"
+              },
+              "max": {
+                "value": "2026-09-23T23:59:59.000"
+              }
+            }
+          }
+        },
+        {
+          "displayName": "tipo_pagamento",
+          "keyword": "tipo_pagamento",
+          "dataType": "STRING",
+          "defaultSelection": {
+            "values": {
+              "dataType": "STRING",
+              "values": [
+                {
+                  "value": "Todos"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "fin_dias",
+      "displayName": "Dias para pagar por tipo",
+      "queryLines": [
+        "SELECT tipo_pagamento_nome AS tipo, round(avg(dias_para_pagar), 1) AS dias_medios_para_pagar\n",
+        "FROM pagamentos_detalhados\n",
+        "WHERE status = 'confirmado'\n",
+        "  AND data_confirmacao BETWEEN to_date(:periodo.min) AND to_date(:periodo.max)\n",
+        "  AND (:tipo_pagamento = 'Todos' OR tipo_pagamento_nome = :tipo_pagamento)\n",
+        "GROUP BY tipo_pagamento_nome\n"
+      ],
+      "parameters": [
+        {
+          "displayName": "periodo",
+          "keyword": "periodo",
+          "dataType": "DATETIME",
+          "complexType": "RANGE",
+          "defaultSelection": {
+            "range": {
+              "dataType": "DATETIME",
+              "min": {
+                "value": "2024-01-30T00:00:00.000"
+              },
+              "max": {
+                "value": "2026-09-23T23:59:59.000"
+              }
+            }
+          }
+        },
+        {
+          "displayName": "tipo_pagamento",
+          "keyword": "tipo_pagamento",
+          "dataType": "STRING",
+          "defaultSelection": {
+            "values": {
+              "dataType": "STRING",
+              "values": [
+                {
+                  "value": "Todos"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "fin_acao",
+      "displayName": "Cobrancas vencidas e pendentes",
+      "queryLines": [
+        "SELECT\n",
+        "  gateway_id, id_projeto, empresa, tipo_pagamento_nome AS tipo,\n",
+        "  CASE status WHEN 'vencido' THEN 'Vencida' ELSE 'Pendente' END AS status,\n",
+        "  valor, data_geracao, data_vencimento\n",
+        "FROM pagamentos_detalhados\n",
+        "WHERE status IN ('vencido', 'pendente')\n",
+        "  AND data_geracao BETWEEN to_date(:periodo.min) AND to_date(:periodo.max)\n",
+        "  AND (:tipo_pagamento = 'Todos' OR tipo_pagamento_nome = :tipo_pagamento)\n",
+        "ORDER BY status DESC, data_vencimento DESC\n"
+      ],
+      "parameters": [
+        {
+          "displayName": "periodo",
+          "keyword": "periodo",
+          "dataType": "DATETIME",
+          "complexType": "RANGE",
+          "defaultSelection": {
+            "range": {
+              "dataType": "DATETIME",
+              "min": {
+                "value": "2024-01-30T00:00:00.000"
+              },
+              "max": {
+                "value": "2026-09-23T23:59:59.000"
+              }
+            }
+          }
+        },
+        {
+          "displayName": "tipo_pagamento",
+          "keyword": "tipo_pagamento",
+          "dataType": "STRING",
+          "defaultSelection": {
+            "values": {
+              "dataType": "STRING",
+              "values": [
+                {
+                  "value": "Todos"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "fin_opcoes_periodo",
+      "displayName": "Opcoes de periodo",
+      "queryLines": [
+        "SELECT DISTINCT data_geracao FROM pagamentos_detalhados\n"
+      ]
+    },
+    {
+      "name": "fin_opcoes_tipo",
+      "displayName": "Opcoes de tipo de pagamento",
+      "queryLines": [
+        "SELECT 'Todos' AS tipo_pagamento UNION ALL SELECT DISTINCT tipo_pagamento_nome FROM pagamentos_detalhados\n"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "name": "financeiro",
+      "displayName": "Financeiro",
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layout": [
+        {
+          "widget": {
+            "name": "texto_19",
+            "multilineTextboxSpec": {
+              "lines": [
+                "# Diretoria Financeira",
+                "Quanto entrou, quanto venceu e quanto o cliente demora para pagar. Dados de 30/01/2024 a 23/09/2026 (horário de Brasília). Recebido pela data de **confirmação**; vencidas pela data de vencimento; status e tabela pela data de geração. Fonte: gold do Ozymandias (`pagamentos_detalhados`)."
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 6,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "filtro_20",
+            "queries": [
+              {
+                "name": "opcoes_fin_opcoes_periodo_data_geracao",
+                "query": {
+                  "datasetName": "fin_opcoes_periodo",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "name": "data_geracao",
+                      "expression": "`data_geracao`"
+                    },
+                    {
+                      "name": "data_geracao_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ]
+                }
+              },
+              {
+                "name": "parameter_fin_recebido_periodo",
+                "query": {
+                  "datasetName": "fin_recebido",
+                  "parameters": [
+                    {
+                      "name": "periodo",
+                      "keyword": "periodo"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "parameter_fin_vencido_periodo",
+                "query": {
+                  "datasetName": "fin_vencido",
+                  "parameters": [
+                    {
+                      "name": "periodo",
+                      "keyword": "periodo"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "parameter_fin_mensal_periodo",
+                "query": {
+                  "datasetName": "fin_mensal",
+                  "parameters": [
+                    {
+                      "name": "periodo",
+                      "keyword": "periodo"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "parameter_fin_status_periodo",
+                "query": {
+                  "datasetName": "fin_status",
+                  "parameters": [
+                    {
+                      "name": "periodo",
+                      "keyword": "periodo"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "parameter_fin_dias_periodo",
+                "query": {
+                  "datasetName": "fin_dias",
+                  "parameters": [
+                    {
+                      "name": "periodo",
+                      "keyword": "periodo"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "parameter_fin_acao_periodo",
+                "query": {
+                  "datasetName": "fin_acao",
+                  "parameters": [
+                    {
+                      "name": "periodo",
+                      "keyword": "periodo"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "filter-date-range-picker",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "data_geracao",
+                    "displayName": "Período",
+                    "queryName": "opcoes_fin_opcoes_periodo_data_geracao"
+                  },
+                  {
+                    "parameterName": "periodo",
+                    "queryName": "parameter_fin_recebido_periodo"
+                  },
+                  {
+                    "parameterName": "periodo",
+                    "queryName": "parameter_fin_vencido_periodo"
+                  },
+                  {
+                    "parameterName": "periodo",
+                    "queryName": "parameter_fin_mensal_periodo"
+                  },
+                  {
+                    "parameterName": "periodo",
+                    "queryName": "parameter_fin_status_periodo"
+                  },
+                  {
+                    "parameterName": "periodo",
+                    "queryName": "parameter_fin_dias_periodo"
+                  },
+                  {
+                    "parameterName": "periodo",
+                    "queryName": "parameter_fin_acao_periodo"
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Período"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 3,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "filtro_21",
+            "queries": [
+              {
+                "name": "opcoes_fin_opcoes_tipo_tipo_pagamento",
+                "query": {
+                  "datasetName": "fin_opcoes_tipo",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "name": "tipo_pagamento",
+                      "expression": "`tipo_pagamento`"
+                    },
+                    {
+                      "name": "tipo_pagamento_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ]
+                }
+              },
+              {
+                "name": "parameter_fin_recebido_tipo_pagamento",
+                "query": {
+                  "datasetName": "fin_recebido",
+                  "parameters": [
+                    {
+                      "name": "tipo_pagamento",
+                      "keyword": "tipo_pagamento"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "parameter_fin_vencido_tipo_pagamento",
+                "query": {
+                  "datasetName": "fin_vencido",
+                  "parameters": [
+                    {
+                      "name": "tipo_pagamento",
+                      "keyword": "tipo_pagamento"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "parameter_fin_mensal_tipo_pagamento",
+                "query": {
+                  "datasetName": "fin_mensal",
+                  "parameters": [
+                    {
+                      "name": "tipo_pagamento",
+                      "keyword": "tipo_pagamento"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "parameter_fin_status_tipo_pagamento",
+                "query": {
+                  "datasetName": "fin_status",
+                  "parameters": [
+                    {
+                      "name": "tipo_pagamento",
+                      "keyword": "tipo_pagamento"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "parameter_fin_dias_tipo_pagamento",
+                "query": {
+                  "datasetName": "fin_dias",
+                  "parameters": [
+                    {
+                      "name": "tipo_pagamento",
+                      "keyword": "tipo_pagamento"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "parameter_fin_acao_tipo_pagamento",
+                "query": {
+                  "datasetName": "fin_acao",
+                  "parameters": [
+                    {
+                      "name": "tipo_pagamento",
+                      "keyword": "tipo_pagamento"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "filter-single-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "tipo_pagamento",
+                    "displayName": "Tipo de pagamento",
+                    "queryName": "opcoes_fin_opcoes_tipo_tipo_pagamento"
+                  },
+                  {
+                    "parameterName": "tipo_pagamento",
+                    "queryName": "parameter_fin_recebido_tipo_pagamento"
+                  },
+                  {
+                    "parameterName": "tipo_pagamento",
+                    "queryName": "parameter_fin_vencido_tipo_pagamento"
+                  },
+                  {
+                    "parameterName": "tipo_pagamento",
+                    "queryName": "parameter_fin_mensal_tipo_pagamento"
+                  },
+                  {
+                    "parameterName": "tipo_pagamento",
+                    "queryName": "parameter_fin_status_tipo_pagamento"
+                  },
+                  {
+                    "parameterName": "tipo_pagamento",
+                    "queryName": "parameter_fin_dias_tipo_pagamento"
+                  },
+                  {
+                    "parameterName": "tipo_pagamento",
+                    "queryName": "parameter_fin_acao_tipo_pagamento"
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Tipo de pagamento"
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 2,
+            "width": 3,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_22",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "fin_recebido",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "name": "sum(valor_recebido)",
+                      "expression": "SUM(`valor_recebido`)"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(valor_recebido)",
+                  "displayName": "Valor recebido (R$)"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Valor recebido (R$)",
+                "showDescription": true,
+                "description": "Cobranças confirmadas"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 3,
+            "width": 2,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_23",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "fin_recebido",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "name": "sum(recebido_sinal)",
+                      "expression": "SUM(`recebido_sinal`)"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(recebido_sinal)",
+                  "displayName": "Recebido de sinal (R$)"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Recebido de sinal (R$)",
+                "showDescription": false,
+                "description": ""
+              }
+            }
+          },
+          "position": {
+            "x": 2,
+            "y": 3,
+            "width": 1,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_24",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "fin_recebido",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "name": "sum(recebido_final)",
+                      "expression": "SUM(`recebido_final`)"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(recebido_final)",
+                  "displayName": "Recebido de pagamento final (R$)"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Recebido de pagamento final (R$)",
+                "showDescription": false,
+                "description": ""
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 3,
+            "width": 1,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_25",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "fin_vencido",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "name": "sum(valor_vencido)",
+                      "expression": "SUM(`valor_vencido`)"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(valor_vencido)",
+                  "displayName": "Em cobranças vencidas (R$)"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Em cobranças vencidas (R$)",
+                "showDescription": false,
+                "description": ""
+              }
+            }
+          },
+          "position": {
+            "x": 4,
+            "y": 3,
+            "width": 1,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_26",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "fin_recebido",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "name": "sum(dias_medios_para_pagar)",
+                      "expression": "SUM(`dias_medios_para_pagar`)"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(dias_medios_para_pagar)",
+                  "displayName": "Dias médios para pagar"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Dias médios para pagar",
+                "showDescription": true,
+                "description": "Da geração à confirmação"
+              }
+            }
+          },
+          "position": {
+            "x": 5,
+            "y": 3,
+            "width": 1,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "bar_27",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "fin_mensal",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "name": "mes",
+                      "expression": "`mes`"
+                    },
+                    {
+                      "name": "sum(valor_recebido)",
+                      "expression": "SUM(`valor_recebido`)"
+                    },
+                    {
+                      "name": "tipo",
+                      "expression": "`tipo`"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "mes",
+                  "scale": {
+                    "type": "temporal"
+                  },
+                  "displayName": "Mês da confirmação (horário de Brasília)",
+                  "axis": {
+                    "title": "Mês da confirmação (horário de Brasília)"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(valor_recebido)",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Valor recebido (R$)",
+                  "axis": {
+                    "title": "Valor recebido (R$)"
+                  }
+                },
+                "label": {
+                  "show": false
+                },
+                "color": {
+                  "fieldName": "tipo",
+                  "scale": {
+                    "type": "categorical"
+                  },
+                  "displayName": "Tipo de pagamento"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Recebido por mês de confirmação",
+                "showDescription": false,
+                "description": ""
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 5,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "bar_28",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "fin_status",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "name": "status",
+                      "expression": "`status`"
+                    },
+                    {
+                      "name": "sum(cobrancas)",
+                      "expression": "SUM(`cobrancas`)"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "status",
+                  "scale": {
+                    "type": "categorical"
+                  },
+                  "displayName": "Status",
+                  "axis": {
+                    "title": "Status"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(cobrancas)",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Cobranças",
+                  "axis": {
+                    "title": "Cobranças"
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Cobranças por status",
+                "showDescription": false,
+                "description": ""
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 11,
+            "width": 3,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "bar_29",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "fin_dias",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "name": "tipo",
+                      "expression": "`tipo`"
+                    },
+                    {
+                      "name": "sum(dias_medios_para_pagar)",
+                      "expression": "SUM(`dias_medios_para_pagar`)"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "tipo",
+                  "scale": {
+                    "type": "categorical"
+                  },
+                  "displayName": "Tipo de pagamento",
+                  "axis": {
+                    "title": "Tipo de pagamento"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(dias_medios_para_pagar)",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Dias",
+                  "axis": {
+                    "title": "Dias"
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Dias médios para pagar, por tipo",
+                "showDescription": false,
+                "description": ""
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 11,
+            "width": 3,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "tabela_30",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "fin_acao",
+                  "disaggregated": true,
+                  "fields": [
+                    {
+                      "name": "status",
+                      "expression": "`status`"
+                    },
+                    {
+                      "name": "empresa",
+                      "expression": "`empresa`"
+                    },
+                    {
+                      "name": "id_projeto",
+                      "expression": "`id_projeto`"
+                    },
+                    {
+                      "name": "tipo",
+                      "expression": "`tipo`"
+                    },
+                    {
+                      "name": "valor",
+                      "expression": "`valor`"
+                    },
+                    {
+                      "name": "data_geracao",
+                      "expression": "`data_geracao`"
+                    },
+                    {
+                      "name": "data_vencimento",
+                      "expression": "`data_vencimento`"
+                    },
+                    {
+                      "name": "gateway_id",
+                      "expression": "`gateway_id`"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 1,
+              "widgetType": "table",
+              "allowHTMLByDefault": false,
+              "condensed": true,
+              "encodings": {
+                "columns": [
+                  {
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "imageUrlTemplate": "{{ @ }}",
+                    "imageTitleTemplate": "{{ @ }}",
+                    "imageWidth": "",
+                    "imageHeight": "",
+                    "linkUrlTemplate": "{{ @ }}",
+                    "linkTextTemplate": "{{ @ }}",
+                    "linkTitleTemplate": "{{ @ }}",
+                    "linkOpenInNewTab": true,
+                    "allowSearch": false,
+                    "allowHTML": false,
+                    "highlightLinks": false,
+                    "useMonospaceFont": false,
+                    "preserveWhitespace": false,
+                    "fieldName": "status",
+                    "displayName": "Status",
+                    "title": "Status",
+                    "type": "string",
+                    "visible": true,
+                    "order": 100000,
+                    "alignContent": "left",
+                    "displayAs": "string"
+                  },
+                  {
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "imageUrlTemplate": "{{ @ }}",
+                    "imageTitleTemplate": "{{ @ }}",
+                    "imageWidth": "",
+                    "imageHeight": "",
+                    "linkUrlTemplate": "{{ @ }}",
+                    "linkTextTemplate": "{{ @ }}",
+                    "linkTitleTemplate": "{{ @ }}",
+                    "linkOpenInNewTab": true,
+                    "allowSearch": false,
+                    "allowHTML": false,
+                    "highlightLinks": false,
+                    "useMonospaceFont": false,
+                    "preserveWhitespace": false,
+                    "fieldName": "empresa",
+                    "displayName": "Empresa",
+                    "title": "Empresa",
+                    "type": "string",
+                    "visible": true,
+                    "order": 100001,
+                    "alignContent": "left",
+                    "displayAs": "string"
+                  },
+                  {
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "imageUrlTemplate": "{{ @ }}",
+                    "imageTitleTemplate": "{{ @ }}",
+                    "imageWidth": "",
+                    "imageHeight": "",
+                    "linkUrlTemplate": "{{ @ }}",
+                    "linkTextTemplate": "{{ @ }}",
+                    "linkTitleTemplate": "{{ @ }}",
+                    "linkOpenInNewTab": true,
+                    "allowSearch": false,
+                    "allowHTML": false,
+                    "highlightLinks": false,
+                    "useMonospaceFont": false,
+                    "preserveWhitespace": false,
+                    "fieldName": "id_projeto",
+                    "displayName": "Projeto",
+                    "title": "Projeto",
+                    "type": "string",
+                    "visible": true,
+                    "order": 100002,
+                    "alignContent": "left",
+                    "displayAs": "string"
+                  },
+                  {
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "imageUrlTemplate": "{{ @ }}",
+                    "imageTitleTemplate": "{{ @ }}",
+                    "imageWidth": "",
+                    "imageHeight": "",
+                    "linkUrlTemplate": "{{ @ }}",
+                    "linkTextTemplate": "{{ @ }}",
+                    "linkTitleTemplate": "{{ @ }}",
+                    "linkOpenInNewTab": true,
+                    "allowSearch": false,
+                    "allowHTML": false,
+                    "highlightLinks": false,
+                    "useMonospaceFont": false,
+                    "preserveWhitespace": false,
+                    "fieldName": "tipo",
+                    "displayName": "Tipo",
+                    "title": "Tipo",
+                    "type": "string",
+                    "visible": true,
+                    "order": 100003,
+                    "alignContent": "left",
+                    "displayAs": "string"
+                  },
+                  {
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "imageUrlTemplate": "{{ @ }}",
+                    "imageTitleTemplate": "{{ @ }}",
+                    "imageWidth": "",
+                    "imageHeight": "",
+                    "linkUrlTemplate": "{{ @ }}",
+                    "linkTextTemplate": "{{ @ }}",
+                    "linkTitleTemplate": "{{ @ }}",
+                    "linkOpenInNewTab": true,
+                    "allowSearch": false,
+                    "allowHTML": false,
+                    "highlightLinks": false,
+                    "useMonospaceFont": false,
+                    "preserveWhitespace": false,
+                    "fieldName": "valor",
+                    "displayName": "Valor (R$)",
+                    "title": "Valor (R$)",
+                    "type": "float",
+                    "visible": true,
+                    "order": 100004,
+                    "alignContent": "right",
+                    "displayAs": "number",
+                    "numberFormat": "0,0.00"
+                  },
+                  {
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "imageUrlTemplate": "{{ @ }}",
+                    "imageTitleTemplate": "{{ @ }}",
+                    "imageWidth": "",
+                    "imageHeight": "",
+                    "linkUrlTemplate": "{{ @ }}",
+                    "linkTextTemplate": "{{ @ }}",
+                    "linkTitleTemplate": "{{ @ }}",
+                    "linkOpenInNewTab": true,
+                    "allowSearch": false,
+                    "allowHTML": false,
+                    "highlightLinks": false,
+                    "useMonospaceFont": false,
+                    "preserveWhitespace": false,
+                    "fieldName": "data_geracao",
+                    "displayName": "Gerada em",
+                    "title": "Gerada em",
+                    "type": "date",
+                    "visible": true,
+                    "order": 100005,
+                    "alignContent": "left",
+                    "displayAs": "datetime",
+                    "dateTimeFormat": "DD/MM/YYYY"
+                  },
+                  {
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "imageUrlTemplate": "{{ @ }}",
+                    "imageTitleTemplate": "{{ @ }}",
+                    "imageWidth": "",
+                    "imageHeight": "",
+                    "linkUrlTemplate": "{{ @ }}",
+                    "linkTextTemplate": "{{ @ }}",
+                    "linkTitleTemplate": "{{ @ }}",
+                    "linkOpenInNewTab": true,
+                    "allowSearch": false,
+                    "allowHTML": false,
+                    "highlightLinks": false,
+                    "useMonospaceFont": false,
+                    "preserveWhitespace": false,
+                    "fieldName": "data_vencimento",
+                    "displayName": "Vencimento",
+                    "title": "Vencimento",
+                    "type": "date",
+                    "visible": true,
+                    "order": 100006,
+                    "alignContent": "left",
+                    "displayAs": "datetime",
+                    "dateTimeFormat": "DD/MM/YYYY"
+                  },
+                  {
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "imageUrlTemplate": "{{ @ }}",
+                    "imageTitleTemplate": "{{ @ }}",
+                    "imageWidth": "",
+                    "imageHeight": "",
+                    "linkUrlTemplate": "{{ @ }}",
+                    "linkTextTemplate": "{{ @ }}",
+                    "linkTitleTemplate": "{{ @ }}",
+                    "linkOpenInNewTab": true,
+                    "allowSearch": false,
+                    "allowHTML": false,
+                    "highlightLinks": false,
+                    "useMonospaceFont": false,
+                    "preserveWhitespace": false,
+                    "fieldName": "gateway_id",
+                    "displayName": "Cobrança",
+                    "title": "Cobrança",
+                    "type": "string",
+                    "visible": true,
+                    "order": 100007,
+                    "alignContent": "left",
+                    "displayAs": "string"
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Cobranças vencidas e pendentes (para agir)",
+                "showDescription": false,
+                "description": ""
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 17,
+            "width": 6,
+            "height": 7
+          }
+        }
+      ]
+    }
+  ],
+  "uiSettings": {
+    "theme": {
+      "widgetHeaderAlignment": "ALIGNMENT_UNSPECIFIED"
+    }
+  }
+}

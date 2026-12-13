@@ -1,0 +1,13 @@
+# Dashboard AI/BI "Diretoria Financeira": quanto entrou, quanto venceu e quanto o cliente demora para pagar.
+#
+# dataset_catalog/dataset_schema: as consultas usam so o nome da tabela (FROM projetos_detalhados), e o
+# catalogo e o schema vem daqui. O mesmo JSON serve dev e prod.
+
+resources:
+  dashboards:
+    diretoria_financeira:
+      display_name: "Diretoria Financeira"
+      file_path: ../src/dashboards/diretoria_financeira.lvdash.json
+      warehouse_id: ${var.warehouse_id}
+      dataset_catalog: ${var.catalog}
+      dataset_schema: gold

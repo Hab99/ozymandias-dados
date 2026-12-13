@@ -1,0 +1,15 @@
+[project]
+name = "ozymandias-dados"
+version = "0.0.1"
+requires-python = ">=3.12,<3.13"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "ruff",
+    "databricks-connect>=16.4,<16.5",
+    "ipykernel",
+]
+
+[tool.ruff]
+line-length = 120

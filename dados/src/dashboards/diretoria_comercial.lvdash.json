@@ -1,0 +1,2222 @@
+{
+  "datasets": [
+    {
+      "name": "com_kpis",
+      "displayName": "KPIs comerciais",
+      "queryLines": [
+        "-- Taxas e ticket calculados aqui como contagem / contagem, nunca media de medias.\n",
+        "SELECT\n",
+        "  count(*) AS solicitacoes,\n",
+        "  count_if(fechado) AS projetos_fechados,\n",
+        "  round(100 * try_divide(count_if(fechado), count(*)), 1) AS conversao_pct,\n",
+        "  coalesce(sum(valor_fechado), 0) AS valor_fechado,\n",
+        "  round(try_divide(sum(valor_fechado), count_if(fechado)), 2) AS ticket_medio\n",
+        "FROM projetos_detalhados\n",
+        "WHERE data_solicitacao BETWEEN to_date(:periodo.min) AND to_date(:periodo.max)\n",
+        "  AND (:canal = 'Todos' OR canal = :canal)\n",
+        "  AND (:tipo_servico = 'Todos' OR tipo_servico_nome = :tipo_servico)\n"
+      ],
+      "parameters": [
+        {
+          "displayName": "periodo",
+          "keyword": "periodo",
+          "dataType": "DATETIME",
+          "complexType": "RANGE",
+          "defaultSelection": {
+            "range": {
+              "dataType": "DATETIME",
+              "min": {
+                "value": "2024-01-30T00:00:00.000"
+              },
+              "max": {
+                "value": "2026-09-23T23:59:59.000"
+              }
+            }
+          }
+        },
+        {
+          "displayName": "canal",
+          "keyword": "canal",
+          "dataType": "STRING",
+          "defaultSelection": {
+            "values": {
+              "dataType": "STRING",
+              "values": [
+                {
+                  "value": "Todos"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "displayName": "tipo_servico",
+          "keyword": "tipo_servico",
+          "dataType": "STRING",
+          "defaultSelection": {
+            "values": {
+              "dataType": "STRING",
+              "values": [
+                {
+                  "value": "Todos"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "com_funil",
+      "displayName": "Funil pelo historico",
+      "queryLines": [
+        "-- Um projeto \"chegou\" a uma etapa se o historico tem o evento, nao pelo estado atual.\n",
+        "SELECT etapa, projetos FROM (\n",
+        "  SELECT '1 · Solicitado' AS etapa, count(*) AS projetos FROM projetos_detalhados WHERE data_solicitacao BETWEEN to_date(:periodo.min) AND to_date(:periodo.max)\n",
+        "  AND (:canal = 'Todos' OR canal = :canal)\n",
+        "  AND (:tipo_servico = 'Todos' OR tipo_servico_nome = :tipo_servico)\n",
+        "  UNION ALL SELECT '2 · Proposta enviada', count_if(recebeu_proposta) FROM projetos_detalhados WHERE data_solicitacao BETWEEN to_date(:periodo.min) AND to_date(:periodo.max)\n",
+        "  AND (:canal = 'Todos' OR canal = :canal)\n",
+        "  AND (:tipo_servico = 'Todos' OR tipo_servico_nome = :tipo_servico)\n",
+        "  UNION ALL SELECT '3 · Proposta aprovada', count_if(aprovou_proposta) FROM projetos_detalhados WHERE data_solicitacao BETWEEN to_date(:periodo.min) AND to_date(:periodo.max)\n",
+        "  AND (:canal = 'Todos' OR canal = :canal)\n",
+        "  AND (:tipo_servico = 'Todos' OR tipo_servico_nome = :tipo_servico)\n",
+        "  UNION ALL SELECT '4 · Sinal pago', count_if(fechado) FROM projetos_detalhados WHERE data_solicitacao BETWEEN to_date(:periodo.min) AND to_date(:periodo.max)\n",
+        "  AND (:canal = 'Todos' OR canal = :canal)\n",
+        "  AND (:tipo_servico = 'Todos' OR tipo_servico_nome = :tipo_servico)\n",
+        "  UNION ALL SELECT '5 · Entregue', count_if(entregue) FROM projetos_detalhados WHERE data_solicitacao BETWEEN to_date(:periodo.min) AND to_date(:periodo.max)\n",
+        "  AND (:canal = 'Todos' OR canal = :canal)\n",
+        "  AND (:tipo_servico = 'Todos' OR tipo_servico_nome = :tipo_servico)\n",
+        ")\n"
+      ],
+      "parameters": [
+        {
+          "displayName": "periodo",
+          "keyword": "periodo",
+          "dataType": "DATETIME",
+          "complexType": "RANGE",
+          "defaultSelection": {
+            "range": {
+              "dataType": "DATETIME",
+              "min": {
+                "value": "2024-01-30T00:00:00.000"
+              },
+              "max": {
+                "value": "2026-09-23T23:59:59.000"
+              }
+            }
+          }
+        },
+        {
+          "displayName": "canal",
+          "keyword": "canal",
+          "dataType": "STRING",
+          "defaultSelection": {
+            "values": {
+              "dataType": "STRING",
+              "values": [
+                {
+                  "value": "Todos"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "displayName": "tipo_servico",
+          "keyword": "tipo_servico",
+          "dataType": "STRING",
+          "defaultSelection": {
+            "values": {
+              "dataType": "STRING",
+              "values": [
+                {
+                  "value": "Todos"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "com_mensal",
+      "displayName": "Valor fechado por mes de solicitacao",
+      "queryLines": [
+        "-- mes vem do ano_mes pronto da gold (horario de Brasilia); o dashboard nao deriva data de timestamp.\n",
+        "SELECT to_date(concat(ano_mes, '-01')) AS mes, coalesce(sum(valor_fechado), 0) AS valor_fechado\n",
+        "FROM projetos_detalhados\n",
+        "WHERE data_solicitacao BETWEEN to_date(:periodo.min) AND to_date(:periodo.max)\n",
+        "  AND (:canal = 'Todos' OR canal = :canal)\n",
+        "  AND (:tipo_servico = 'Todos' OR tipo_servico_nome = :tipo_servico)\n",
+        "GROUP BY ano_mes\n"
+      ],
+      "parameters": [
+        {
+          "displayName": "periodo",
+          "keyword": "periodo",
+          "dataType": "DATETIME",
+          "complexType": "RANGE",
+          "defaultSelection": {
+            "range": {
+              "dataType": "DATETIME",
+              "min": {
+                "value": "2024-01-30T00:00:00.000"
+              },
+              "max": {
+                "value": "2026-09-23T23:59:59.000"
+              }
+            }
+          }
+        },
+        {
+          "displayName": "canal",
+          "keyword": "canal",
+          "dataType": "STRING",
+          "defaultSelection": {
+            "values": {
+              "dataType": "STRING",
+              "values": [
+                {
+                  "value": "Todos"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "displayName": "tipo_servico",
+          "keyword": "tipo_servico",
+          "dataType": "STRING",
+          "defaultSelection": {
+            "values": {
+              "dataType": "STRING",
+              "values": [
+                {
+                  "value": "Todos"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "com_canal",
+      "displayName": "Conversao e valor por canal",
+      "queryLines": [
+        "SELECT\n",
+        "  canal,\n",
+        "  round(100 * try_divide(count_if(fechado), count(*)), 1) AS conversao_pct,\n",
+        "  coalesce(sum(valor_fechado), 0) AS valor_fechado\n",
+        "FROM projetos_detalhados\n",
+        "WHERE data_solicitacao BETWEEN to_date(:periodo.min) AND to_date(:periodo.max)\n",
+        "  AND (:canal = 'Todos' OR canal = :canal)\n",
+        "  AND (:tipo_servico = 'Todos' OR tipo_servico_nome = :tipo_servico)\n",
+        "GROUP BY canal\n"
+      ],
+      "parameters": [
+        {
+          "displayName": "periodo",
+          "keyword": "periodo",
+          "dataType": "DATETIME",
+          "complexType": "RANGE",
+          "defaultSelection": {
+            "range": {
+              "dataType": "DATETIME",
+              "min": {
+                "value": "2024-01-30T00:00:00.000"
+              },
+              "max": {
+                "value": "2026-09-23T23:59:59.000"
+              }
+            }
+          }
+        },
+        {
+          "displayName": "canal",
+          "keyword": "canal",
+          "dataType": "STRING",
+          "defaultSelection": {
+            "values": {
+              "dataType": "STRING",
+              "values": [
+                {
+                  "value": "Todos"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "displayName": "tipo_servico",
+          "keyword": "tipo_servico",
+          "dataType": "STRING",
+          "defaultSelection": {
+            "values": {
+              "dataType": "STRING",
+              "values": [
+                {
+                  "value": "Todos"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "com_categoria",
+      "displayName": "Valor fechado por tipo e categoria",
+      "queryLines": [
+        "SELECT tipo_servico_nome AS tipo_servico, categoria, coalesce(sum(valor_fechado), 0) AS valor_fechado\n",
+        "FROM projetos_detalhados\n",
+        "WHERE data_solicitacao BETWEEN to_date(:periodo.min) AND to_date(:periodo.max)\n",
+        "  AND (:canal = 'Todos' OR canal = :canal)\n",
+        "  AND (:tipo_servico = 'Todos' OR tipo_servico_nome = :tipo_servico)\n",
+        "GROUP BY tipo_servico_nome, categoria\n"
+      ],
+      "parameters": [
+        {
+          "displayName": "periodo",
+          "keyword": "periodo",
+          "dataType": "DATETIME",
+          "complexType": "RANGE",
+          "defaultSelection": {
+            "range": {
+              "dataType": "DATETIME",
+              "min": {
+                "value": "2024-01-30T00:00:00.000"
+              },
+              "max": {
+                "value": "2026-09-23T23:59:59.000"
+              }
+            }
+          }
+        },
+        {
+          "displayName": "canal",
+          "keyword": "canal",
+          "dataType": "STRING",
+          "defaultSelection": {
+            "values": {
+              "dataType": "STRING",
+              "values": [
+                {
+                  "value": "Todos"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "displayName": "tipo_servico",
+          "keyword": "tipo_servico",
+          "dataType": "STRING",
+          "defaultSelection": {
+            "values": {
+              "dataType": "STRING",
+              "values": [
+                {
+                  "value": "Todos"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "com_regiao",
+      "displayName": "Valor fechado por regiao",
+      "queryLines": [
+        "SELECT regiao, coalesce(sum(valor_fechado), 0) AS valor_fechado, count(DISTINCT id_cliente) AS clientes\n",
+        "FROM projetos_detalhados\n",
+        "WHERE data_solicitacao BETWEEN to_date(:periodo.min) AND to_date(:periodo.max)\n",
+        "  AND (:canal = 'Todos' OR canal = :canal)\n",
+        "  AND (:tipo_servico = 'Todos' OR tipo_servico_nome = :tipo_servico)\n",
+        "GROUP BY regiao\n"
+      ],
+      "parameters": [
+        {
+          "displayName": "periodo",
+          "keyword": "periodo",
+          "dataType": "DATETIME",
+          "complexType": "RANGE",
+          "defaultSelection": {
+            "range": {
+              "dataType": "DATETIME",
+              "min": {
+                "value": "2024-01-30T00:00:00.000"
+              },
+              "max": {
+                "value": "2026-09-23T23:59:59.000"
+              }
+            }
+          }
+        },
+        {
+          "displayName": "canal",
+          "keyword": "canal",
+          "dataType": "STRING",
+          "defaultSelection": {
+            "values": {
+              "dataType": "STRING",
+              "values": [
+                {
+                  "value": "Todos"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "displayName": "tipo_servico",
+          "keyword": "tipo_servico",
+          "dataType": "STRING",
+          "defaultSelection": {
+            "values": {
+              "dataType": "STRING",
+              "values": [
+                {
+                  "value": "Todos"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "com_recusas",
+      "displayName": "Motivos de recusa de proposta",
+      "queryLines": [
+        "-- Recusa: recebeu proposta, foi encerrado e NAO pagou o sinal.\n",
+        "SELECT CASE motivo_encerramento\n",
+        "    WHEN 'sem_resposta_do_cliente' THEN 'Sem resposta do cliente'\n",
+        "    WHEN 'preco' THEN 'Preço'\n",
+        "    WHEN 'prazo' THEN 'Prazo'\n",
+        "    WHEN 'sem_orcamento' THEN 'Sem orçamento'\n",
+        "    WHEN 'escopo' THEN 'Escopo'\n",
+        "    WHEN 'optou_por_concorrente' THEN 'Optou por concorrente'\n",
+        "    WHEN 'cliente_desistiu' THEN 'Cliente desistiu'\n",
+        "    WHEN 'mudanca_de_prioridade' THEN 'Mudança de prioridade'\n",
+        "    ELSE motivo_encerramento\n",
+        "  END AS motivo, count(*) AS projetos\n",
+        "FROM projetos_detalhados\n",
+        "WHERE recusado AND data_solicitacao BETWEEN to_date(:periodo.min) AND to_date(:periodo.max)\n",
+        "  AND (:canal = 'Todos' OR canal = :canal)\n",
+        "  AND (:tipo_servico = 'Todos' OR tipo_servico_nome = :tipo_servico)\n",
+        "GROUP BY motivo_encerramento\n"
+      ],
+      "parameters": [
+        {
+          "displayName": "periodo",
+          "keyword": "periodo",
+          "dataType": "DATETIME",
+          "complexType": "RANGE",
+          "defaultSelection": {
+            "range": {
+              "dataType": "DATETIME",
+              "min": {
+                "value": "2024-01-30T00:00:00.000"
+              },
+              "max": {
+                "value": "2026-09-23T23:59:59.000"
+              }
+            }
+          }
+        },
+        {
+          "displayName": "canal",
+          "keyword": "canal",
+          "dataType": "STRING",
+          "defaultSelection": {
+            "values": {
+              "dataType": "STRING",
+              "values": [
+                {
+                  "value": "Todos"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "displayName": "tipo_servico",
+          "keyword": "tipo_servico",
+          "dataType": "STRING",
+          "defaultSelection": {
+            "values": {
+              "dataType": "STRING",
+              "values": [
+                {
+                  "value": "Todos"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "com_cancelamentos",
+      "displayName": "Motivos de cancelamento apos o sinal",
+      "queryLines": [
+        "-- Cancelamento: pagou o sinal (entrou em desenvolvimento) e depois foi encerrado pelo admin.\n",
+        "SELECT CASE motivo_encerramento\n",
+        "    WHEN 'sem_resposta_do_cliente' THEN 'Sem resposta do cliente'\n",
+        "    WHEN 'preco' THEN 'Preço'\n",
+        "    WHEN 'prazo' THEN 'Prazo'\n",
+        "    WHEN 'sem_orcamento' THEN 'Sem orçamento'\n",
+        "    WHEN 'escopo' THEN 'Escopo'\n",
+        "    WHEN 'optou_por_concorrente' THEN 'Optou por concorrente'\n",
+        "    WHEN 'cliente_desistiu' THEN 'Cliente desistiu'\n",
+        "    WHEN 'mudanca_de_prioridade' THEN 'Mudança de prioridade'\n",
+        "    ELSE motivo_encerramento\n",
+        "  END AS motivo, count(*) AS projetos\n",
+        "FROM projetos_detalhados\n",
+        "WHERE encerrado AND fechado AND data_solicitacao BETWEEN to_date(:periodo.min) AND to_date(:periodo.max)\n",
+        "  AND (:canal = 'Todos' OR canal = :canal)\n",
+        "  AND (:tipo_servico = 'Todos' OR tipo_servico_nome = :tipo_servico)\n",
+        "GROUP BY motivo_encerramento\n"
+      ],
+      "parameters": [
+        {
+          "displayName": "periodo",
+          "keyword": "periodo",
+          "dataType": "DATETIME",
+          "complexType": "RANGE",
+          "defaultSelection": {
+            "range": {
+              "dataType": "DATETIME",
+              "min": {
+                "value": "2024-01-30T00:00:00.000"
+              },
+              "max": {
+                "value": "2026-09-23T23:59:59.000"
+              }
+            }
+          }
+        },
+        {
+          "displayName": "canal",
+          "keyword": "canal",
+          "dataType": "STRING",
+          "defaultSelection": {
+            "values": {
+              "dataType": "STRING",
+              "values": [
+                {
+                  "value": "Todos"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "displayName": "tipo_servico",
+          "keyword": "tipo_servico",
+          "dataType": "STRING",
+          "defaultSelection": {
+            "values": {
+              "dataType": "STRING",
+              "values": [
+                {
+                  "value": "Todos"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "com_top_empresas",
+      "displayName": "Top 10 empresas por valor fechado",
+      "queryLines": [
+        "SELECT\n",
+        "  empresa, CASE segmento WHEN 'seguros' THEN 'Seguros' WHEN 'financeiro' THEN 'Financeiro' WHEN 'industria' THEN 'Indústria' WHEN 'varejo' THEN 'Varejo' WHEN 'juridico' THEN 'Jurídico' WHEN 'logistica' THEN 'Logística' WHEN 'contabil' THEN 'Contábil' WHEN 'saude' THEN 'Saúde' ELSE segmento END AS segmento, uf,\n",
+        "  count_if(fechado) AS projetos_fechados,\n",
+        "  count(*) AS solicitacoes,\n",
+        "  coalesce(sum(valor_fechado), 0) AS valor_fechado\n",
+        "FROM projetos_detalhados\n",
+        "WHERE data_solicitacao BETWEEN to_date(:periodo.min) AND to_date(:periodo.max)\n",
+        "  AND (:canal = 'Todos' OR canal = :canal)\n",
+        "  AND (:tipo_servico = 'Todos' OR tipo_servico_nome = :tipo_servico)\n",
+        "GROUP BY empresa, segmento, uf\n",
+        "ORDER BY valor_fechado DESC\n",
+        "LIMIT 10\n"
+      ],
+      "parameters": [
+        {
+          "displayName": "periodo",
+          "keyword": "periodo",
+          "dataType": "DATETIME",
+          "complexType": "RANGE",
+          "defaultSelection": {
+            "range": {
+              "dataType": "DATETIME",
+              "min": {
+                "value": "2024-01-30T00:00:00.000"
+              },
+              "max": {
+                "value": "2026-09-23T23:59:59.000"
+              }
+            }
+          }
+        },
+        {
+          "displayName": "canal",
+          "keyword": "canal",
+          "dataType": "STRING",
+          "defaultSelection": {
+            "values": {
+              "dataType": "STRING",
+              "values": [
+                {
+                  "value": "Todos"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "displayName": "tipo_servico",
+          "keyword": "tipo_servico",
+          "dataType": "STRING",
+          "defaultSelection": {
+            "values": {
+              "dataType": "STRING",
+              "values": [
+                {
+                  "value": "Todos"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "com_opcoes_periodo",
+      "displayName": "Opcoes de periodo",
+      "queryLines": [
+        "SELECT DISTINCT data_solicitacao FROM projetos_detalhados\n"
+      ]
+    },
+    {
+      "name": "com_opcoes_canal",
+      "displayName": "Opcoes de canal",
+      "queryLines": [
+        "SELECT 'Todos' AS canal UNION ALL SELECT DISTINCT canal FROM projetos_detalhados\n"
+      ]
+    },
+    {
+      "name": "com_opcoes_tipo",
+      "displayName": "Opcoes de tipo de servico",
+      "queryLines": [
+        "SELECT 'Todos' AS tipo_servico UNION ALL SELECT DISTINCT tipo_servico_nome FROM projetos_detalhados\n"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "name": "comercial",
+      "displayName": "Comercial",
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layout": [
+        {
+          "widget": {
+            "name": "texto_1",
+            "multilineTextboxSpec": {
+              "lines": [
+                "# Diretoria Comercial",
+                "Quantos pedidos viram contrato, por qual canal, para quais serviços e onde. Solicitações de 30/01/2024 a 19/09/2026 (horário de Brasília). Fonte: gold do Ozymandias (`projetos_detalhados`), funil contado pelo histórico de eventos."
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 6,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "filtro_2",
+            "queries": [
+              {
+                "name": "opcoes_com_opcoes_periodo_data_solicitacao",
+                "query": {
+                  "datasetName": "com_opcoes_periodo",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "name": "data_solicitacao",
+                      "expression": "`data_solicitacao`"
+                    },
+                    {
+                      "name": "data_solicitacao_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ]
+                }
+              },
+              {
+                "name": "parameter_com_kpis_periodo",
+                "query": {
+                  "datasetName": "com_kpis",
+                  "parameters": [
+                    {
+                      "name": "periodo",
+                      "keyword": "periodo"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "parameter_com_funil_periodo",
+                "query": {
+                  "datasetName": "com_funil",
+                  "parameters": [
+                    {
+                      "name": "periodo",
+                      "keyword": "periodo"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "parameter_com_mensal_periodo",
+                "query": {
+                  "datasetName": "com_mensal",
+                  "parameters": [
+                    {
+                      "name": "periodo",
+                      "keyword": "periodo"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "parameter_com_canal_periodo",
+                "query": {
+                  "datasetName": "com_canal",
+                  "parameters": [
+                    {
+                      "name": "periodo",
+                      "keyword": "periodo"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "parameter_com_categoria_periodo",
+                "query": {
+                  "datasetName": "com_categoria",
+                  "parameters": [
+                    {
+                      "name": "periodo",
+                      "keyword": "periodo"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "parameter_com_regiao_periodo",
+                "query": {
+                  "datasetName": "com_regiao",
+                  "parameters": [
+                    {
+                      "name": "periodo",
+                      "keyword": "periodo"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "parameter_com_recusas_periodo",
+                "query": {
+                  "datasetName": "com_recusas",
+                  "parameters": [
+                    {
+                      "name": "periodo",
+                      "keyword": "periodo"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "parameter_com_cancelamentos_periodo",
+                "query": {
+                  "datasetName": "com_cancelamentos",
+                  "parameters": [
+                    {
+                      "name": "periodo",
+                      "keyword": "periodo"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "parameter_com_top_empresas_periodo",
+                "query": {
+                  "datasetName": "com_top_empresas",
+                  "parameters": [
+                    {
+                      "name": "periodo",
+                      "keyword": "periodo"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "filter-date-range-picker",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "data_solicitacao",
+                    "displayName": "Período da solicitação",
+                    "queryName": "opcoes_com_opcoes_periodo_data_solicitacao"
+                  },
+                  {
+                    "parameterName": "periodo",
+                    "queryName": "parameter_com_kpis_periodo"
+                  },
+                  {
+                    "parameterName": "periodo",
+                    "queryName": "parameter_com_funil_periodo"
+                  },
+                  {
+                    "parameterName": "periodo",
+                    "queryName": "parameter_com_mensal_periodo"
+                  },
+                  {
+                    "parameterName": "periodo",
+                    "queryName": "parameter_com_canal_periodo"
+                  },
+                  {
+                    "parameterName": "periodo",
+                    "queryName": "parameter_com_categoria_periodo"
+                  },
+                  {
+                    "parameterName": "periodo",
+                    "queryName": "parameter_com_regiao_periodo"
+                  },
+                  {
+                    "parameterName": "periodo",
+                    "queryName": "parameter_com_recusas_periodo"
+                  },
+                  {
+                    "parameterName": "periodo",
+                    "queryName": "parameter_com_cancelamentos_periodo"
+                  },
+                  {
+                    "parameterName": "periodo",
+                    "queryName": "parameter_com_top_empresas_periodo"
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Período da solicitação"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 2,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "filtro_3",
+            "queries": [
+              {
+                "name": "opcoes_com_opcoes_canal_canal",
+                "query": {
+                  "datasetName": "com_opcoes_canal",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "name": "canal",
+                      "expression": "`canal`"
+                    },
+                    {
+                      "name": "canal_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ]
+                }
+              },
+              {
+                "name": "parameter_com_kpis_canal",
+                "query": {
+                  "datasetName": "com_kpis",
+                  "parameters": [
+                    {
+                      "name": "canal",
+                      "keyword": "canal"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "parameter_com_funil_canal",
+                "query": {
+                  "datasetName": "com_funil",
+                  "parameters": [
+                    {
+                      "name": "canal",
+                      "keyword": "canal"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "parameter_com_mensal_canal",
+                "query": {
+                  "datasetName": "com_mensal",
+                  "parameters": [
+                    {
+                      "name": "canal",
+                      "keyword": "canal"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "parameter_com_canal_canal",
+                "query": {
+                  "datasetName": "com_canal",
+                  "parameters": [
+                    {
+                      "name": "canal",
+                      "keyword": "canal"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "parameter_com_categoria_canal",
+                "query": {
+                  "datasetName": "com_categoria",
+                  "parameters": [
+                    {
+                      "name": "canal",
+                      "keyword": "canal"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "parameter_com_regiao_canal",
+                "query": {
+                  "datasetName": "com_regiao",
+                  "parameters": [
+                    {
+                      "name": "canal",
+                      "keyword": "canal"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "parameter_com_recusas_canal",
+                "query": {
+                  "datasetName": "com_recusas",
+                  "parameters": [
+                    {
+                      "name": "canal",
+                      "keyword": "canal"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "parameter_com_cancelamentos_canal",
+                "query": {
+                  "datasetName": "com_cancelamentos",
+                  "parameters": [
+                    {
+                      "name": "canal",
+                      "keyword": "canal"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "parameter_com_top_empresas_canal",
+                "query": {
+                  "datasetName": "com_top_empresas",
+                  "parameters": [
+                    {
+                      "name": "canal",
+                      "keyword": "canal"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "filter-single-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "canal",
+                    "displayName": "Canal",
+                    "queryName": "opcoes_com_opcoes_canal_canal"
+                  },
+                  {
+                    "parameterName": "canal",
+                    "queryName": "parameter_com_kpis_canal"
+                  },
+                  {
+                    "parameterName": "canal",
+                    "queryName": "parameter_com_funil_canal"
+                  },
+                  {
+                    "parameterName": "canal",
+                    "queryName": "parameter_com_mensal_canal"
+                  },
+                  {
+                    "parameterName": "canal",
+                    "queryName": "parameter_com_canal_canal"
+                  },
+                  {
+                    "parameterName": "canal",
+                    "queryName": "parameter_com_categoria_canal"
+                  },
+                  {
+                    "parameterName": "canal",
+                    "queryName": "parameter_com_regiao_canal"
+                  },
+                  {
+                    "parameterName": "canal",
+                    "queryName": "parameter_com_recusas_canal"
+                  },
+                  {
+                    "parameterName": "canal",
+                    "queryName": "parameter_com_cancelamentos_canal"
+                  },
+                  {
+                    "parameterName": "canal",
+                    "queryName": "parameter_com_top_empresas_canal"
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Canal"
+              }
+            }
+          },
+          "position": {
+            "x": 2,
+            "y": 2,
+            "width": 2,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "filtro_4",
+            "queries": [
+              {
+                "name": "opcoes_com_opcoes_tipo_tipo_servico",
+                "query": {
+                  "datasetName": "com_opcoes_tipo",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "name": "tipo_servico",
+                      "expression": "`tipo_servico`"
+                    },
+                    {
+                      "name": "tipo_servico_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ]
+                }
+              },
+              {
+                "name": "parameter_com_kpis_tipo_servico",
+                "query": {
+                  "datasetName": "com_kpis",
+                  "parameters": [
+                    {
+                      "name": "tipo_servico",
+                      "keyword": "tipo_servico"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "parameter_com_funil_tipo_servico",
+                "query": {
+                  "datasetName": "com_funil",
+                  "parameters": [
+                    {
+                      "name": "tipo_servico",
+                      "keyword": "tipo_servico"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "parameter_com_mensal_tipo_servico",
+                "query": {
+                  "datasetName": "com_mensal",
+                  "parameters": [
+                    {
+                      "name": "tipo_servico",
+                      "keyword": "tipo_servico"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "parameter_com_canal_tipo_servico",
+                "query": {
+                  "datasetName": "com_canal",
+                  "parameters": [
+                    {
+                      "name": "tipo_servico",
+                      "keyword": "tipo_servico"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "parameter_com_categoria_tipo_servico",
+                "query": {
+                  "datasetName": "com_categoria",
+                  "parameters": [
+                    {
+                      "name": "tipo_servico",
+                      "keyword": "tipo_servico"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "parameter_com_regiao_tipo_servico",
+                "query": {
+                  "datasetName": "com_regiao",
+                  "parameters": [
+                    {
+                      "name": "tipo_servico",
+                      "keyword": "tipo_servico"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "parameter_com_recusas_tipo_servico",
+                "query": {
+                  "datasetName": "com_recusas",
+                  "parameters": [
+                    {
+                      "name": "tipo_servico",
+                      "keyword": "tipo_servico"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "parameter_com_cancelamentos_tipo_servico",
+                "query": {
+                  "datasetName": "com_cancelamentos",
+                  "parameters": [
+                    {
+                      "name": "tipo_servico",
+                      "keyword": "tipo_servico"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "parameter_com_top_empresas_tipo_servico",
+                "query": {
+                  "datasetName": "com_top_empresas",
+                  "parameters": [
+                    {
+                      "name": "tipo_servico",
+                      "keyword": "tipo_servico"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "filter-single-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "tipo_servico",
+                    "displayName": "Tipo de serviço",
+                    "queryName": "opcoes_com_opcoes_tipo_tipo_servico"
+                  },
+                  {
+                    "parameterName": "tipo_servico",
+                    "queryName": "parameter_com_kpis_tipo_servico"
+                  },
+                  {
+                    "parameterName": "tipo_servico",
+                    "queryName": "parameter_com_funil_tipo_servico"
+                  },
+                  {
+                    "parameterName": "tipo_servico",
+                    "queryName": "parameter_com_mensal_tipo_servico"
+                  },
+                  {
+                    "parameterName": "tipo_servico",
+                    "queryName": "parameter_com_canal_tipo_servico"
+                  },
+                  {
+                    "parameterName": "tipo_servico",
+                    "queryName": "parameter_com_categoria_tipo_servico"
+                  },
+                  {
+                    "parameterName": "tipo_servico",
+                    "queryName": "parameter_com_regiao_tipo_servico"
+                  },
+                  {
+                    "parameterName": "tipo_servico",
+                    "queryName": "parameter_com_recusas_tipo_servico"
+                  },
+                  {
+                    "parameterName": "tipo_servico",
+                    "queryName": "parameter_com_cancelamentos_tipo_servico"
+                  },
+                  {
+                    "parameterName": "tipo_servico",
+                    "queryName": "parameter_com_top_empresas_tipo_servico"
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Tipo de serviço"
+              }
+            }
+          },
+          "position": {
+            "x": 4,
+            "y": 2,
+            "width": 2,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_5",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "com_kpis",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "name": "sum(solicitacoes)",
+                      "expression": "SUM(`solicitacoes`)"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(solicitacoes)",
+                  "displayName": "Solicitações"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Solicitações",
+                "showDescription": false,
+                "description": ""
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 3,
+            "width": 1,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_6",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "com_kpis",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "name": "sum(projetos_fechados)",
+                      "expression": "SUM(`projetos_fechados`)"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(projetos_fechados)",
+                  "displayName": "Projetos fechados"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Projetos fechados",
+                "showDescription": true,
+                "description": "Pagaram o sinal de 50%"
+              }
+            }
+          },
+          "position": {
+            "x": 1,
+            "y": 3,
+            "width": 1,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_7",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "com_kpis",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "name": "sum(conversao_pct)",
+                      "expression": "SUM(`conversao_pct`)"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(conversao_pct)",
+                  "displayName": "Conversão (%)"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Conversão (%)",
+                "showDescription": true,
+                "description": "Fechados ÷ solicitações"
+              }
+            }
+          },
+          "position": {
+            "x": 2,
+            "y": 3,
+            "width": 1,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_8",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "com_kpis",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "name": "sum(valor_fechado)",
+                      "expression": "SUM(`valor_fechado`)"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(valor_fechado)",
+                  "displayName": "Valor fechado (R$)"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Valor fechado (R$)",
+                "showDescription": true,
+                "description": "Soma das propostas com sinal pago"
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 3,
+            "width": 2,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_9",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "com_kpis",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "name": "sum(ticket_medio)",
+                      "expression": "SUM(`ticket_medio`)"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(ticket_medio)",
+                  "displayName": "Ticket médio (R$)"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Ticket médio (R$)",
+                "showDescription": true,
+                "description": "Valor fechado ÷ projetos fechados"
+              }
+            }
+          },
+          "position": {
+            "x": 5,
+            "y": 3,
+            "width": 1,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "bar_10",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "com_funil",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "name": "etapa",
+                      "expression": "`etapa`"
+                    },
+                    {
+                      "name": "sum(projetos)",
+                      "expression": "SUM(`projetos`)"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "etapa",
+                  "scale": {
+                    "type": "categorical"
+                  },
+                  "displayName": "Etapa",
+                  "axis": {
+                    "title": "Etapa"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(projetos)",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Projetos",
+                  "axis": {
+                    "title": "Projetos"
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Funil: até onde os projetos chegaram",
+                "showDescription": true,
+                "description": "Contado pelo histórico: um entregue também conta em todas as etapas anteriores."
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 5,
+            "width": 3,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "bar_11",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "com_mensal",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "name": "mes",
+                      "expression": "`mes`"
+                    },
+                    {
+                      "name": "sum(valor_fechado)",
+                      "expression": "SUM(`valor_fechado`)"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "mes",
+                  "scale": {
+                    "type": "temporal"
+                  },
+                  "displayName": "Mês da solicitação (horário de Brasília)",
+                  "axis": {
+                    "title": "Mês da solicitação (horário de Brasília)"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(valor_fechado)",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Valor fechado (R$)",
+                  "axis": {
+                    "title": "Valor fechado (R$)"
+                  }
+                },
+                "label": {
+                  "show": false
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Valor fechado por mês de solicitação",
+                "showDescription": false,
+                "description": ""
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 5,
+            "width": 3,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "bar_12",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "com_canal",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "name": "canal",
+                      "expression": "`canal`"
+                    },
+                    {
+                      "name": "sum(conversao_pct)",
+                      "expression": "SUM(`conversao_pct`)"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "canal",
+                  "scale": {
+                    "type": "categorical"
+                  },
+                  "displayName": "Canal",
+                  "axis": {
+                    "title": "Canal"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(conversao_pct)",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Conversão (%)",
+                  "axis": {
+                    "title": "Conversão (%)"
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Conversão por canal",
+                "showDescription": true,
+                "description": "Fechados ÷ solicitações do canal."
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 11,
+            "width": 3,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "bar_13",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "com_canal",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "name": "canal",
+                      "expression": "`canal`"
+                    },
+                    {
+                      "name": "sum(valor_fechado)",
+                      "expression": "SUM(`valor_fechado`)"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "canal",
+                  "scale": {
+                    "type": "categorical"
+                  },
+                  "displayName": "Canal",
+                  "axis": {
+                    "title": "Canal"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(valor_fechado)",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Valor fechado (R$)",
+                  "axis": {
+                    "title": "Valor fechado (R$)"
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Valor fechado por canal",
+                "showDescription": false,
+                "description": ""
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 11,
+            "width": 3,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "bar_14",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "com_categoria",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "name": "categoria",
+                      "expression": "`categoria`"
+                    },
+                    {
+                      "name": "sum(valor_fechado)",
+                      "expression": "SUM(`valor_fechado`)"
+                    },
+                    {
+                      "name": "tipo_servico",
+                      "expression": "`tipo_servico`"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "categoria",
+                  "scale": {
+                    "type": "categorical"
+                  },
+                  "displayName": "Categoria",
+                  "axis": {
+                    "title": "Categoria"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(valor_fechado)",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Valor fechado (R$)",
+                  "axis": {
+                    "title": "Valor fechado (R$)"
+                  }
+                },
+                "label": {
+                  "show": false
+                },
+                "color": {
+                  "fieldName": "tipo_servico",
+                  "scale": {
+                    "type": "categorical"
+                  },
+                  "displayName": "Tipo de serviço"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Valor fechado por tipo de serviço e categoria",
+                "showDescription": false,
+                "description": ""
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 17,
+            "width": 3,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "bar_15",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "com_regiao",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "name": "regiao",
+                      "expression": "`regiao`"
+                    },
+                    {
+                      "name": "sum(valor_fechado)",
+                      "expression": "SUM(`valor_fechado`)"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "regiao",
+                  "scale": {
+                    "type": "categorical"
+                  },
+                  "displayName": "Região",
+                  "axis": {
+                    "title": "Região"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(valor_fechado)",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Valor fechado (R$)",
+                  "axis": {
+                    "title": "Valor fechado (R$)"
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Valor fechado por região",
+                "showDescription": false,
+                "description": ""
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 17,
+            "width": 3,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "bar_16",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "com_recusas",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "name": "motivo",
+                      "expression": "`motivo`"
+                    },
+                    {
+                      "name": "sum(projetos)",
+                      "expression": "SUM(`projetos`)"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "motivo",
+                  "scale": {
+                    "type": "categorical"
+                  },
+                  "displayName": "Motivo",
+                  "axis": {
+                    "title": "Motivo"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(projetos)",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Projetos",
+                  "axis": {
+                    "title": "Projetos"
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Recusa de proposta: por que o cliente disse não",
+                "showDescription": true,
+                "description": "Recebeu proposta e foi encerrado SEM pagar o sinal."
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 23,
+            "width": 3,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "bar_17",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "com_cancelamentos",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "name": "motivo",
+                      "expression": "`motivo`"
+                    },
+                    {
+                      "name": "sum(projetos)",
+                      "expression": "SUM(`projetos`)"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "motivo",
+                  "scale": {
+                    "type": "categorical"
+                  },
+                  "displayName": "Motivo",
+                  "axis": {
+                    "title": "Motivo"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(projetos)",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Projetos",
+                  "axis": {
+                    "title": "Projetos"
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Cancelamento após o sinal: projeto já contratado",
+                "showDescription": true,
+                "description": "Pagou o sinal, entrou em desenvolvimento e depois foi encerrado. Não é recusa de proposta."
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 23,
+            "width": 3,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "tabela_18",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "com_top_empresas",
+                  "disaggregated": true,
+                  "fields": [
+                    {
+                      "name": "empresa",
+                      "expression": "`empresa`"
+                    },
+                    {
+                      "name": "segmento",
+                      "expression": "`segmento`"
+                    },
+                    {
+                      "name": "uf",
+                      "expression": "`uf`"
+                    },
+                    {
+                      "name": "projetos_fechados",
+                      "expression": "`projetos_fechados`"
+                    },
+                    {
+                      "name": "solicitacoes",
+                      "expression": "`solicitacoes`"
+                    },
+                    {
+                      "name": "valor_fechado",
+                      "expression": "`valor_fechado`"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 1,
+              "widgetType": "table",
+              "allowHTMLByDefault": false,
+              "condensed": true,
+              "encodings": {
+                "columns": [
+                  {
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "imageUrlTemplate": "{{ @ }}",
+                    "imageTitleTemplate": "{{ @ }}",
+                    "imageWidth": "",
+                    "imageHeight": "",
+                    "linkUrlTemplate": "{{ @ }}",
+                    "linkTextTemplate": "{{ @ }}",
+                    "linkTitleTemplate": "{{ @ }}",
+                    "linkOpenInNewTab": true,
+                    "allowSearch": false,
+                    "allowHTML": false,
+                    "highlightLinks": false,
+                    "useMonospaceFont": false,
+                    "preserveWhitespace": false,
+                    "fieldName": "empresa",
+                    "displayName": "Empresa",
+                    "title": "Empresa",
+                    "type": "string",
+                    "visible": true,
+                    "order": 100000,
+                    "alignContent": "left",
+                    "displayAs": "string"
+                  },
+                  {
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "imageUrlTemplate": "{{ @ }}",
+                    "imageTitleTemplate": "{{ @ }}",
+                    "imageWidth": "",
+                    "imageHeight": "",
+                    "linkUrlTemplate": "{{ @ }}",
+                    "linkTextTemplate": "{{ @ }}",
+                    "linkTitleTemplate": "{{ @ }}",
+                    "linkOpenInNewTab": true,
+                    "allowSearch": false,
+                    "allowHTML": false,
+                    "highlightLinks": false,
+                    "useMonospaceFont": false,
+                    "preserveWhitespace": false,
+                    "fieldName": "segmento",
+                    "displayName": "Segmento",
+                    "title": "Segmento",
+                    "type": "string",
+                    "visible": true,
+                    "order": 100001,
+                    "alignContent": "left",
+                    "displayAs": "string"
+                  },
+                  {
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "imageUrlTemplate": "{{ @ }}",
+                    "imageTitleTemplate": "{{ @ }}",
+                    "imageWidth": "",
+                    "imageHeight": "",
+                    "linkUrlTemplate": "{{ @ }}",
+                    "linkTextTemplate": "{{ @ }}",
+                    "linkTitleTemplate": "{{ @ }}",
+                    "linkOpenInNewTab": true,
+                    "allowSearch": false,
+                    "allowHTML": false,
+                    "highlightLinks": false,
+                    "useMonospaceFont": false,
+                    "preserveWhitespace": false,
+                    "fieldName": "uf",
+                    "displayName": "UF",
+                    "title": "UF",
+                    "type": "string",
+                    "visible": true,
+                    "order": 100002,
+                    "alignContent": "left",
+                    "displayAs": "string"
+                  },
+                  {
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "imageUrlTemplate": "{{ @ }}",
+                    "imageTitleTemplate": "{{ @ }}",
+                    "imageWidth": "",
+                    "imageHeight": "",
+                    "linkUrlTemplate": "{{ @ }}",
+                    "linkTextTemplate": "{{ @ }}",
+                    "linkTitleTemplate": "{{ @ }}",
+                    "linkOpenInNewTab": true,
+                    "allowSearch": false,
+                    "allowHTML": false,
+                    "highlightLinks": false,
+                    "useMonospaceFont": false,
+                    "preserveWhitespace": false,
+                    "fieldName": "projetos_fechados",
+                    "displayName": "Projetos fechados",
+                    "title": "Projetos fechados",
+                    "type": "integer",
+                    "visible": true,
+                    "order": 100003,
+                    "alignContent": "right",
+                    "displayAs": "number",
+                    "numberFormat": "0,0"
+                  },
+                  {
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "imageUrlTemplate": "{{ @ }}",
+                    "imageTitleTemplate": "{{ @ }}",
+                    "imageWidth": "",
+                    "imageHeight": "",
+                    "linkUrlTemplate": "{{ @ }}",
+                    "linkTextTemplate": "{{ @ }}",
+                    "linkTitleTemplate": "{{ @ }}",
+                    "linkOpenInNewTab": true,
+                    "allowSearch": false,
+                    "allowHTML": false,
+                    "highlightLinks": false,
+                    "useMonospaceFont": false,
+                    "preserveWhitespace": false,
+                    "fieldName": "solicitacoes",
+                    "displayName": "Solicitações",
+                    "title": "Solicitações",
+                    "type": "integer",
+                    "visible": true,
+                    "order": 100004,
+                    "alignContent": "right",
+                    "displayAs": "number",
+                    "numberFormat": "0,0"
+                  },
+                  {
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "imageUrlTemplate": "{{ @ }}",
+                    "imageTitleTemplate": "{{ @ }}",
+                    "imageWidth": "",
+                    "imageHeight": "",
+                    "linkUrlTemplate": "{{ @ }}",
+                    "linkTextTemplate": "{{ @ }}",
+                    "linkTitleTemplate": "{{ @ }}",
+                    "linkOpenInNewTab": true,
+                    "allowSearch": false,
+                    "allowHTML": false,
+                    "highlightLinks": false,
+                    "useMonospaceFont": false,
+                    "preserveWhitespace": false,
+                    "fieldName": "valor_fechado",
+                    "displayName": "Valor fechado (R$)",
+                    "title": "Valor fechado (R$)",
+                    "type": "float",
+                    "visible": true,
+                    "order": 100005,
+                    "alignContent": "right",
+                    "displayAs": "number",
+                    "numberFormat": "0,0.00"
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Top 10 empresas clientes por valor fechado",
+                "showDescription": false,
+                "description": ""
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 29,
+            "width": 6,
+            "height": 6
+          }
+        }
+      ]
+    }
+  ],
+  "uiSettings": {
+    "theme": {
+      "widgetHeaderAlignment": "ALIGNMENT_UNSPECIFIED"
+    }
+  }
+}

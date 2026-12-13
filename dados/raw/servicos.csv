@@ -1,0 +1,21 @@
+id_servico,nome_servico,tipo_servico,categoria,tecnologia,preco_base_centavos,horas_estimadas,created_at
+srv_7f7f6c0a07c0,Robô de extração em portal web,rpa,RPA web,Playwright,650000,60,2023-11-08T17:00:00-03:00
+srv_4d560a3df4e7,Robô de cadastro em sistema legado web,rpa,RPA web,Selenium,780000,70,2023-10-02T12:00:00-03:00
+srv_67f5ae02af5b,Robô para terminal mainframe via Citrix,rpa,RPA desktop,OpenCV + OCR,1850000,160,2023-08-16T16:00:00-03:00
+srv_2877f5d90f56,Robô para aplicação desktop Windows,rpa,RPA desktop,PyWinAuto,1100000,100,2023-09-21T15:00:00-03:00
+srv_5716dc2e343a,Leitura de documentos com OCR,rpa,Documentos,Tesseract OCR,950000,80,2023-11-03T11:00:00-03:00
+srv_51beb80eb7e6,Coleta documental em lote em tribunais,rpa,RPA web,Playwright,1400000,120,2023-12-05T14:00:00-03:00
+srv_c2baf0e02179,Conciliação de planilhas,rpa,Planilhas,Pandas,420000,35,2023-09-03T17:00:00-03:00
+srv_3de2885951b1,Fluxo no Power Automate,rpa,Low-code,Power Automate,380000,30,2023-09-28T10:00:00-03:00
+srv_24108e9a3f77,Orquestrador de robôs com reprocessamento,rpa,Orquestração,Python + SQL,2400000,200,2023-06-25T09:00:00-03:00
+srv_dd39d7936257,Monitoramento de robôs em produção,rpa,Sustentação,Python + Grafana,850000,70,2023-11-05T15:00:00-03:00
+srv_e6fdd7afdd84,API REST sob medida,sob_demanda,Back-end,FastAPI,1600000,140,2023-07-11T14:00:00-03:00
+srv_500e15c0b89b,Integração entre sistemas via API,sob_demanda,Integração,FastAPI,980000,85,2023-07-19T11:00:00-03:00
+srv_7781321e83c5,Integração com Salesforce,sob_demanda,Integração,Salesforce REST,1350000,110,2023-10-06T13:00:00-03:00
+srv_f1fac6e7170d,Customização Salesforce (Apex e Flow),sob_demanda,CRM,Apex,1550000,130,2023-09-09T17:00:00-03:00
+srv_3713b4663da0,Componente Lightning (LWC),sob_demanda,CRM,LWC,820000,70,2023-10-28T14:00:00-03:00
+srv_7eb162f14806,Pipeline de dados,sob_demanda,Dados,Databricks,1900000,160,2023-10-31T16:00:00-03:00
+srv_d8e049de0217,Dashboard gerencial,sob_demanda,Dados,Databricks AI/BI,720000,60,2023-06-28T15:00:00-03:00
+srv_ba3df7ff43b4,Agente de IA sobre dados,sob_demanda,IA,Genie,1250000,100,2023-09-02T15:00:00-03:00
+srv_0d18ab95668c,Portal web para clientes,sob_demanda,Front-end,Next.js,2100000,180,2023-10-24T17:00:00-03:00
+srv_49e1cd138da0,Migração de planilhas para banco de dados,sob_demanda,Dados,PostgreSQL,680000,55,2023-06-19T15:00:00-03:00

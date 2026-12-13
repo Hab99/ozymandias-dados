@@ -1,0 +1,13 @@
+# Dashboard AI/BI "Diretoria Comercial": quantos pedidos viram contrato, por qual canal, para quais servicos e onde.
+#
+# dataset_catalog/dataset_schema: as consultas usam so o nome da tabela (FROM projetos_detalhados), e o
+# catalogo e o schema vem daqui. O mesmo JSON serve dev e prod.
+
+resources:
+  dashboards:
+    diretoria_comercial:
+      display_name: "Diretoria Comercial"
+      file_path: ../src/dashboards/diretoria_comercial.lvdash.json
+      warehouse_id: ${var.warehouse_id}
+      dataset_catalog: ${var.catalog}
+      dataset_schema: gold

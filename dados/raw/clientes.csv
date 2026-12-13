@@ -1,0 +1,51 @@
+id_cliente,firebase_uid,nome,empresa,segmento,email,email_verificado,telefone,municipio_ibge,municipio,uf,created_at
+cus_71308b76151a,pigTHKbfoLISRABr1VjArnVgxwvq,Srta. Amanda Sousa,Solaris Advogados,juridico,amanda.sousa@solarisadvogados.com.br,true,(67) 91711-8527,5002159,Bodoquena,MS,2023-10-03T13:49:51-03:00
+cus_0914bdf6e1fe,esM2wleOV911xCZkwPRQeNHpCq5Q,Isabelly Câmara,Aroeira Crédito,financeiro,isabelly.camara@aroeiracredito.com.br,true,(65) 94598-6313,5108600,Vila Rica,MT,2025-06-23T08:49:51-03:00
+cus_d36c11b261a6,YXye4JSnE2NiiUHUAKw9iEU1jjQK,Cauã Rocha,Ipê Advogados,juridico,caua.rocha@ipeadvogados.com.br,true,(98) 97304-7252,2113009,Vitorino Freire,MA,2024-02-10T13:49:51-03:00
+cus_d2762f5968fe,1aSQHqNgAC72qFl41sNLjVHWGaub,Dra. Aurora Pastor,Jequitibá Logística,logistica,aurora.pastor@jequitibalogistica.com.br,true,(79) 96947-6038,2806107,Rosário do Catete,SE,2022-12-31T15:49:51-03:00
+cus_a01814ad9247,26fEeVVhDIq2AnHTmt9OBGhnuKon,Ana Beatriz Alves,Ipê Advogados,juridico,ana.alves@ipeadvogados.com.br,true,(11) 92163-1964,3521408,Iracemápolis,SP,2023-02-06T06:49:51-03:00
+cus_f64907d41a69,1eoPni6JDWYlgAACTP9gyv1plBAr,Henrique da Conceição,Vértice Crédito,financeiro,henrique.conceicao@verticecredito.com.br,true,(61) 95092-2235,5300108,Brasília,DF,2024-12-09T11:49:51-03:00
+cus_25c656241a9a,OHafUozD13kay5WrRTWPElndTdtd,Amanda Novais,Vértice Crédito,financeiro,amanda.novais@verticecredito.com.br,true,(62) 98811-9238,5210307,Israelândia,GO,2023-03-24T11:49:51-03:00
+cus_a2e18141f826,7elKPoh3pKMzKG5mSoyPstUeC99e,Ísis Leão,Vértice Comércio,varejo,isis.leao@verticecomercio.com.br,true,(85) 94492-9288,2310407,Paramoti,CE,2025-01-30T15:49:51-03:00
+cus_25d1cb23f872,22wjZRL9OaYsP6ihgIqLSmNqE40f,Melissa Pastor,Maré Comércio,varejo,melissa.pastor@marecomercio.com.br,true,(68) 97939-5533,1200328,Jordão,AC,2025-05-20T01:49:51-03:00
+cus_cf84750c1fb4,VNqTIAae24HZKjht3X13npgW2zMj,Alana Teixeira,Cerrado Advogados,juridico,alana.teixeira@cerradoadvogados.com.br,true,(98) 94878-3662,2100709,Anajatuba,MA,2022-12-31T16:49:51-03:00
+cus_1a38731e1fbe,l5WzPTpjRxcDm4vY2nOyreVvFQ0u,Otávio Fernandes,Aurora Seguros,seguros,otavio.fernandes@auroraseguros.com.br,true,(27) 91452-2889,3201902,Domingos Martins,ES,2025-03-19T22:49:51-03:00
+cus_8ad3c8745efb,7qgATtLFxJpRa5HSUPwePut0Sstz,Eduardo Cunha,Farol Comércio,varejo,eduardo.cunha@farolcomercio.com.br,true,(68) 97592-5844,1200328,Jordão,AC,2024-12-07T19:49:51-03:00
+cus_3580317ddeab,A6P3MsHarAJOCBnD3XkfFNuYUPnm,Bella Borges,Boreal Comércio,varejo,bella.borges@borealcomercio.com.br,true,(92) 91400-1757,1302504,Manacapuru,AM,2025-01-07T18:49:51-03:00
+cus_eae005fd3470,0ezNmREpOaUVgAk7Gdp0CXP9K63L,Calebe Fogaça,Rota Indústria,industria,calebe.fogaca@rotaindustria.com.br,true,(63) 99270-7991,1711100,Itaporã do Tocantins,TO,2023-11-27T20:49:51-03:00
+cus_0ff4cceccc6f,UDqpNVGMrerqtHioRRdzHzmA4KR1,João Aparecida,Nexo Indústria,industria,joao.aparecida@nexoindustria.com.br,true,(85) 97232-8814,2310852,Pindoretama,CE,2023-06-17T22:49:51-03:00
+cus_508a15ccf0fa,U07zUHLnnBbuQzkChMbyIbNiCdxn,Sra. Zoe Campos,Delta Contabilidade,contabil,zoe.campos@deltacontabilidade.com.br,true,(65) 96355-6529,5100201,Água Boa,MT,2023-06-08T10:49:51-03:00
+cus_36595eecf105,pfbH9vOWOU6mbjhPInRVkLUhY7gb,Bruno Novaes,Tapajós Logística,logistica,bruno.novaes@tapajoslogistica.com.br,true,(91) 96111-7149,1506005,Prainha,PA,2023-04-28T11:49:51-03:00
+cus_c8d383cfde0c,KZpRsQXXJcHPeOaAEAw3CjkGOM5W,Maria Cecília Oliveira,Horizonte Saúde,saude,maria.oliveira@horizontesaude.com.br,true,(92) 98616-8136,1301704,Humaitá,AM,2022-10-02T03:49:51-03:00
+cus_a9747473c5c6,0Zf2pCLxb0lnXv2Rra6fSEVQOEXf,Ana Lívia Aparecida,Cerrado Logística,logistica,ana.aparecida@cerradologistica.com.br,true,(82) 94630-7625,2708808,São Sebastião,AL,2023-10-23T01:49:51-03:00
+cus_639110db69ed,wIv9IvCtoStU6QlTrKVL8ZswsRhc,Sr. João Vitor Barros,Farol Logística,logistica,joao.barros@farollogistica.com.br,true,(96) 91893-5786,1600279,Laranjal do Jari,AP,2025-01-16T11:49:51-03:00
+cus_78ab1cf16e12,2JDBld6DYyeNdjIs9hVLXnGBB19s,Beatriz Garcia,Atlas Indústria,industria,beatriz.garcia@atlasindustria.com.br,true,(79) 91986-2625,2801900,Cumbe,SE,2024-07-19T16:49:51-03:00
+cus_8fa04d3a5837,qfoIjzQDcrr1eoqXKXmhnjqidXKZ,Rafael Porto,Boreal Saúde,saude,rafael.porto@borealsaude.com.br,true,(51) 95728-8195,4323101,Vicente Dutra,RS,2023-11-14T00:49:51-03:00
+cus_79d52b75f259,R6FEecAtpf7ZJ69PqcUDO4lKNEfv,Elisa Freitas,Delta Indústria,industria,elisa.freitas@deltaindustria.com.br,true,(85) 96460-6260,2302602,Camocim,CE,2023-01-22T14:49:51-03:00
+cus_f1a06ae11717,uRr6YICtu8zF9OHzlwUMVmI5BRh8,Gustavo Henrique Rios,Nexo Crédito,financeiro,gustavo.rios@nexocredito.com.br,true,(92) 94920-3594,1303106,Nova Olinda do Norte,AM,2025-01-19T09:49:51-03:00
+cus_2b1b3e2a1515,zn0h6Oj5sRzDDCilLUieV0vWqaTZ,Ana Sophia Pereira,Jequitibá Advogados,juridico,ana.pereira@jequitibaadvogados.com.br,true,(31) 99022-3434,3128105,Guapé,MG,2025-02-15T04:49:51-03:00
+cus_c9cd13d1ae9f,uVx518ox1ztD4x9XOj7h7ug0g4ai,Srta. Yasmin Siqueira,Maré Indústria,industria,yasmin.siqueira@mareindustria.com.br,true,(91) 93529-2225,1506906,Santarém Novo,PA,2024-09-15T03:49:51-03:00
+cus_a8f8e01eaee8,MyeuPH7M3EHMoQrof8VRgksbudwA,Elisa Martins,Cerrado Logística,logistica,elisa.martins@cerradologistica.com.br,true,(27) 95000-9702,3204401,Rio Novo do Sul,ES,2023-08-17T16:49:51-03:00
+cus_f50da5532735,kLxQEKoNCP3CrHe69s7QCs90gxws,João Gabriel Porto,Nexo Comércio,varejo,joao.porto@nexocomercio.com.br,true,(31) 95837-1359,3136900,Juruaia,MG,2024-08-18T05:49:51-03:00
+cus_ec8d75866856,a1W84UZ3WoXnlpUVQigMcWcwi4uz,Sr. Luan Vargas,Solaris Seguros,seguros,luan.vargas@solarisseguros.com.br,true,(51) 94289-3165,4320305,Selbach,RS,2025-10-17T07:49:51-03:00
+cus_644bf6820c61,Fqk467s1XDeUnPPy0IfyqhwUqxNx,Heloísa Andrade,Pampa Contabilidade,contabil,heloisa.andrade@pampacontabilidade.com.br,true,(41) 94830-8724,4120002,Porecatu,PR,2024-01-27T13:49:51-03:00
+cus_c3944101594c,ndZ4szi6sEg3iCPU6zUjzgEz6cwB,Murilo da Mata,Rota Contabilidade,contabil,murilo.mata@rotacontabilidade.com.br,true,(95) 94868-6942,1400027,Amajari,RR,2023-04-20T19:49:51-03:00
+cus_911b23c97589,3Ndr86ZfnN8du9WmZIKYoWWKr99H,Heitor Nunes,Jequitibá Contabilidade,contabil,heitor.nunes@jequitibacontabilidade.com.br,true,(67) 93858-2801,5002001,Batayporã,MS,2023-04-28T03:49:51-03:00
+cus_b42a15933072,aWoukdTGUDWFgF6cW1GC7dDyQE4e,Dr. Heitor Rezende,Prisma Advogados,juridico,heitor.rezende@prismaadvogados.com.br,true,(81) 92323-6277,2615102,Terezinha,PE,2025-07-04T17:49:51-03:00
+cus_418af67b6b28,rNHu9GCLgR0OVSnBovCzfAPxj5eZ,Miguel Ramos,Prisma Crédito,financeiro,miguel.ramos@prismacredito.com.br,true,(63) 92527-8075,1705508,Colinas do Tocantins,TO,2025-02-10T00:49:51-03:00
+cus_66677d443e5e,IKIuhvPU1S8LvJnOng0wVJY08YMN,Cecília da Luz,Prisma Contabilidade,contabil,cecilia.luz@prismacontabilidade.com.br,true,(68) 91430-5381,1200138,Bujari,AC,2023-07-31T14:49:51-03:00
+cus_4e62d52db97a,Rtva1JyiNbUnAvwSWJfdjMPqPEBq,Josué Souza,Solaris Comércio,varejo,josue.souza@solariscomercio.com.br,true,(21) 99394-2864,3300225,Areal,RJ,2024-04-06T14:49:51-03:00
+cus_0343c0763f76,rQEPcyLasnipuaUkxRFZXe1cb51J,Vitor Gabriel da Luz,Atlas Seguros,seguros,vitor.luz@atlasseguros.com.br,true,(51) 97626-7843,4308706,Gaurama,RS,2023-05-22T15:49:51-03:00
+cus_b0026583b709,buXMZ5f0pKGytvukFhF4vTYYojmL,Dra. Mariane Pacheco,Aroeira Crédito,financeiro,mariane.pacheco@aroeiracredito.com.br,true,(65) 92234-3902,5106182,Nova Lacerda,MT,2023-02-23T22:49:51-03:00
+cus_f1eccf8e0d99,UVB5INM1MjeBsrdFtCdZe11MFCIX,Luiz Miguel Câmara,Serra Azul Indústria,industria,luiz.camara@serraazulindustria.com.br,true,(62) 91672-8368,5222054,Vicentinópolis,GO,2023-01-22T23:49:51-03:00
+cus_7262f4e5ce9f,LF7BYZ8fOcR9GLw4yWQdNuuIxp07,Sophia Monteiro,Cerrado Saúde,saude,sophia.monteiro@cerradosaude.com.br,true,(11) 93463-6461,3552551,Suzanápolis,SP,2024-04-26T04:49:51-03:00
+cus_d4db3db9eccb,tOPhRfINuhR694fPFbt6vVl9jsWF,Ana Julia Camargo,Maré Comércio,varejo,ana.camargo@marecomercio.com.br,true,(83) 99843-9626,2501500,Bananeiras,PB,2024-08-07T23:49:51-03:00
+cus_884be6e0ce9a,ixkZVYkBzPoBrUBHtYDZw69CrxG7,Emanuel Vieira,Rota Contabilidade,contabil,emanuel.vieira@rotacontabilidade.com.br,true,(91) 94271-3267,1500800,Ananindeua,PA,2025-06-21T01:49:51-03:00
+cus_fa3a88d1ccef,2Ig00rVq4jB6nBvbdFo9xb50OXir,Dr. Benício Gomes,Litoral Advogados,juridico,benicio.gomes@litoraladvogados.com.br,true,(82) 98740-3273,2703007,Ibateguara,AL,2023-01-01T00:49:51-03:00
+cus_31874cf2d1e5,aepZITGgrscAXCg4KbFpiAMozPf8,Nina Moura,Rota Indústria,industria,nina.moura@rotaindustria.com.br,true,(11) 92108-9618,3542909,Ribeirão Bonito,SP,2023-02-08T00:49:51-03:00
+cus_df9e0b31fa20,2cxxUweoOgKUivuNZQ8DliS6cmX2,Yuri Albuquerque,Aroeira Advogados,juridico,yuri.albuquerque@aroeiraadvogados.com.br,true,(79) 96170-6080,2807105,Simão Dias,SE,2023-04-26T16:49:51-03:00
+cus_6ff11137142d,DcOr1cOqXByB7vlQwXqfAA9lsgus,Sr. Vitor Gabriel Sá,Jequitibá Seguros,seguros,vitor.sa@jequitibaseguros.com.br,true,(63) 98305-7981,1720978,Talismã,TO,2023-11-10T09:49:51-03:00
+cus_9d2dd4770a79,BT4MANXdPzFUjb0QBhoOw6cjBwBe,Luigi Camargo,Maré Indústria,industria,luigi.camargo@mareindustria.com.br,true,(62) 93255-9674,5204102,Cachoeira Alta,GO,2025-07-28T06:49:51-03:00
+cus_4209c24e0be2,OphTExIqqB9r4Eh0C3BfQ0tveH30,Maya Castro,Cerrado Seguros,seguros,maya.castro@cerradoseguros.com.br,true,(63) 93852-6922,1716505,Pedro Afonso,TO,2025-05-14T23:49:51-03:00
+cus_96658dc10aa5,9XoEwJC8i2eySDzzJhteCGhZIKVi,Agatha Silveira,Atlas Saúde,saude,agatha.silveira@atlassaude.com.br,true,(91) 99238-1907,1507953,Tailândia,PA,2025-03-15T16:49:51-03:00
+cus_13af118ef4e8,jkuRv630pNIhsHFk6jOSL0IZbcNJ,Sra. Sarah Teixeira,Pampa Crédito,financeiro,sarah.teixeira@pampacredito.com.br,true,(92) 94453-7825,1303957,São Sebastião do Uatumã,AM,2024-12-19T20:49:51-03:00

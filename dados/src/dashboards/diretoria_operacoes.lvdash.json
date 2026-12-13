@@ -1,0 +1,1183 @@
+{
+  "datasets": [
+    {
+      "name": "ops_kpis",
+      "displayName": "KPIs de operacoes",
+      "queryLines": [
+        "SELECT\n",
+        "  count_if(em_andamento) AS em_andamento,\n",
+        "  round(avg(lead_time_dias), 1) AS lead_time_medio,\n",
+        "  round(median(lead_time_dias), 1) AS lead_time_mediano,\n",
+        "  round(100 * try_divide(count_if(reprovacoes_homologacao > 0), count_if(chegou_homologacao)), 1) AS pct_com_reprovacao\n",
+        "FROM projetos_detalhados\n",
+        "WHERE (:tipo_servico = 'Todos' OR tipo_servico_nome = :tipo_servico)\n",
+        "  AND (:complexidade = 'Todos' OR CASE complexidade WHEN 'baixa' THEN 'Baixa' WHEN 'media' THEN 'Média' WHEN 'alta' THEN 'Alta' END = :complexidade)\n"
+      ],
+      "parameters": [
+        {
+          "displayName": "tipo_servico",
+          "keyword": "tipo_servico",
+          "dataType": "STRING",
+          "defaultSelection": {
+            "values": {
+              "dataType": "STRING",
+              "values": [
+                {
+                  "value": "Todos"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "displayName": "complexidade",
+          "keyword": "complexidade",
+          "dataType": "STRING",
+          "defaultSelection": {
+            "values": {
+              "dataType": "STRING",
+              "values": [
+                {
+                  "value": "Todos"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "ops_estado",
+      "displayName": "Dias medios por estado",
+      "queryLines": [
+        "-- Por passagem, so as encerradas: a passagem aberta ainda nao terminou.\n",
+        "SELECT concat(ordem_estado, ' · ', CASE estado WHEN 'solicitado' THEN 'Solicitado' WHEN 'proposta_enviada' THEN 'Proposta enviada' WHEN 'revisao_solicitada' THEN 'Revisão solicitada' WHEN 'aguardando_sinal' THEN 'Aguardando sinal' WHEN 'em_desenvolvimento' THEN 'Em desenvolvimento' WHEN 'em_homologacao' THEN 'Em homologação' WHEN 'aguardando_pagamento_final' THEN 'Aguardando pagamento final' END) AS estado, round(avg(dias_no_estado), 1) AS dias_medios, count(*) AS passagens\n",
+        "FROM tempo_por_fase\n",
+        "WHERE NOT em_aberto AND (:tipo_servico = 'Todos' OR tipo_servico_nome = :tipo_servico)\n",
+        "  AND (:complexidade = 'Todos' OR CASE complexidade WHEN 'baixa' THEN 'Baixa' WHEN 'media' THEN 'Média' WHEN 'alta' THEN 'Alta' END = :complexidade)\n",
+        "GROUP BY ordem_estado, estado\n"
+      ],
+      "parameters": [
+        {
+          "displayName": "tipo_servico",
+          "keyword": "tipo_servico",
+          "dataType": "STRING",
+          "defaultSelection": {
+            "values": {
+              "dataType": "STRING",
+              "values": [
+                {
+                  "value": "Todos"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "displayName": "complexidade",
+          "keyword": "complexidade",
+          "dataType": "STRING",
+          "defaultSelection": {
+            "values": {
+              "dataType": "STRING",
+              "values": [
+                {
+                  "value": "Todos"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "ops_lead",
+      "displayName": "Lead time por tipo e complexidade",
+      "queryLines": [
+        "SELECT concat(tipo_servico_nome, ' · ', CASE complexidade WHEN 'baixa' THEN 'Baixa' WHEN 'media' THEN 'Média' WHEN 'alta' THEN 'Alta' END) AS grupo, round(avg(lead_time_dias), 1) AS lead_time_medio, count(*) AS entregues\n",
+        "FROM projetos_detalhados\n",
+        "WHERE entregue AND (:tipo_servico = 'Todos' OR tipo_servico_nome = :tipo_servico)\n",
+        "  AND (:complexidade = 'Todos' OR CASE complexidade WHEN 'baixa' THEN 'Baixa' WHEN 'media' THEN 'Média' WHEN 'alta' THEN 'Alta' END = :complexidade)\n",
+        "GROUP BY tipo_servico_nome, complexidade\n"
+      ],
+      "parameters": [
+        {
+          "displayName": "tipo_servico",
+          "keyword": "tipo_servico",
+          "dataType": "STRING",
+          "defaultSelection": {
+            "values": {
+              "dataType": "STRING",
+              "values": [
+                {
+                  "value": "Todos"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "displayName": "complexidade",
+          "keyword": "complexidade",
+          "dataType": "STRING",
+          "defaultSelection": {
+            "values": {
+              "dataType": "STRING",
+              "values": [
+                {
+                  "value": "Todos"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "ops_reprovacoes",
+      "displayName": "Reprovacoes de homologacao por servico",
+      "queryLines": [
+        "SELECT nome_servico, sum(reprovacoes_homologacao) AS reprovacoes, count_if(chegou_homologacao) AS chegaram_homologacao\n",
+        "FROM projetos_detalhados\n",
+        "WHERE (:tipo_servico = 'Todos' OR tipo_servico_nome = :tipo_servico)\n",
+        "  AND (:complexidade = 'Todos' OR CASE complexidade WHEN 'baixa' THEN 'Baixa' WHEN 'media' THEN 'Média' WHEN 'alta' THEN 'Alta' END = :complexidade)\n",
+        "GROUP BY nome_servico\n"
+      ],
+      "parameters": [
+        {
+          "displayName": "tipo_servico",
+          "keyword": "tipo_servico",
+          "dataType": "STRING",
+          "defaultSelection": {
+            "values": {
+              "dataType": "STRING",
+              "values": [
+                {
+                  "value": "Todos"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "displayName": "complexidade",
+          "keyword": "complexidade",
+          "dataType": "STRING",
+          "defaultSelection": {
+            "values": {
+              "dataType": "STRING",
+              "values": [
+                {
+                  "value": "Todos"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "ops_acao",
+      "displayName": "Projetos em aberto",
+      "queryLines": [
+        "SELECT id_projeto, empresa, nome_servico, CASE complexidade WHEN 'baixa' THEN 'Baixa' WHEN 'media' THEN 'Média' WHEN 'alta' THEN 'Alta' END AS complexidade, CASE estado WHEN 'solicitado' THEN 'Solicitado' WHEN 'proposta_enviada' THEN 'Proposta enviada' WHEN 'revisao_solicitada' THEN 'Revisão solicitada' WHEN 'aguardando_sinal' THEN 'Aguardando sinal' WHEN 'em_desenvolvimento' THEN 'Em desenvolvimento' WHEN 'em_homologacao' THEN 'Em homologação' WHEN 'aguardando_pagamento_final' THEN 'Aguardando pagamento final' END AS estado, nome_fase, data_entrada, dias_no_estado\n",
+        "FROM tempo_por_fase\n",
+        "WHERE em_aberto AND (:tipo_servico = 'Todos' OR tipo_servico_nome = :tipo_servico)\n",
+        "  AND (:complexidade = 'Todos' OR CASE complexidade WHEN 'baixa' THEN 'Baixa' WHEN 'media' THEN 'Média' WHEN 'alta' THEN 'Alta' END = :complexidade)\n",
+        "ORDER BY dias_no_estado DESC\n"
+      ],
+      "parameters": [
+        {
+          "displayName": "tipo_servico",
+          "keyword": "tipo_servico",
+          "dataType": "STRING",
+          "defaultSelection": {
+            "values": {
+              "dataType": "STRING",
+              "values": [
+                {
+                  "value": "Todos"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "displayName": "complexidade",
+          "keyword": "complexidade",
+          "dataType": "STRING",
+          "defaultSelection": {
+            "values": {
+              "dataType": "STRING",
+              "values": [
+                {
+                  "value": "Todos"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "ops_opcoes_tipo",
+      "displayName": "Opcoes de tipo de servico",
+      "queryLines": [
+        "SELECT 'Todos' AS tipo_servico UNION ALL SELECT DISTINCT tipo_servico_nome FROM projetos_detalhados\n"
+      ]
+    },
+    {
+      "name": "ops_opcoes_complexidade",
+      "displayName": "Opcoes de complexidade",
+      "queryLines": [
+        "SELECT 'Todos' AS complexidade UNION ALL SELECT DISTINCT CASE complexidade WHEN 'baixa' THEN 'Baixa' WHEN 'media' THEN 'Média' WHEN 'alta' THEN 'Alta' END FROM projetos_detalhados\n"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "name": "operacoes",
+      "displayName": "Operações",
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layout": [
+        {
+          "widget": {
+            "name": "texto_31",
+            "multilineTextboxSpec": {
+              "lines": [
+                "# Diretoria de Operações",
+                "Quanto tempo cada fase leva, onde os projetos travam e quanto retrabalho existe. Histórico de 30/01/2024 a 23/09/2026 (horário de Brasília); \"hoje\" é o último evento registrado, 23/09/2026. Fonte: gold do Ozymandias (`projetos_detalhados`, `tempo_por_fase`)."
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 6,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "filtro_32",
+            "queries": [
+              {
+                "name": "opcoes_ops_opcoes_tipo_tipo_servico",
+                "query": {
+                  "datasetName": "ops_opcoes_tipo",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "name": "tipo_servico",
+                      "expression": "`tipo_servico`"
+                    },
+                    {
+                      "name": "tipo_servico_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ]
+                }
+              },
+              {
+                "name": "parameter_ops_kpis_tipo_servico",
+                "query": {
+                  "datasetName": "ops_kpis",
+                  "parameters": [
+                    {
+                      "name": "tipo_servico",
+                      "keyword": "tipo_servico"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "parameter_ops_estado_tipo_servico",
+                "query": {
+                  "datasetName": "ops_estado",
+                  "parameters": [
+                    {
+                      "name": "tipo_servico",
+                      "keyword": "tipo_servico"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "parameter_ops_lead_tipo_servico",
+                "query": {
+                  "datasetName": "ops_lead",
+                  "parameters": [
+                    {
+                      "name": "tipo_servico",
+                      "keyword": "tipo_servico"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "parameter_ops_reprovacoes_tipo_servico",
+                "query": {
+                  "datasetName": "ops_reprovacoes",
+                  "parameters": [
+                    {
+                      "name": "tipo_servico",
+                      "keyword": "tipo_servico"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "parameter_ops_acao_tipo_servico",
+                "query": {
+                  "datasetName": "ops_acao",
+                  "parameters": [
+                    {
+                      "name": "tipo_servico",
+                      "keyword": "tipo_servico"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "filter-single-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "tipo_servico",
+                    "displayName": "Tipo de serviço",
+                    "queryName": "opcoes_ops_opcoes_tipo_tipo_servico"
+                  },
+                  {
+                    "parameterName": "tipo_servico",
+                    "queryName": "parameter_ops_kpis_tipo_servico"
+                  },
+                  {
+                    "parameterName": "tipo_servico",
+                    "queryName": "parameter_ops_estado_tipo_servico"
+                  },
+                  {
+                    "parameterName": "tipo_servico",
+                    "queryName": "parameter_ops_lead_tipo_servico"
+                  },
+                  {
+                    "parameterName": "tipo_servico",
+                    "queryName": "parameter_ops_reprovacoes_tipo_servico"
+                  },
+                  {
+                    "parameterName": "tipo_servico",
+                    "queryName": "parameter_ops_acao_tipo_servico"
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Tipo de serviço"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 3,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "filtro_33",
+            "queries": [
+              {
+                "name": "opcoes_ops_opcoes_complexidade_complexidade",
+                "query": {
+                  "datasetName": "ops_opcoes_complexidade",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "name": "complexidade",
+                      "expression": "`complexidade`"
+                    },
+                    {
+                      "name": "complexidade_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ]
+                }
+              },
+              {
+                "name": "parameter_ops_kpis_complexidade",
+                "query": {
+                  "datasetName": "ops_kpis",
+                  "parameters": [
+                    {
+                      "name": "complexidade",
+                      "keyword": "complexidade"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "parameter_ops_estado_complexidade",
+                "query": {
+                  "datasetName": "ops_estado",
+                  "parameters": [
+                    {
+                      "name": "complexidade",
+                      "keyword": "complexidade"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "parameter_ops_lead_complexidade",
+                "query": {
+                  "datasetName": "ops_lead",
+                  "parameters": [
+                    {
+                      "name": "complexidade",
+                      "keyword": "complexidade"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "parameter_ops_reprovacoes_complexidade",
+                "query": {
+                  "datasetName": "ops_reprovacoes",
+                  "parameters": [
+                    {
+                      "name": "complexidade",
+                      "keyword": "complexidade"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "parameter_ops_acao_complexidade",
+                "query": {
+                  "datasetName": "ops_acao",
+                  "parameters": [
+                    {
+                      "name": "complexidade",
+                      "keyword": "complexidade"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "filter-single-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "complexidade",
+                    "displayName": "Complexidade",
+                    "queryName": "opcoes_ops_opcoes_complexidade_complexidade"
+                  },
+                  {
+                    "parameterName": "complexidade",
+                    "queryName": "parameter_ops_kpis_complexidade"
+                  },
+                  {
+                    "parameterName": "complexidade",
+                    "queryName": "parameter_ops_estado_complexidade"
+                  },
+                  {
+                    "parameterName": "complexidade",
+                    "queryName": "parameter_ops_lead_complexidade"
+                  },
+                  {
+                    "parameterName": "complexidade",
+                    "queryName": "parameter_ops_reprovacoes_complexidade"
+                  },
+                  {
+                    "parameterName": "complexidade",
+                    "queryName": "parameter_ops_acao_complexidade"
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Complexidade"
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 2,
+            "width": 3,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_34",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ops_kpis",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "name": "sum(em_andamento)",
+                      "expression": "SUM(`em_andamento`)"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(em_andamento)",
+                  "displayName": "Projetos em andamento"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Projetos em andamento",
+                "showDescription": false,
+                "description": ""
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 3,
+            "width": 1,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_35",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ops_kpis",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "name": "sum(lead_time_medio)",
+                      "expression": "SUM(`lead_time_medio`)"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(lead_time_medio)",
+                  "displayName": "Lead time médio (dias)"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Lead time médio (dias)",
+                "showDescription": true,
+                "description": "Da solicitação à entrega"
+              }
+            }
+          },
+          "position": {
+            "x": 1,
+            "y": 3,
+            "width": 2,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_36",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ops_kpis",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "name": "sum(lead_time_mediano)",
+                      "expression": "SUM(`lead_time_mediano`)"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(lead_time_mediano)",
+                  "displayName": "Lead time mediano (dias)"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Lead time mediano (dias)",
+                "showDescription": true,
+                "description": "Da solicitação à entrega"
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 3,
+            "width": 1,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_37",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ops_kpis",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "name": "sum(pct_com_reprovacao)",
+                      "expression": "SUM(`pct_com_reprovacao`)"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(pct_com_reprovacao)",
+                  "displayName": "Com reprovação na homologação (%)"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Com reprovação na homologação (%)",
+                "showDescription": true,
+                "description": "Projetos com ao menos uma reprovação ÷ projetos que chegaram à homologação"
+              }
+            }
+          },
+          "position": {
+            "x": 4,
+            "y": 3,
+            "width": 2,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "bar_38",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ops_estado",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "name": "estado",
+                      "expression": "`estado`"
+                    },
+                    {
+                      "name": "sum(dias_medios)",
+                      "expression": "SUM(`dias_medios`)"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "estado",
+                  "scale": {
+                    "type": "categorical"
+                  },
+                  "displayName": "Estado",
+                  "axis": {
+                    "title": "Estado"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(dias_medios)",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Dias",
+                  "axis": {
+                    "title": "Dias"
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Dias médios por estado (por passagem)",
+                "showDescription": true,
+                "description": "Cada volta da homologação para o desenvolvimento é uma nova passagem. Só passagens encerradas."
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 5,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "bar_39",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ops_lead",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "name": "grupo",
+                      "expression": "`grupo`"
+                    },
+                    {
+                      "name": "sum(lead_time_medio)",
+                      "expression": "SUM(`lead_time_medio`)"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "grupo",
+                  "scale": {
+                    "type": "categorical"
+                  },
+                  "displayName": "Tipo · complexidade",
+                  "axis": {
+                    "title": "Tipo · complexidade"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(lead_time_medio)",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Dias até a entrega",
+                  "axis": {
+                    "title": "Dias até a entrega"
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Lead time médio por tipo de serviço e complexidade",
+                "showDescription": false,
+                "description": ""
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 11,
+            "width": 3,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "bar_40",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ops_reprovacoes",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "name": "nome_servico",
+                      "expression": "`nome_servico`"
+                    },
+                    {
+                      "name": "sum(reprovacoes)",
+                      "expression": "SUM(`reprovacoes`)"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "nome_servico",
+                  "scale": {
+                    "type": "categorical"
+                  },
+                  "displayName": "Serviço",
+                  "axis": {
+                    "title": "Serviço"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(reprovacoes)",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Reprovações",
+                  "axis": {
+                    "title": "Reprovações"
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Reprovações de homologação por serviço",
+                "showDescription": false,
+                "description": ""
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 11,
+            "width": 3,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "tabela_41",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ops_acao",
+                  "disaggregated": true,
+                  "fields": [
+                    {
+                      "name": "id_projeto",
+                      "expression": "`id_projeto`"
+                    },
+                    {
+                      "name": "empresa",
+                      "expression": "`empresa`"
+                    },
+                    {
+                      "name": "nome_servico",
+                      "expression": "`nome_servico`"
+                    },
+                    {
+                      "name": "complexidade",
+                      "expression": "`complexidade`"
+                    },
+                    {
+                      "name": "estado",
+                      "expression": "`estado`"
+                    },
+                    {
+                      "name": "nome_fase",
+                      "expression": "`nome_fase`"
+                    },
+                    {
+                      "name": "data_entrada",
+                      "expression": "`data_entrada`"
+                    },
+                    {
+                      "name": "dias_no_estado",
+                      "expression": "`dias_no_estado`"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 1,
+              "widgetType": "table",
+              "allowHTMLByDefault": false,
+              "condensed": true,
+              "encodings": {
+                "columns": [
+                  {
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "imageUrlTemplate": "{{ @ }}",
+                    "imageTitleTemplate": "{{ @ }}",
+                    "imageWidth": "",
+                    "imageHeight": "",
+                    "linkUrlTemplate": "{{ @ }}",
+                    "linkTextTemplate": "{{ @ }}",
+                    "linkTitleTemplate": "{{ @ }}",
+                    "linkOpenInNewTab": true,
+                    "allowSearch": false,
+                    "allowHTML": false,
+                    "highlightLinks": false,
+                    "useMonospaceFont": false,
+                    "preserveWhitespace": false,
+                    "fieldName": "id_projeto",
+                    "displayName": "Projeto",
+                    "title": "Projeto",
+                    "type": "string",
+                    "visible": true,
+                    "order": 100000,
+                    "alignContent": "left",
+                    "displayAs": "string"
+                  },
+                  {
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "imageUrlTemplate": "{{ @ }}",
+                    "imageTitleTemplate": "{{ @ }}",
+                    "imageWidth": "",
+                    "imageHeight": "",
+                    "linkUrlTemplate": "{{ @ }}",
+                    "linkTextTemplate": "{{ @ }}",
+                    "linkTitleTemplate": "{{ @ }}",
+                    "linkOpenInNewTab": true,
+                    "allowSearch": false,
+                    "allowHTML": false,
+                    "highlightLinks": false,
+                    "useMonospaceFont": false,
+                    "preserveWhitespace": false,
+                    "fieldName": "empresa",
+                    "displayName": "Empresa",
+                    "title": "Empresa",
+                    "type": "string",
+                    "visible": true,
+                    "order": 100001,
+                    "alignContent": "left",
+                    "displayAs": "string"
+                  },
+                  {
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "imageUrlTemplate": "{{ @ }}",
+                    "imageTitleTemplate": "{{ @ }}",
+                    "imageWidth": "",
+                    "imageHeight": "",
+                    "linkUrlTemplate": "{{ @ }}",
+                    "linkTextTemplate": "{{ @ }}",
+                    "linkTitleTemplate": "{{ @ }}",
+                    "linkOpenInNewTab": true,
+                    "allowSearch": false,
+                    "allowHTML": false,
+                    "highlightLinks": false,
+                    "useMonospaceFont": false,
+                    "preserveWhitespace": false,
+                    "fieldName": "nome_servico",
+                    "displayName": "Serviço",
+                    "title": "Serviço",
+                    "type": "string",
+                    "visible": true,
+                    "order": 100002,
+                    "alignContent": "left",
+                    "displayAs": "string"
+                  },
+                  {
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "imageUrlTemplate": "{{ @ }}",
+                    "imageTitleTemplate": "{{ @ }}",
+                    "imageWidth": "",
+                    "imageHeight": "",
+                    "linkUrlTemplate": "{{ @ }}",
+                    "linkTextTemplate": "{{ @ }}",
+                    "linkTitleTemplate": "{{ @ }}",
+                    "linkOpenInNewTab": true,
+                    "allowSearch": false,
+                    "allowHTML": false,
+                    "highlightLinks": false,
+                    "useMonospaceFont": false,
+                    "preserveWhitespace": false,
+                    "fieldName": "complexidade",
+                    "displayName": "Complexidade",
+                    "title": "Complexidade",
+                    "type": "string",
+                    "visible": true,
+                    "order": 100003,
+                    "alignContent": "left",
+                    "displayAs": "string"
+                  },
+                  {
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "imageUrlTemplate": "{{ @ }}",
+                    "imageTitleTemplate": "{{ @ }}",
+                    "imageWidth": "",
+                    "imageHeight": "",
+                    "linkUrlTemplate": "{{ @ }}",
+                    "linkTextTemplate": "{{ @ }}",
+                    "linkTitleTemplate": "{{ @ }}",
+                    "linkOpenInNewTab": true,
+                    "allowSearch": false,
+                    "allowHTML": false,
+                    "highlightLinks": false,
+                    "useMonospaceFont": false,
+                    "preserveWhitespace": false,
+                    "fieldName": "estado",
+                    "displayName": "Estado atual",
+                    "title": "Estado atual",
+                    "type": "string",
+                    "visible": true,
+                    "order": 100004,
+                    "alignContent": "left",
+                    "displayAs": "string"
+                  },
+                  {
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "imageUrlTemplate": "{{ @ }}",
+                    "imageTitleTemplate": "{{ @ }}",
+                    "imageWidth": "",
+                    "imageHeight": "",
+                    "linkUrlTemplate": "{{ @ }}",
+                    "linkTextTemplate": "{{ @ }}",
+                    "linkTitleTemplate": "{{ @ }}",
+                    "linkOpenInNewTab": true,
+                    "allowSearch": false,
+                    "allowHTML": false,
+                    "highlightLinks": false,
+                    "useMonospaceFont": false,
+                    "preserveWhitespace": false,
+                    "fieldName": "nome_fase",
+                    "displayName": "Fase",
+                    "title": "Fase",
+                    "type": "string",
+                    "visible": true,
+                    "order": 100005,
+                    "alignContent": "left",
+                    "displayAs": "string"
+                  },
+                  {
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "imageUrlTemplate": "{{ @ }}",
+                    "imageTitleTemplate": "{{ @ }}",
+                    "imageWidth": "",
+                    "imageHeight": "",
+                    "linkUrlTemplate": "{{ @ }}",
+                    "linkTextTemplate": "{{ @ }}",
+                    "linkTitleTemplate": "{{ @ }}",
+                    "linkOpenInNewTab": true,
+                    "allowSearch": false,
+                    "allowHTML": false,
+                    "highlightLinks": false,
+                    "useMonospaceFont": false,
+                    "preserveWhitespace": false,
+                    "fieldName": "data_entrada",
+                    "displayName": "Entrou no estado em",
+                    "title": "Entrou no estado em",
+                    "type": "date",
+                    "visible": true,
+                    "order": 100006,
+                    "alignContent": "left",
+                    "displayAs": "datetime",
+                    "dateTimeFormat": "DD/MM/YYYY"
+                  },
+                  {
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "imageUrlTemplate": "{{ @ }}",
+                    "imageTitleTemplate": "{{ @ }}",
+                    "imageWidth": "",
+                    "imageHeight": "",
+                    "linkUrlTemplate": "{{ @ }}",
+                    "linkTextTemplate": "{{ @ }}",
+                    "linkTitleTemplate": "{{ @ }}",
+                    "linkOpenInNewTab": true,
+                    "allowSearch": false,
+                    "allowHTML": false,
+                    "highlightLinks": false,
+                    "useMonospaceFont": false,
+                    "preserveWhitespace": false,
+                    "fieldName": "dias_no_estado",
+                    "displayName": "Dias no estado",
+                    "title": "Dias no estado",
+                    "type": "float",
+                    "visible": true,
+                    "order": 100007,
+                    "alignContent": "right",
+                    "displayAs": "number",
+                    "numberFormat": "0,0.00"
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Projetos em aberto: há quanto tempo estão parados no estado atual",
+                "showDescription": false,
+                "description": ""
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 17,
+            "width": 6,
+            "height": 7
+          }
+        }
+      ]
+    }
+  ],
+  "uiSettings": {
+    "theme": {
+      "widgetHeaderAlignment": "ALIGNMENT_UNSPECIFIED"
+    }
+  }
+}

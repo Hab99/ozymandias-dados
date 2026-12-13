@@ -1,0 +1,50 @@
+# Bundle da camada analitica do Ozymandias.
+# Ver README.md na raiz do projeto para o dominio.
+bundle:
+  name: ozymandias
+  uuid: 86900e73-421c-4d1e-bbd5-77f3d753d6ce
+
+include:
+  - resources/*.yml
+
+# dados/raw e dados/parquet sao a fonte que ALIMENTOU a bronze, nao entrada do pipeline: ele le das
+# tabelas. Sem excluir, cada deploy sobe 10 arquivos de dados para o workspace sem uso nenhum.
+sync:
+  exclude:
+    - raw/**
+    - parquet/**
+
+variables:
+  catalog:
+    description: Catalogo do Unity Catalog. Nunca use outro.
+    default: ozymandias_v1
+  schema:
+    description: Schema padrao das tabelas do pipeline. As golds se publicam em gold.<tabela>.
+    default: silver
+  warehouse_id:
+    # Lookup pelo nome: o id do warehouse muda entre workspaces e nao fica fixo no repositorio.
+    description: SQL warehouse dos dashboards AI/BI.
+    lookup:
+      warehouse: Serverless Starter Warehouse
+
+targets:
+  dev:
+    mode: development
+    default: true
+    workspace:
+      host: https://dbc-ea460544-9628.cloud.databricks.com
+    variables:
+      catalog: ozymandias_v1
+      schema: silver
+  prod:
+    mode: production
+    workspace:
+      host: https://dbc-ea460544-9628.cloud.databricks.com
+      # A variavel resolve no deploy, entao o repositorio nao carrega o e-mail de ninguem.
+      root_path: /Workspace/Users/${workspace.current_user.userName}/.bundle/${bundle.name}/${bundle.target}
+    variables:
+      catalog: ozymandias_v1
+      schema: silver
+    permissions:
+      - user_name: ${workspace.current_user.userName}
+        level: CAN_MANAGE

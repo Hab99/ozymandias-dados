@@ -1,0 +1,50 @@
+# Job "Pipeline Ozymandias": ingestao da bronze -> pipeline -> testes de qualidade.
+#
+# A ingestao vem primeiro porque o pipeline so le tabela: sem ela, reprocessaria a bronze da carga
+# anterior. Ela recebe schema_destino fixo em bronze; o widget so existe para testar numa copia.
+#
+# Os testes rodam como tarefa separada e nao como expectation porque medem relacoes ENTRE tabelas
+# (sinal + final confirmados fecham a proposta de cada projeto entregue, o estado_atual bate com o
+# ultimo evento do historico). Expectation olha uma linha de uma tabela; isso aqui olha o conjunto.
+
+resources:
+  jobs:
+    ozymandias_job:
+      name: Pipeline Ozymandias
+
+      # SEM AGENDAMENTO POR ENQUANTO.
+      # A bronze e sobrescrita por inteiro a cada ingestao, e a fonte no Supabase e um conjunto fixo
+      # de Parquet. Rodar todo dia reprocessaria exatamente os mesmos dados e consumiria cota da Free
+      # Edition sem produzir nada novo.
+      # Reativar quando o extrator incremental por `seq` existir (README, "Extracao incremental por
+      # seq"): a partir dai cada execucao traz fato novo e o agendamento diario passa a fazer sentido.
+      #   trigger:
+      #     periodic:
+      #       interval: 1
+      #       unit: DAYS
+
+      parameters:
+        - name: catalogo
+          default: ${var.catalog}
+
+      tasks:
+        - task_key: ingestao_bronze
+          notebook_task:
+            notebook_path: ../src/ozymandias_ingestao/ingestao_bronze.py
+            base_parameters:
+              catalogo: ${var.catalog}
+              schema_destino: bronze
+
+        - task_key: pipeline_silver
+          depends_on:
+            - task_key: ingestao_bronze
+          pipeline_task:
+            pipeline_id: ${resources.pipelines.ozymandias_etl.id}
+
+        - task_key: testes_qualidade
+          depends_on:
+            - task_key: pipeline_silver
+          notebook_task:
+            notebook_path: ../testes/testes_qualidade.py
+            base_parameters:
+              catalogo: ${var.catalog}

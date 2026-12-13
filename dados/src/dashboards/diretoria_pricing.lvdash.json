@@ -1,0 +1,1751 @@
+{
+  "datasets": [
+    {
+      "name": "pri_kpis",
+      "displayName": "KPIs de pricing (ultima coleta)",
+      "queryLines": [
+        "-- Ultima coleta para \"hoje\"; suspeitos contados no historico inteiro.\n",
+        "SELECT\n",
+        "  count(DISTINCT id_servico) FILTER (WHERE ultima_coleta) AS servicos_monitorados,\n",
+        "  round(avg(diferenca_pct_agencias) FILTER (WHERE ultima_coleta), 1) AS dif_media_agencias_pct,\n",
+        "  round(avg(diferenca_pct_mercado) FILTER (WHERE ultima_coleta), 1) AS dif_media_mercado_pct,\n",
+        "  sum(precos_suspeitos) AS precos_suspeitos_historico\n",
+        "FROM precos_competitividade\n",
+        "WHERE (:tipo_servico = 'Todos' OR tipo_servico_nome = :tipo_servico)\n",
+        "  AND (:categoria = 'Todos' OR categoria = :categoria)\n"
+      ],
+      "parameters": [
+        {
+          "displayName": "tipo_servico",
+          "keyword": "tipo_servico",
+          "dataType": "STRING",
+          "defaultSelection": {
+            "values": {
+              "dataType": "STRING",
+              "values": [
+                {
+                  "value": "Todos"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "displayName": "categoria",
+          "keyword": "categoria",
+          "dataType": "STRING",
+          "defaultSelection": {
+            "values": {
+              "dataType": "STRING",
+              "values": [
+                {
+                  "value": "Todos"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "pri_precos",
+      "displayName": "Nosso preco vs agencias vs freelancer",
+      "queryLines": [
+        "SELECT nome_servico, referencia, preco FROM precos_competitividade\n",
+        "LATERAL VIEW stack(3,\n",
+        "  'Nosso preço base', preco_base,\n",
+        "  'Média das agências', preco_medio_agencias,\n",
+        "  'Freelancer', CASE WHEN NOT freelancer_suspeito THEN preco_freelancer END\n",
+        ") AS referencia, preco\n",
+        "WHERE ultima_coleta AND preco IS NOT NULL AND (:tipo_servico = 'Todos' OR tipo_servico_nome = :tipo_servico)\n",
+        "  AND (:categoria = 'Todos' OR categoria = :categoria)\n"
+      ],
+      "parameters": [
+        {
+          "displayName": "tipo_servico",
+          "keyword": "tipo_servico",
+          "dataType": "STRING",
+          "defaultSelection": {
+            "values": {
+              "dataType": "STRING",
+              "values": [
+                {
+                  "value": "Todos"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "displayName": "categoria",
+          "keyword": "categoria",
+          "dataType": "STRING",
+          "defaultSelection": {
+            "values": {
+              "dataType": "STRING",
+              "values": [
+                {
+                  "value": "Todos"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "pri_evolucao",
+      "displayName": "Diferenca vs agencias por trimestre",
+      "queryLines": [
+        "SELECT ano_trimestre, round(avg(diferenca_pct_agencias), 1) AS dif_media_agencias_pct\n",
+        "FROM precos_competitividade\n",
+        "WHERE (:tipo_servico = 'Todos' OR tipo_servico_nome = :tipo_servico)\n",
+        "  AND (:categoria = 'Todos' OR categoria = :categoria)\n",
+        "GROUP BY ano_trimestre\n"
+      ],
+      "parameters": [
+        {
+          "displayName": "tipo_servico",
+          "keyword": "tipo_servico",
+          "dataType": "STRING",
+          "defaultSelection": {
+            "values": {
+              "dataType": "STRING",
+              "values": [
+                {
+                  "value": "Todos"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "displayName": "categoria",
+          "keyword": "categoria",
+          "dataType": "STRING",
+          "defaultSelection": {
+            "values": {
+              "dataType": "STRING",
+              "values": [
+                {
+                  "value": "Todos"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "pri_recusa_faixa",
+      "displayName": "Taxa de recusa por faixa de razao_preco_base",
+      "queryLines": [
+        "-- Recusa: recebeu proposta, encerrado sem pagar o sinal. Taxa = recusados / propostas.\n",
+        "SELECT concat(ordem_faixa_razao_preco, ' · ', faixa_razao_preco) AS faixa,\n",
+        "       round(100 * try_divide(count_if(recusado), count(*)), 1) AS taxa_recusa_pct,\n",
+        "       count(*) AS propostas\n",
+        "FROM projetos_detalhados\n",
+        "WHERE recebeu_proposta AND (:tipo_servico = 'Todos' OR tipo_servico_nome = :tipo_servico)\n",
+        "  AND (:categoria = 'Todos' OR categoria = :categoria)\n",
+        "GROUP BY ordem_faixa_razao_preco, faixa_razao_preco\n"
+      ],
+      "parameters": [
+        {
+          "displayName": "tipo_servico",
+          "keyword": "tipo_servico",
+          "dataType": "STRING",
+          "defaultSelection": {
+            "values": {
+              "dataType": "STRING",
+              "values": [
+                {
+                  "value": "Todos"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "displayName": "categoria",
+          "keyword": "categoria",
+          "dataType": "STRING",
+          "defaultSelection": {
+            "values": {
+              "dataType": "STRING",
+              "values": [
+                {
+                  "value": "Todos"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "pri_recusa_complexidade",
+      "displayName": "Taxa de recusa por faixa dentro de cada complexidade",
+      "queryLines": [
+        "-- razao_preco_base mistura preco e complexidade: comparar faixas DENTRO da mesma complexidade.\n",
+        "SELECT concat(CASE complexidade WHEN 'baixa' THEN '1 Baixa' WHEN 'media' THEN '2 Média' WHEN 'alta' THEN '3 Alta' END,\n",
+        "              ' · ', faixa_razao_preco) AS complexidade_faixa,\n",
+        "       round(100 * try_divide(count_if(recusado), count(*)), 1) AS taxa_recusa_pct,\n",
+        "       count(*) AS propostas\n",
+        "FROM projetos_detalhados\n",
+        "WHERE recebeu_proposta AND (:tipo_servico = 'Todos' OR tipo_servico_nome = :tipo_servico)\n",
+        "  AND (:categoria = 'Todos' OR categoria = :categoria)\n",
+        "GROUP BY complexidade, faixa_razao_preco\n"
+      ],
+      "parameters": [
+        {
+          "displayName": "tipo_servico",
+          "keyword": "tipo_servico",
+          "dataType": "STRING",
+          "defaultSelection": {
+            "values": {
+              "dataType": "STRING",
+              "values": [
+                {
+                  "value": "Todos"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "displayName": "categoria",
+          "keyword": "categoria",
+          "dataType": "STRING",
+          "defaultSelection": {
+            "values": {
+              "dataType": "STRING",
+              "values": [
+                {
+                  "value": "Todos"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "pri_tabela",
+      "displayName": "Servicos na ultima coleta",
+      "queryLines": [
+        "SELECT nome_servico, tipo_servico_nome, categoria, classificacao_preco, preco_base, preco_medio_agencias,\n",
+        "       preco_freelancer, diferenca_pct_agencias, diferenca_pct_mercado, taxa_recusa_pct, recusas,\n",
+        "       encerramentos_por_preco\n",
+        "FROM precos_competitividade\n",
+        "WHERE ultima_coleta AND (:tipo_servico = 'Todos' OR tipo_servico_nome = :tipo_servico)\n",
+        "  AND (:categoria = 'Todos' OR categoria = :categoria)\n",
+        "ORDER BY diferenca_pct_agencias DESC\n"
+      ],
+      "parameters": [
+        {
+          "displayName": "tipo_servico",
+          "keyword": "tipo_servico",
+          "dataType": "STRING",
+          "defaultSelection": {
+            "values": {
+              "dataType": "STRING",
+              "values": [
+                {
+                  "value": "Todos"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "displayName": "categoria",
+          "keyword": "categoria",
+          "dataType": "STRING",
+          "defaultSelection": {
+            "values": {
+              "dataType": "STRING",
+              "values": [
+                {
+                  "value": "Todos"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "pri_suspeitos",
+      "displayName": "Precos suspeitos no historico",
+      "queryLines": [
+        "-- Abaixo de 60% do nosso preco base: erro de coleta ou promocao. Fora das medias, mostrado aqui.\n",
+        "SELECT data_coleta, nome_servico, preco_base, preco_freelancer,\n",
+        "       round(100 * preco_freelancer / preco_base, 1) AS pct_do_preco_base\n",
+        "FROM precos_competitividade\n",
+        "WHERE freelancer_suspeito AND (:tipo_servico = 'Todos' OR tipo_servico_nome = :tipo_servico)\n",
+        "  AND (:categoria = 'Todos' OR categoria = :categoria)\n",
+        "ORDER BY data_coleta\n"
+      ],
+      "parameters": [
+        {
+          "displayName": "tipo_servico",
+          "keyword": "tipo_servico",
+          "dataType": "STRING",
+          "defaultSelection": {
+            "values": {
+              "dataType": "STRING",
+              "values": [
+                {
+                  "value": "Todos"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "displayName": "categoria",
+          "keyword": "categoria",
+          "dataType": "STRING",
+          "defaultSelection": {
+            "values": {
+              "dataType": "STRING",
+              "values": [
+                {
+                  "value": "Todos"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "pri_opcoes_tipo",
+      "displayName": "Opcoes de tipo de servico",
+      "queryLines": [
+        "SELECT 'Todos' AS tipo_servico UNION ALL SELECT DISTINCT tipo_servico_nome FROM precos_competitividade\n"
+      ]
+    },
+    {
+      "name": "pri_opcoes_categoria",
+      "displayName": "Opcoes de categoria",
+      "queryLines": [
+        "SELECT 'Todos' AS categoria UNION ALL SELECT DISTINCT categoria FROM precos_competitividade\n"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "name": "pricing",
+      "displayName": "Pricing",
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layout": [
+        {
+          "widget": {
+            "name": "texto_42",
+            "multilineTextboxSpec": {
+              "lines": [
+                "# Diretoria de Pricing",
+                "Estamos caros? O preço explica as recusas? KPIs e tabela na última coleta (03/07/2026); evolução com as 11 coletas trimestrais desde 05/01/2024; recusa sobre propostas de 30/01/2024 a 19/09/2026 (horário de Brasília). Diferenças em %: negativo = somos mais baratos. Preço suspeito (abaixo de 60% do nosso preço base) fica fora das médias e aparece na tabela à parte. Fonte: gold do Ozymandias (`precos_competitividade`, `projetos_detalhados`)."
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 6,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "filtro_43",
+            "queries": [
+              {
+                "name": "opcoes_pri_opcoes_tipo_tipo_servico",
+                "query": {
+                  "datasetName": "pri_opcoes_tipo",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "name": "tipo_servico",
+                      "expression": "`tipo_servico`"
+                    },
+                    {
+                      "name": "tipo_servico_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ]
+                }
+              },
+              {
+                "name": "parameter_pri_kpis_tipo_servico",
+                "query": {
+                  "datasetName": "pri_kpis",
+                  "parameters": [
+                    {
+                      "name": "tipo_servico",
+                      "keyword": "tipo_servico"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "parameter_pri_precos_tipo_servico",
+                "query": {
+                  "datasetName": "pri_precos",
+                  "parameters": [
+                    {
+                      "name": "tipo_servico",
+                      "keyword": "tipo_servico"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "parameter_pri_evolucao_tipo_servico",
+                "query": {
+                  "datasetName": "pri_evolucao",
+                  "parameters": [
+                    {
+                      "name": "tipo_servico",
+                      "keyword": "tipo_servico"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "parameter_pri_recusa_faixa_tipo_servico",
+                "query": {
+                  "datasetName": "pri_recusa_faixa",
+                  "parameters": [
+                    {
+                      "name": "tipo_servico",
+                      "keyword": "tipo_servico"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "parameter_pri_recusa_complexidade_tipo_servico",
+                "query": {
+                  "datasetName": "pri_recusa_complexidade",
+                  "parameters": [
+                    {
+                      "name": "tipo_servico",
+                      "keyword": "tipo_servico"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "parameter_pri_tabela_tipo_servico",
+                "query": {
+                  "datasetName": "pri_tabela",
+                  "parameters": [
+                    {
+                      "name": "tipo_servico",
+                      "keyword": "tipo_servico"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "parameter_pri_suspeitos_tipo_servico",
+                "query": {
+                  "datasetName": "pri_suspeitos",
+                  "parameters": [
+                    {
+                      "name": "tipo_servico",
+                      "keyword": "tipo_servico"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "filter-single-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "tipo_servico",
+                    "displayName": "Tipo de serviço",
+                    "queryName": "opcoes_pri_opcoes_tipo_tipo_servico"
+                  },
+                  {
+                    "parameterName": "tipo_servico",
+                    "queryName": "parameter_pri_kpis_tipo_servico"
+                  },
+                  {
+                    "parameterName": "tipo_servico",
+                    "queryName": "parameter_pri_precos_tipo_servico"
+                  },
+                  {
+                    "parameterName": "tipo_servico",
+                    "queryName": "parameter_pri_evolucao_tipo_servico"
+                  },
+                  {
+                    "parameterName": "tipo_servico",
+                    "queryName": "parameter_pri_recusa_faixa_tipo_servico"
+                  },
+                  {
+                    "parameterName": "tipo_servico",
+                    "queryName": "parameter_pri_recusa_complexidade_tipo_servico"
+                  },
+                  {
+                    "parameterName": "tipo_servico",
+                    "queryName": "parameter_pri_tabela_tipo_servico"
+                  },
+                  {
+                    "parameterName": "tipo_servico",
+                    "queryName": "parameter_pri_suspeitos_tipo_servico"
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Tipo de serviço"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 3,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "filtro_44",
+            "queries": [
+              {
+                "name": "opcoes_pri_opcoes_categoria_categoria",
+                "query": {
+                  "datasetName": "pri_opcoes_categoria",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "name": "categoria",
+                      "expression": "`categoria`"
+                    },
+                    {
+                      "name": "categoria_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ]
+                }
+              },
+              {
+                "name": "parameter_pri_kpis_categoria",
+                "query": {
+                  "datasetName": "pri_kpis",
+                  "parameters": [
+                    {
+                      "name": "categoria",
+                      "keyword": "categoria"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "parameter_pri_precos_categoria",
+                "query": {
+                  "datasetName": "pri_precos",
+                  "parameters": [
+                    {
+                      "name": "categoria",
+                      "keyword": "categoria"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "parameter_pri_evolucao_categoria",
+                "query": {
+                  "datasetName": "pri_evolucao",
+                  "parameters": [
+                    {
+                      "name": "categoria",
+                      "keyword": "categoria"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "parameter_pri_recusa_faixa_categoria",
+                "query": {
+                  "datasetName": "pri_recusa_faixa",
+                  "parameters": [
+                    {
+                      "name": "categoria",
+                      "keyword": "categoria"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "parameter_pri_recusa_complexidade_categoria",
+                "query": {
+                  "datasetName": "pri_recusa_complexidade",
+                  "parameters": [
+                    {
+                      "name": "categoria",
+                      "keyword": "categoria"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "parameter_pri_tabela_categoria",
+                "query": {
+                  "datasetName": "pri_tabela",
+                  "parameters": [
+                    {
+                      "name": "categoria",
+                      "keyword": "categoria"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "parameter_pri_suspeitos_categoria",
+                "query": {
+                  "datasetName": "pri_suspeitos",
+                  "parameters": [
+                    {
+                      "name": "categoria",
+                      "keyword": "categoria"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "filter-single-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "categoria",
+                    "displayName": "Categoria",
+                    "queryName": "opcoes_pri_opcoes_categoria_categoria"
+                  },
+                  {
+                    "parameterName": "categoria",
+                    "queryName": "parameter_pri_kpis_categoria"
+                  },
+                  {
+                    "parameterName": "categoria",
+                    "queryName": "parameter_pri_precos_categoria"
+                  },
+                  {
+                    "parameterName": "categoria",
+                    "queryName": "parameter_pri_evolucao_categoria"
+                  },
+                  {
+                    "parameterName": "categoria",
+                    "queryName": "parameter_pri_recusa_faixa_categoria"
+                  },
+                  {
+                    "parameterName": "categoria",
+                    "queryName": "parameter_pri_recusa_complexidade_categoria"
+                  },
+                  {
+                    "parameterName": "categoria",
+                    "queryName": "parameter_pri_tabela_categoria"
+                  },
+                  {
+                    "parameterName": "categoria",
+                    "queryName": "parameter_pri_suspeitos_categoria"
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Categoria"
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 2,
+            "width": 3,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_45",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "pri_kpis",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "name": "sum(servicos_monitorados)",
+                      "expression": "SUM(`servicos_monitorados`)"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(servicos_monitorados)",
+                  "displayName": "Serviços monitorados"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Serviços monitorados",
+                "showDescription": false,
+                "description": ""
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 3,
+            "width": 1,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_46",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "pri_kpis",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "name": "sum(dif_media_agencias_pct)",
+                      "expression": "SUM(`dif_media_agencias_pct`)"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(dif_media_agencias_pct)",
+                  "displayName": "Diferença média vs agências (%)"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Diferença média vs agências (%)",
+                "showDescription": true,
+                "description": "Nosso preço base vs média das duas agências, última coleta"
+              }
+            }
+          },
+          "position": {
+            "x": 1,
+            "y": 3,
+            "width": 2,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_47",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "pri_kpis",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "name": "sum(dif_media_mercado_pct)",
+                      "expression": "SUM(`dif_media_mercado_pct`)"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(dif_media_mercado_pct)",
+                  "displayName": "Diferença média vs mercado (%)"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Diferença média vs mercado (%)",
+                "showDescription": true,
+                "description": "Nosso preço base vs média dos 3 concorrentes, última coleta"
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 3,
+            "width": 2,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_48",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "pri_kpis",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "name": "sum(precos_suspeitos_historico)",
+                      "expression": "SUM(`precos_suspeitos_historico`)"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(precos_suspeitos_historico)",
+                  "displayName": "Preços suspeitos no histórico"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Preços suspeitos no histórico",
+                "showDescription": true,
+                "description": "Fora das médias"
+              }
+            }
+          },
+          "position": {
+            "x": 5,
+            "y": 3,
+            "width": 1,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "scatter_49",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "pri_precos",
+                  "disaggregated": true,
+                  "fields": [
+                    {
+                      "name": "nome_servico",
+                      "expression": "`nome_servico`"
+                    },
+                    {
+                      "name": "preco",
+                      "expression": "`preco`"
+                    },
+                    {
+                      "name": "referencia",
+                      "expression": "`referencia`"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "scatter",
+              "encodings": {
+                "x": {
+                  "fieldName": "nome_servico",
+                  "scale": {
+                    "type": "categorical"
+                  },
+                  "displayName": "Serviço",
+                  "axis": {
+                    "title": "Serviço"
+                  }
+                },
+                "y": {
+                  "fieldName": "preco",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Preço (R$)",
+                  "axis": {
+                    "title": "Preço (R$)"
+                  }
+                },
+                "color": {
+                  "fieldName": "referencia",
+                  "scale": {
+                    "type": "categorical"
+                  },
+                  "displayName": "Referência"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Nosso preço vs agências vs freelancer, por serviço (última coleta)",
+                "showDescription": false,
+                "description": ""
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 5,
+            "width": 6,
+            "height": 7
+          }
+        },
+        {
+          "widget": {
+            "name": "line_50",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "pri_evolucao",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "name": "ano_trimestre",
+                      "expression": "`ano_trimestre`"
+                    },
+                    {
+                      "name": "sum(dif_media_agencias_pct)",
+                      "expression": "SUM(`dif_media_agencias_pct`)"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "line",
+              "encodings": {
+                "x": {
+                  "fieldName": "ano_trimestre",
+                  "scale": {
+                    "type": "categorical"
+                  },
+                  "displayName": "Trimestre da coleta",
+                  "axis": {
+                    "title": "Trimestre da coleta"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(dif_media_agencias_pct)",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Diferença média vs agências (%)",
+                  "axis": {
+                    "title": "Diferença média vs agências (%)"
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Evolução da diferença vs agências, por trimestre",
+                "showDescription": false,
+                "description": ""
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 12,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "bar_51",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "pri_recusa_faixa",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "name": "faixa",
+                      "expression": "`faixa`"
+                    },
+                    {
+                      "name": "sum(taxa_recusa_pct)",
+                      "expression": "SUM(`taxa_recusa_pct`)"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "faixa",
+                  "scale": {
+                    "type": "categorical"
+                  },
+                  "displayName": "Faixa de razão proposta / preço base",
+                  "axis": {
+                    "title": "Faixa de razão proposta / preço base"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(taxa_recusa_pct)",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Taxa de recusa (%)",
+                  "axis": {
+                    "title": "Taxa de recusa (%)"
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Taxa de recusa por faixa de preço (proposta ÷ preço base)",
+                "showDescription": true,
+                "description": "Recusa = recebeu proposta e foi encerrado sem pagar o sinal."
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 18,
+            "width": 3,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "bar_52",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "pri_recusa_complexidade",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "name": "complexidade_faixa",
+                      "expression": "`complexidade_faixa`"
+                    },
+                    {
+                      "name": "sum(taxa_recusa_pct)",
+                      "expression": "SUM(`taxa_recusa_pct`)"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "complexidade_faixa",
+                  "scale": {
+                    "type": "categorical"
+                  },
+                  "displayName": "Complexidade · faixa",
+                  "axis": {
+                    "title": "Complexidade · faixa"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(taxa_recusa_pct)",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Taxa de recusa (%)",
+                  "axis": {
+                    "title": "Taxa de recusa (%)"
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Taxa de recusa por faixa, dentro de cada complexidade",
+                "showDescription": true,
+                "description": "Complexidade alta quase sempre sai acima do preço base: compare faixas dentro da mesma complexidade."
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 18,
+            "width": 3,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "tabela_53",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "pri_tabela",
+                  "disaggregated": true,
+                  "fields": [
+                    {
+                      "name": "nome_servico",
+                      "expression": "`nome_servico`"
+                    },
+                    {
+                      "name": "tipo_servico_nome",
+                      "expression": "`tipo_servico_nome`"
+                    },
+                    {
+                      "name": "categoria",
+                      "expression": "`categoria`"
+                    },
+                    {
+                      "name": "classificacao_preco",
+                      "expression": "`classificacao_preco`"
+                    },
+                    {
+                      "name": "preco_base",
+                      "expression": "`preco_base`"
+                    },
+                    {
+                      "name": "preco_medio_agencias",
+                      "expression": "`preco_medio_agencias`"
+                    },
+                    {
+                      "name": "preco_freelancer",
+                      "expression": "`preco_freelancer`"
+                    },
+                    {
+                      "name": "diferenca_pct_agencias",
+                      "expression": "`diferenca_pct_agencias`"
+                    },
+                    {
+                      "name": "diferenca_pct_mercado",
+                      "expression": "`diferenca_pct_mercado`"
+                    },
+                    {
+                      "name": "taxa_recusa_pct",
+                      "expression": "`taxa_recusa_pct`"
+                    },
+                    {
+                      "name": "recusas",
+                      "expression": "`recusas`"
+                    },
+                    {
+                      "name": "encerramentos_por_preco",
+                      "expression": "`encerramentos_por_preco`"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 1,
+              "widgetType": "table",
+              "allowHTMLByDefault": false,
+              "condensed": true,
+              "encodings": {
+                "columns": [
+                  {
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "imageUrlTemplate": "{{ @ }}",
+                    "imageTitleTemplate": "{{ @ }}",
+                    "imageWidth": "",
+                    "imageHeight": "",
+                    "linkUrlTemplate": "{{ @ }}",
+                    "linkTextTemplate": "{{ @ }}",
+                    "linkTitleTemplate": "{{ @ }}",
+                    "linkOpenInNewTab": true,
+                    "allowSearch": false,
+                    "allowHTML": false,
+                    "highlightLinks": false,
+                    "useMonospaceFont": false,
+                    "preserveWhitespace": false,
+                    "fieldName": "nome_servico",
+                    "displayName": "Serviço",
+                    "title": "Serviço",
+                    "type": "string",
+                    "visible": true,
+                    "order": 100000,
+                    "alignContent": "left",
+                    "displayAs": "string"
+                  },
+                  {
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "imageUrlTemplate": "{{ @ }}",
+                    "imageTitleTemplate": "{{ @ }}",
+                    "imageWidth": "",
+                    "imageHeight": "",
+                    "linkUrlTemplate": "{{ @ }}",
+                    "linkTextTemplate": "{{ @ }}",
+                    "linkTitleTemplate": "{{ @ }}",
+                    "linkOpenInNewTab": true,
+                    "allowSearch": false,
+                    "allowHTML": false,
+                    "highlightLinks": false,
+                    "useMonospaceFont": false,
+                    "preserveWhitespace": false,
+                    "fieldName": "tipo_servico_nome",
+                    "displayName": "Tipo",
+                    "title": "Tipo",
+                    "type": "string",
+                    "visible": true,
+                    "order": 100001,
+                    "alignContent": "left",
+                    "displayAs": "string"
+                  },
+                  {
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "imageUrlTemplate": "{{ @ }}",
+                    "imageTitleTemplate": "{{ @ }}",
+                    "imageWidth": "",
+                    "imageHeight": "",
+                    "linkUrlTemplate": "{{ @ }}",
+                    "linkTextTemplate": "{{ @ }}",
+                    "linkTitleTemplate": "{{ @ }}",
+                    "linkOpenInNewTab": true,
+                    "allowSearch": false,
+                    "allowHTML": false,
+                    "highlightLinks": false,
+                    "useMonospaceFont": false,
+                    "preserveWhitespace": false,
+                    "fieldName": "categoria",
+                    "displayName": "Categoria",
+                    "title": "Categoria",
+                    "type": "string",
+                    "visible": true,
+                    "order": 100002,
+                    "alignContent": "left",
+                    "displayAs": "string"
+                  },
+                  {
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "imageUrlTemplate": "{{ @ }}",
+                    "imageTitleTemplate": "{{ @ }}",
+                    "imageWidth": "",
+                    "imageHeight": "",
+                    "linkUrlTemplate": "{{ @ }}",
+                    "linkTextTemplate": "{{ @ }}",
+                    "linkTitleTemplate": "{{ @ }}",
+                    "linkOpenInNewTab": true,
+                    "allowSearch": false,
+                    "allowHTML": false,
+                    "highlightLinks": false,
+                    "useMonospaceFont": false,
+                    "preserveWhitespace": false,
+                    "fieldName": "classificacao_preco",
+                    "displayName": "Classificação",
+                    "title": "Classificação",
+                    "type": "string",
+                    "visible": true,
+                    "order": 100003,
+                    "alignContent": "left",
+                    "displayAs": "string"
+                  },
+                  {
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "imageUrlTemplate": "{{ @ }}",
+                    "imageTitleTemplate": "{{ @ }}",
+                    "imageWidth": "",
+                    "imageHeight": "",
+                    "linkUrlTemplate": "{{ @ }}",
+                    "linkTextTemplate": "{{ @ }}",
+                    "linkTitleTemplate": "{{ @ }}",
+                    "linkOpenInNewTab": true,
+                    "allowSearch": false,
+                    "allowHTML": false,
+                    "highlightLinks": false,
+                    "useMonospaceFont": false,
+                    "preserveWhitespace": false,
+                    "fieldName": "preco_base",
+                    "displayName": "Nosso preço (R$)",
+                    "title": "Nosso preço (R$)",
+                    "type": "float",
+                    "visible": true,
+                    "order": 100004,
+                    "alignContent": "right",
+                    "displayAs": "number",
+                    "numberFormat": "0,0.00"
+                  },
+                  {
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "imageUrlTemplate": "{{ @ }}",
+                    "imageTitleTemplate": "{{ @ }}",
+                    "imageWidth": "",
+                    "imageHeight": "",
+                    "linkUrlTemplate": "{{ @ }}",
+                    "linkTextTemplate": "{{ @ }}",
+                    "linkTitleTemplate": "{{ @ }}",
+                    "linkOpenInNewTab": true,
+                    "allowSearch": false,
+                    "allowHTML": false,
+                    "highlightLinks": false,
+                    "useMonospaceFont": false,
+                    "preserveWhitespace": false,
+                    "fieldName": "preco_medio_agencias",
+                    "displayName": "Média agências (R$)",
+                    "title": "Média agências (R$)",
+                    "type": "float",
+                    "visible": true,
+                    "order": 100005,
+                    "alignContent": "right",
+                    "displayAs": "number",
+                    "numberFormat": "0,0.00"
+                  },
+                  {
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "imageUrlTemplate": "{{ @ }}",
+                    "imageTitleTemplate": "{{ @ }}",
+                    "imageWidth": "",
+                    "imageHeight": "",
+                    "linkUrlTemplate": "{{ @ }}",
+                    "linkTextTemplate": "{{ @ }}",
+                    "linkTitleTemplate": "{{ @ }}",
+                    "linkOpenInNewTab": true,
+                    "allowSearch": false,
+                    "allowHTML": false,
+                    "highlightLinks": false,
+                    "useMonospaceFont": false,
+                    "preserveWhitespace": false,
+                    "fieldName": "preco_freelancer",
+                    "displayName": "Freelancer (R$)",
+                    "title": "Freelancer (R$)",
+                    "type": "float",
+                    "visible": true,
+                    "order": 100006,
+                    "alignContent": "right",
+                    "displayAs": "number",
+                    "numberFormat": "0,0.00"
+                  },
+                  {
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "imageUrlTemplate": "{{ @ }}",
+                    "imageTitleTemplate": "{{ @ }}",
+                    "imageWidth": "",
+                    "imageHeight": "",
+                    "linkUrlTemplate": "{{ @ }}",
+                    "linkTextTemplate": "{{ @ }}",
+                    "linkTitleTemplate": "{{ @ }}",
+                    "linkOpenInNewTab": true,
+                    "allowSearch": false,
+                    "allowHTML": false,
+                    "highlightLinks": false,
+                    "useMonospaceFont": false,
+                    "preserveWhitespace": false,
+                    "fieldName": "diferenca_pct_agencias",
+                    "displayName": "Dif. vs agências (%)",
+                    "title": "Dif. vs agências (%)",
+                    "type": "float",
+                    "visible": true,
+                    "order": 100007,
+                    "alignContent": "right",
+                    "displayAs": "number",
+                    "numberFormat": "0,0.00"
+                  },
+                  {
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "imageUrlTemplate": "{{ @ }}",
+                    "imageTitleTemplate": "{{ @ }}",
+                    "imageWidth": "",
+                    "imageHeight": "",
+                    "linkUrlTemplate": "{{ @ }}",
+                    "linkTextTemplate": "{{ @ }}",
+                    "linkTitleTemplate": "{{ @ }}",
+                    "linkOpenInNewTab": true,
+                    "allowSearch": false,
+                    "allowHTML": false,
+                    "highlightLinks": false,
+                    "useMonospaceFont": false,
+                    "preserveWhitespace": false,
+                    "fieldName": "diferenca_pct_mercado",
+                    "displayName": "Dif. vs mercado (%)",
+                    "title": "Dif. vs mercado (%)",
+                    "type": "float",
+                    "visible": true,
+                    "order": 100008,
+                    "alignContent": "right",
+                    "displayAs": "number",
+                    "numberFormat": "0,0.00"
+                  },
+                  {
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "imageUrlTemplate": "{{ @ }}",
+                    "imageTitleTemplate": "{{ @ }}",
+                    "imageWidth": "",
+                    "imageHeight": "",
+                    "linkUrlTemplate": "{{ @ }}",
+                    "linkTextTemplate": "{{ @ }}",
+                    "linkTitleTemplate": "{{ @ }}",
+                    "linkOpenInNewTab": true,
+                    "allowSearch": false,
+                    "allowHTML": false,
+                    "highlightLinks": false,
+                    "useMonospaceFont": false,
+                    "preserveWhitespace": false,
+                    "fieldName": "taxa_recusa_pct",
+                    "displayName": "Taxa de recusa (%)",
+                    "title": "Taxa de recusa (%)",
+                    "type": "float",
+                    "visible": true,
+                    "order": 100009,
+                    "alignContent": "right",
+                    "displayAs": "number",
+                    "numberFormat": "0,0.00"
+                  },
+                  {
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "imageUrlTemplate": "{{ @ }}",
+                    "imageTitleTemplate": "{{ @ }}",
+                    "imageWidth": "",
+                    "imageHeight": "",
+                    "linkUrlTemplate": "{{ @ }}",
+                    "linkTextTemplate": "{{ @ }}",
+                    "linkTitleTemplate": "{{ @ }}",
+                    "linkOpenInNewTab": true,
+                    "allowSearch": false,
+                    "allowHTML": false,
+                    "highlightLinks": false,
+                    "useMonospaceFont": false,
+                    "preserveWhitespace": false,
+                    "fieldName": "recusas",
+                    "displayName": "Recusas",
+                    "title": "Recusas",
+                    "type": "integer",
+                    "visible": true,
+                    "order": 100010,
+                    "alignContent": "right",
+                    "displayAs": "number",
+                    "numberFormat": "0,0"
+                  },
+                  {
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "imageUrlTemplate": "{{ @ }}",
+                    "imageTitleTemplate": "{{ @ }}",
+                    "imageWidth": "",
+                    "imageHeight": "",
+                    "linkUrlTemplate": "{{ @ }}",
+                    "linkTextTemplate": "{{ @ }}",
+                    "linkTitleTemplate": "{{ @ }}",
+                    "linkOpenInNewTab": true,
+                    "allowSearch": false,
+                    "allowHTML": false,
+                    "highlightLinks": false,
+                    "useMonospaceFont": false,
+                    "preserveWhitespace": false,
+                    "fieldName": "encerramentos_por_preco",
+                    "displayName": "Encerrados por preço",
+                    "title": "Encerrados por preço",
+                    "type": "integer",
+                    "visible": true,
+                    "order": 100011,
+                    "alignContent": "right",
+                    "displayAs": "number",
+                    "numberFormat": "0,0"
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Serviços na última coleta",
+                "showDescription": false,
+                "description": ""
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 24,
+            "width": 6,
+            "height": 8
+          }
+        },
+        {
+          "widget": {
+            "name": "tabela_54",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "pri_suspeitos",
+                  "disaggregated": true,
+                  "fields": [
+                    {
+                      "name": "data_coleta",
+                      "expression": "`data_coleta`"
+                    },
+                    {
+                      "name": "nome_servico",
+                      "expression": "`nome_servico`"
+                    },
+                    {
+                      "name": "preco_base",
+                      "expression": "`preco_base`"
+                    },
+                    {
+                      "name": "preco_freelancer",
+                      "expression": "`preco_freelancer`"
+                    },
+                    {
+                      "name": "pct_do_preco_base",
+                      "expression": "`pct_do_preco_base`"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 1,
+              "widgetType": "table",
+              "allowHTMLByDefault": false,
+              "condensed": true,
+              "encodings": {
+                "columns": [
+                  {
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "imageUrlTemplate": "{{ @ }}",
+                    "imageTitleTemplate": "{{ @ }}",
+                    "imageWidth": "",
+                    "imageHeight": "",
+                    "linkUrlTemplate": "{{ @ }}",
+                    "linkTextTemplate": "{{ @ }}",
+                    "linkTitleTemplate": "{{ @ }}",
+                    "linkOpenInNewTab": true,
+                    "allowSearch": false,
+                    "allowHTML": false,
+                    "highlightLinks": false,
+                    "useMonospaceFont": false,
+                    "preserveWhitespace": false,
+                    "fieldName": "data_coleta",
+                    "displayName": "Coleta",
+                    "title": "Coleta",
+                    "type": "date",
+                    "visible": true,
+                    "order": 100000,
+                    "alignContent": "left",
+                    "displayAs": "datetime",
+                    "dateTimeFormat": "DD/MM/YYYY"
+                  },
+                  {
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "imageUrlTemplate": "{{ @ }}",
+                    "imageTitleTemplate": "{{ @ }}",
+                    "imageWidth": "",
+                    "imageHeight": "",
+                    "linkUrlTemplate": "{{ @ }}",
+                    "linkTextTemplate": "{{ @ }}",
+                    "linkTitleTemplate": "{{ @ }}",
+                    "linkOpenInNewTab": true,
+                    "allowSearch": false,
+                    "allowHTML": false,
+                    "highlightLinks": false,
+                    "useMonospaceFont": false,
+                    "preserveWhitespace": false,
+                    "fieldName": "nome_servico",
+                    "displayName": "Serviço",
+                    "title": "Serviço",
+                    "type": "string",
+                    "visible": true,
+                    "order": 100001,
+                    "alignContent": "left",
+                    "displayAs": "string"
+                  },
+                  {
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "imageUrlTemplate": "{{ @ }}",
+                    "imageTitleTemplate": "{{ @ }}",
+                    "imageWidth": "",
+                    "imageHeight": "",
+                    "linkUrlTemplate": "{{ @ }}",
+                    "linkTextTemplate": "{{ @ }}",
+                    "linkTitleTemplate": "{{ @ }}",
+                    "linkOpenInNewTab": true,
+                    "allowSearch": false,
+                    "allowHTML": false,
+                    "highlightLinks": false,
+                    "useMonospaceFont": false,
+                    "preserveWhitespace": false,
+                    "fieldName": "preco_base",
+                    "displayName": "Nosso preço (R$)",
+                    "title": "Nosso preço (R$)",
+                    "type": "float",
+                    "visible": true,
+                    "order": 100002,
+                    "alignContent": "right",
+                    "displayAs": "number",
+                    "numberFormat": "0,0.00"
+                  },
+                  {
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "imageUrlTemplate": "{{ @ }}",
+                    "imageTitleTemplate": "{{ @ }}",
+                    "imageWidth": "",
+                    "imageHeight": "",
+                    "linkUrlTemplate": "{{ @ }}",
+                    "linkTextTemplate": "{{ @ }}",
+                    "linkTitleTemplate": "{{ @ }}",
+                    "linkOpenInNewTab": true,
+                    "allowSearch": false,
+                    "allowHTML": false,
+                    "highlightLinks": false,
+                    "useMonospaceFont": false,
+                    "preserveWhitespace": false,
+                    "fieldName": "preco_freelancer",
+                    "displayName": "Freelancer coletado (R$)",
+                    "title": "Freelancer coletado (R$)",
+                    "type": "float",
+                    "visible": true,
+                    "order": 100003,
+                    "alignContent": "right",
+                    "displayAs": "number",
+                    "numberFormat": "0,0.00"
+                  },
+                  {
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "imageUrlTemplate": "{{ @ }}",
+                    "imageTitleTemplate": "{{ @ }}",
+                    "imageWidth": "",
+                    "imageHeight": "",
+                    "linkUrlTemplate": "{{ @ }}",
+                    "linkTextTemplate": "{{ @ }}",
+                    "linkTitleTemplate": "{{ @ }}",
+                    "linkOpenInNewTab": true,
+                    "allowSearch": false,
+                    "allowHTML": false,
+                    "highlightLinks": false,
+                    "useMonospaceFont": false,
+                    "preserveWhitespace": false,
+                    "fieldName": "pct_do_preco_base",
+                    "displayName": "% do nosso preço",
+                    "title": "% do nosso preço",
+                    "type": "float",
+                    "visible": true,
+                    "order": 100004,
+                    "alignContent": "right",
+                    "displayAs": "number",
+                    "numberFormat": "0,0.00"
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Preços suspeitos no histórico (fora das médias)",
+                "showDescription": true,
+                "description": "Todos do Freelancer (média de mercado): escopo sem sustentação ou erro de coleta."
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 32,
+            "width": 6,
+            "height": 5
+          }
+        }
+      ]
+    }
+  ],
+  "uiSettings": {
+    "theme": {
+      "widgetHeaderAlignment": "ALIGNMENT_UNSPECIFIED"
+    }
+  }
+}

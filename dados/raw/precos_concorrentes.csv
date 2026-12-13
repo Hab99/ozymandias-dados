@@ -1,0 +1,661 @@
+id_servico,nome_concorrente,preco_concorrente_centavos,data_coleta
+srv_7f7f6c0a07c0,Quantum Automação,620000,2024-01-05T16:35:00-03:00
+srv_7f7f6c0a07c0,Órbita Digital,705000,2024-01-05T14:43:00-03:00
+srv_7f7f6c0a07c0,Freelancer (média de mercado),455000,2024-01-05T11:06:00-03:00
+srv_4d560a3df4e7,Quantum Automação,725000,2024-01-05T16:21:00-03:00
+srv_4d560a3df4e7,Órbita Digital,910000,2024-01-05T12:48:00-03:00
+srv_4d560a3df4e7,Freelancer (média de mercado),455000,2024-01-05T14:32:00-03:00
+srv_67f5ae02af5b,Quantum Automação,1720000,2024-01-05T10:02:00-03:00
+srv_67f5ae02af5b,Órbita Digital,1875000,2024-01-05T15:21:00-03:00
+srv_67f5ae02af5b,Freelancer (média de mercado),1390000,2024-01-05T14:29:00-03:00
+srv_2877f5d90f56,Quantum Automação,970000,2024-01-05T14:08:00-03:00
+srv_2877f5d90f56,Órbita Digital,1210000,2024-01-05T14:20:00-03:00
+srv_2877f5d90f56,Freelancer (média de mercado),650000,2024-01-05T14:47:00-03:00
+srv_5716dc2e343a,Quantum Automação,970000,2024-01-05T14:21:00-03:00
+srv_5716dc2e343a,Órbita Digital,1095000,2024-01-05T14:34:00-03:00
+srv_5716dc2e343a,Freelancer (média de mercado),640000,2024-01-05T14:19:00-03:00
+srv_51beb80eb7e6,Quantum Automação,1325000,2024-01-05T10:23:00-03:00
+srv_51beb80eb7e6,Órbita Digital,1540000,2024-01-05T10:26:00-03:00
+srv_51beb80eb7e6,Freelancer (média de mercado),975000,2024-01-05T16:57:00-03:00
+srv_c2baf0e02179,Quantum Automação,420000,2024-01-05T15:40:00-03:00
+srv_c2baf0e02179,Órbita Digital,425000,2024-01-05T13:16:00-03:00
+srv_c2baf0e02179,Freelancer (média de mercado),335000,2024-01-05T16:49:00-03:00
+srv_3de2885951b1,Quantum Automação,365000,2024-01-05T11:46:00-03:00
+srv_3de2885951b1,Órbita Digital,385000,2024-01-05T13:10:00-03:00
+srv_3de2885951b1,Freelancer (média de mercado),260000,2024-01-05T15:39:00-03:00
+srv_24108e9a3f77,Quantum Automação,2415000,2024-01-05T13:09:00-03:00
+srv_24108e9a3f77,Órbita Digital,2995000,2024-01-05T11:02:00-03:00
+srv_24108e9a3f77,Freelancer (média de mercado),1665000,2024-01-05T15:07:00-03:00
+srv_dd39d7936257,Quantum Automação,755000,2024-01-05T13:20:00-03:00
+srv_dd39d7936257,Órbita Digital,955000,2024-01-05T13:44:00-03:00
+srv_dd39d7936257,Freelancer (média de mercado),510000,2024-01-05T14:49:00-03:00
+srv_e6fdd7afdd84,Quantum Automação,1555000,2024-01-05T13:55:00-03:00
+srv_e6fdd7afdd84,Órbita Digital,2010000,2024-01-05T15:03:00-03:00
+srv_e6fdd7afdd84,Freelancer (média de mercado),1165000,2024-01-05T14:13:00-03:00
+srv_500e15c0b89b,Quantum Automação,945000,2024-01-05T15:30:00-03:00
+srv_500e15c0b89b,Órbita Digital,1135000,2024-01-05T12:11:00-03:00
+srv_500e15c0b89b,Freelancer (média de mercado),650000,2024-01-05T14:21:00-03:00
+srv_7781321e83c5,Quantum Automação,1295000,2024-01-05T15:49:00-03:00
+srv_7781321e83c5,Órbita Digital,1700000,2024-01-05T15:41:00-03:00
+srv_7781321e83c5,Freelancer (média de mercado),1015000,2024-01-05T12:39:00-03:00
+srv_f1fac6e7170d,Quantum Automação,1470000,2024-01-05T11:17:00-03:00
+srv_f1fac6e7170d,Órbita Digital,1810000,2024-01-05T11:19:00-03:00
+srv_f1fac6e7170d,Freelancer (média de mercado),1150000,2024-01-05T15:13:00-03:00
+srv_3713b4663da0,Quantum Automação,810000,2024-01-05T13:20:00-03:00
+srv_3713b4663da0,Órbita Digital,940000,2024-01-05T14:59:00-03:00
+srv_3713b4663da0,Freelancer (média de mercado),645000,2024-01-05T15:17:00-03:00
+srv_7eb162f14806,Quantum Automação,1725000,2024-01-05T14:43:00-03:00
+srv_7eb162f14806,Órbita Digital,2210000,2024-01-05T13:52:00-03:00
+srv_7eb162f14806,Freelancer (média de mercado),1210000,2024-01-05T16:51:00-03:00
+srv_d8e049de0217,Quantum Automação,635000,2024-01-05T10:18:00-03:00
+srv_d8e049de0217,Órbita Digital,925000,2024-01-05T10:22:00-03:00
+srv_d8e049de0217,Freelancer (média de mercado),565000,2024-01-05T15:16:00-03:00
+srv_ba3df7ff43b4,Quantum Automação,1250000,2024-01-05T11:12:00-03:00
+srv_ba3df7ff43b4,Órbita Digital,1560000,2024-01-05T12:59:00-03:00
+srv_ba3df7ff43b4,Freelancer (média de mercado),865000,2024-01-05T12:08:00-03:00
+srv_0d18ab95668c,Quantum Automação,1830000,2024-01-05T15:37:00-03:00
+srv_0d18ab95668c,Órbita Digital,2250000,2024-01-05T10:42:00-03:00
+srv_0d18ab95668c,Freelancer (média de mercado),1630000,2024-01-05T11:40:00-03:00
+srv_49e1cd138da0,Quantum Automação,610000,2024-01-05T10:26:00-03:00
+srv_49e1cd138da0,Órbita Digital,750000,2024-01-05T13:06:00-03:00
+srv_49e1cd138da0,Freelancer (média de mercado),490000,2024-01-05T11:00:00-03:00
+srv_7f7f6c0a07c0,Quantum Automação,685000,2024-04-05T11:26:00-03:00
+srv_7f7f6c0a07c0,Órbita Digital,785000,2024-04-05T13:30:00-03:00
+srv_7f7f6c0a07c0,Freelancer (média de mercado),470000,2024-04-05T16:18:00-03:00
+srv_4d560a3df4e7,Quantum Automação,720000,2024-04-05T15:03:00-03:00
+srv_4d560a3df4e7,Órbita Digital,1005000,2024-04-05T10:41:00-03:00
+srv_4d560a3df4e7,Freelancer (média de mercado),550000,2024-04-05T14:47:00-03:00
+srv_67f5ae02af5b,Quantum Automação,1865000,2024-04-05T10:58:00-03:00
+srv_67f5ae02af5b,Órbita Digital,2390000,2024-04-05T13:56:00-03:00
+srv_67f5ae02af5b,Freelancer (média de mercado),1425000,2024-04-05T10:53:00-03:00
+srv_2877f5d90f56,Quantum Automação,1035000,2024-04-05T13:11:00-03:00
+srv_2877f5d90f56,Órbita Digital,1425000,2024-04-05T16:59:00-03:00
+srv_2877f5d90f56,Freelancer (média de mercado),695000,2024-04-05T10:00:00-03:00
+srv_5716dc2e343a,Quantum Automação,875000,2024-04-05T14:06:00-03:00
+srv_5716dc2e343a,Órbita Digital,1230000,2024-04-05T12:18:00-03:00
+srv_5716dc2e343a,Freelancer (média de mercado),640000,2024-04-05T15:34:00-03:00
+srv_51beb80eb7e6,Quantum Automação,1355000,2024-04-05T11:54:00-03:00
+srv_51beb80eb7e6,Órbita Digital,1630000,2024-04-05T12:12:00-03:00
+srv_51beb80eb7e6,Freelancer (média de mercado),1065000,2024-04-05T12:10:00-03:00
+srv_c2baf0e02179,Quantum Automação,425000,2024-04-05T15:16:00-03:00
+srv_c2baf0e02179,Órbita Digital,515000,2024-04-05T10:47:00-03:00
+srv_c2baf0e02179,Freelancer (média de mercado),270000,2024-04-05T12:36:00-03:00
+srv_3de2885951b1,Quantum Automação,380000,2024-04-05T11:11:00-03:00
+srv_3de2885951b1,Órbita Digital,455000,2024-04-05T15:57:00-03:00
+srv_3de2885951b1,Freelancer (média de mercado),250000,2024-04-05T13:32:00-03:00
+srv_24108e9a3f77,Quantum Automação,2225000,2024-04-05T13:42:00-03:00
+srv_24108e9a3f77,Órbita Digital,2500000,2024-04-05T11:30:00-03:00
+srv_24108e9a3f77,Freelancer (média de mercado),1535000,2024-04-05T11:00:00-03:00
+srv_dd39d7936257,Quantum Automação,775000,2024-04-05T11:28:00-03:00
+srv_dd39d7936257,Órbita Digital,1055000,2024-04-05T12:19:00-03:00
+srv_dd39d7936257,Freelancer (média de mercado),600000,2024-04-05T14:00:00-03:00
+srv_e6fdd7afdd84,Quantum Automação,1460000,2024-04-05T12:44:00-03:00
+srv_e6fdd7afdd84,Órbita Digital,1735000,2024-04-05T15:07:00-03:00
+srv_e6fdd7afdd84,Freelancer (média de mercado),1080000,2024-04-05T11:25:00-03:00
+srv_500e15c0b89b,Quantum Automação,980000,2024-04-05T15:49:00-03:00
+srv_500e15c0b89b,Órbita Digital,1085000,2024-04-05T10:40:00-03:00
+srv_500e15c0b89b,Freelancer (média de mercado),775000,2024-04-05T12:23:00-03:00
+srv_7781321e83c5,Quantum Automação,1330000,2024-04-05T11:08:00-03:00
+srv_7781321e83c5,Órbita Digital,1565000,2024-04-05T13:47:00-03:00
+srv_7781321e83c5,Freelancer (média de mercado),1090000,2024-04-05T12:26:00-03:00
+srv_f1fac6e7170d,Quantum Automação,1555000,2024-04-05T13:48:00-03:00
+srv_f1fac6e7170d,Órbita Digital,1825000,2024-04-05T15:52:00-03:00
+srv_f1fac6e7170d,Freelancer (média de mercado),950000,2024-04-05T11:43:00-03:00
+srv_3713b4663da0,Quantum Automação,830000,2024-04-05T16:50:00-03:00
+srv_3713b4663da0,Órbita Digital,850000,2024-04-05T13:33:00-03:00
+srv_3713b4663da0,Freelancer (média de mercado),605000,2024-04-05T10:58:00-03:00
+srv_7eb162f14806,Quantum Automação,1855000,2024-04-05T10:53:00-03:00
+srv_7eb162f14806,Órbita Digital,2240000,2024-04-05T14:12:00-03:00
+srv_7eb162f14806,Freelancer (média de mercado),1335000,2024-04-05T11:10:00-03:00
+srv_d8e049de0217,Quantum Automação,670000,2024-04-05T14:28:00-03:00
+srv_d8e049de0217,Órbita Digital,755000,2024-04-05T11:45:00-03:00
+srv_d8e049de0217,Freelancer (média de mercado),505000,2024-04-05T10:57:00-03:00
+srv_ba3df7ff43b4,Quantum Automação,1205000,2024-04-05T16:03:00-03:00
+srv_ba3df7ff43b4,Órbita Digital,1440000,2024-04-05T14:26:00-03:00
+srv_ba3df7ff43b4,Freelancer (média de mercado),840000,2024-04-05T10:35:00-03:00
+srv_0d18ab95668c,Quantum Automação,2005000,2024-04-05T16:19:00-03:00
+srv_0d18ab95668c,Órbita Digital,2590000,2024-04-05T13:16:00-03:00
+srv_0d18ab95668c,Freelancer (média de mercado),1605000,2024-04-05T15:13:00-03:00
+srv_49e1cd138da0,Quantum Automação,665000,2024-04-05T10:27:00-03:00
+srv_49e1cd138da0,Órbita Digital,760000,2024-04-05T10:34:00-03:00
+srv_49e1cd138da0,Freelancer (média de mercado),550000,2024-04-05T10:59:00-03:00
+srv_7f7f6c0a07c0,Quantum Automação,630000,2024-07-05T12:26:00-03:00
+srv_7f7f6c0a07c0,Órbita Digital,700000,2024-07-05T11:49:00-03:00
+srv_7f7f6c0a07c0,Freelancer (média de mercado),475000,2024-07-05T15:41:00-03:00
+srv_4d560a3df4e7,Quantum Automação,835000,2024-07-05T12:57:00-03:00
+srv_4d560a3df4e7,Órbita Digital,890000,2024-07-05T16:58:00-03:00
+srv_4d560a3df4e7,Freelancer (média de mercado),620000,2024-07-05T13:05:00-03:00
+srv_67f5ae02af5b,Quantum Automação,1870000,2024-07-05T15:55:00-03:00
+srv_67f5ae02af5b,Órbita Digital,2205000,2024-07-05T15:55:00-03:00
+srv_67f5ae02af5b,Freelancer (média de mercado),1210000,2024-07-05T11:34:00-03:00
+srv_2877f5d90f56,Quantum Automação,1045000,2024-07-05T11:46:00-03:00
+srv_2877f5d90f56,Órbita Digital,1460000,2024-07-05T16:00:00-03:00
+srv_2877f5d90f56,Freelancer (média de mercado),835000,2024-07-05T12:29:00-03:00
+srv_5716dc2e343a,Quantum Automação,960000,2024-07-05T14:27:00-03:00
+srv_5716dc2e343a,Órbita Digital,1130000,2024-07-05T16:14:00-03:00
+srv_5716dc2e343a,Freelancer (média de mercado),595000,2024-07-05T12:09:00-03:00
+srv_51beb80eb7e6,Quantum Automação,1300000,2024-07-05T15:48:00-03:00
+srv_51beb80eb7e6,Órbita Digital,1485000,2024-07-05T16:42:00-03:00
+srv_51beb80eb7e6,Freelancer (média de mercado),940000,2024-07-05T16:59:00-03:00
+srv_c2baf0e02179,Quantum Automação,440000,2024-07-05T10:15:00-03:00
+srv_c2baf0e02179,Órbita Digital,455000,2024-07-05T10:38:00-03:00
+srv_c2baf0e02179,Freelancer (média de mercado),240000,2024-07-05T14:43:00-03:00
+srv_3de2885951b1,Quantum Automação,385000,2024-07-05T10:15:00-03:00
+srv_3de2885951b1,Órbita Digital,475000,2024-07-05T13:28:00-03:00
+srv_3de2885951b1,Freelancer (média de mercado),235000,2024-07-05T11:48:00-03:00
+srv_24108e9a3f77,Quantum Automação,2515000,2024-07-05T10:08:00-03:00
+srv_24108e9a3f77,Órbita Digital,2830000,2024-07-05T12:14:00-03:00
+srv_24108e9a3f77,Freelancer (média de mercado),1855000,2024-07-05T15:36:00-03:00
+srv_dd39d7936257,Quantum Automação,795000,2024-07-05T14:49:00-03:00
+srv_dd39d7936257,Órbita Digital,1045000,2024-07-05T12:15:00-03:00
+srv_dd39d7936257,Freelancer (média de mercado),545000,2024-07-05T11:42:00-03:00
+srv_e6fdd7afdd84,Quantum Automação,1565000,2024-07-05T13:19:00-03:00
+srv_e6fdd7afdd84,Órbita Digital,1775000,2024-07-05T14:37:00-03:00
+srv_e6fdd7afdd84,Freelancer (média de mercado),1260000,2024-07-05T11:40:00-03:00
+srv_500e15c0b89b,Quantum Automação,990000,2024-07-05T14:31:00-03:00
+srv_500e15c0b89b,Órbita Digital,1020000,2024-07-05T12:41:00-03:00
+srv_500e15c0b89b,Freelancer (média de mercado),720000,2024-07-05T16:33:00-03:00
+srv_7781321e83c5,Quantum Automação,1265000,2024-07-05T13:26:00-03:00
+srv_7781321e83c5,Órbita Digital,1445000,2024-07-05T13:11:00-03:00
+srv_7781321e83c5,Freelancer (média de mercado),1020000,2024-07-05T13:15:00-03:00
+srv_f1fac6e7170d,Quantum Automação,1620000,2024-07-05T12:54:00-03:00
+srv_f1fac6e7170d,Órbita Digital,1925000,2024-07-05T16:29:00-03:00
+srv_f1fac6e7170d,Freelancer (média de mercado),1235000,2024-07-05T14:26:00-03:00
+srv_3713b4663da0,Quantum Automação,875000,2024-07-05T14:33:00-03:00
+srv_3713b4663da0,Órbita Digital,875000,2024-07-05T11:16:00-03:00
+srv_3713b4663da0,Freelancer (média de mercado),505000,2024-07-05T15:05:00-03:00
+srv_7eb162f14806,Quantum Automação,2015000,2024-07-05T16:23:00-03:00
+srv_7eb162f14806,Órbita Digital,2000000,2024-07-05T15:53:00-03:00
+srv_7eb162f14806,Freelancer (média de mercado),1165000,2024-07-05T12:24:00-03:00
+srv_d8e049de0217,Quantum Automação,725000,2024-07-05T14:02:00-03:00
+srv_d8e049de0217,Órbita Digital,930000,2024-07-05T11:51:00-03:00
+srv_d8e049de0217,Freelancer (média de mercado),545000,2024-07-05T15:42:00-03:00
+srv_ba3df7ff43b4,Quantum Automação,1230000,2024-07-05T13:13:00-03:00
+srv_ba3df7ff43b4,Órbita Digital,1615000,2024-07-05T12:19:00-03:00
+srv_ba3df7ff43b4,Freelancer (média de mercado),1010000,2024-07-05T10:13:00-03:00
+srv_0d18ab95668c,Quantum Automação,2235000,2024-07-05T15:07:00-03:00
+srv_0d18ab95668c,Órbita Digital,2635000,2024-07-05T16:30:00-03:00
+srv_0d18ab95668c,Freelancer (média de mercado),1675000,2024-07-05T15:38:00-03:00
+srv_49e1cd138da0,Quantum Automação,690000,2024-07-05T13:58:00-03:00
+srv_49e1cd138da0,Órbita Digital,745000,2024-07-05T12:49:00-03:00
+srv_49e1cd138da0,Freelancer (média de mercado),435000,2024-07-05T13:34:00-03:00
+srv_7f7f6c0a07c0,Quantum Automação,660000,2024-10-04T12:16:00-03:00
+srv_7f7f6c0a07c0,Órbita Digital,745000,2024-10-04T13:29:00-03:00
+srv_7f7f6c0a07c0,Freelancer (média de mercado),385000,2024-10-04T15:30:00-03:00
+srv_4d560a3df4e7,Quantum Automação,810000,2024-10-04T12:58:00-03:00
+srv_4d560a3df4e7,Órbita Digital,860000,2024-10-04T12:26:00-03:00
+srv_4d560a3df4e7,Freelancer (média de mercado),455000,2024-10-04T16:14:00-03:00
+srv_67f5ae02af5b,Quantum Automação,1915000,2024-10-04T10:16:00-03:00
+srv_67f5ae02af5b,Órbita Digital,2235000,2024-10-04T14:37:00-03:00
+srv_67f5ae02af5b,Freelancer (média de mercado),1400000,2024-10-04T12:09:00-03:00
+srv_2877f5d90f56,Quantum Automação,1015000,2024-10-04T11:24:00-03:00
+srv_2877f5d90f56,Órbita Digital,1335000,2024-10-04T11:31:00-03:00
+srv_2877f5d90f56,Freelancer (média de mercado),785000,2024-10-04T15:21:00-03:00
+srv_5716dc2e343a,Quantum Automação,890000,2024-10-04T16:31:00-03:00
+srv_5716dc2e343a,Órbita Digital,1270000,2024-10-04T15:47:00-03:00
+srv_5716dc2e343a,Freelancer (média de mercado),665000,2024-10-04T11:46:00-03:00
+srv_51beb80eb7e6,Quantum Automação,1465000,2024-10-04T11:08:00-03:00
+srv_51beb80eb7e6,Órbita Digital,1765000,2024-10-04T13:11:00-03:00
+srv_51beb80eb7e6,Freelancer (média de mercado),1130000,2024-10-04T14:41:00-03:00
+srv_c2baf0e02179,Quantum Automação,455000,2024-10-04T14:02:00-03:00
+srv_c2baf0e02179,Órbita Digital,545000,2024-10-04T10:52:00-03:00
+srv_c2baf0e02179,Freelancer (média de mercado),310000,2024-10-04T16:00:00-03:00
+srv_3de2885951b1,Quantum Automação,365000,2024-10-04T16:40:00-03:00
+srv_3de2885951b1,Órbita Digital,420000,2024-10-04T15:09:00-03:00
+srv_3de2885951b1,Freelancer (média de mercado),220000,2024-10-04T14:29:00-03:00
+srv_24108e9a3f77,Quantum Automação,2300000,2024-10-04T14:40:00-03:00
+srv_24108e9a3f77,Órbita Digital,2985000,2024-10-04T14:58:00-03:00
+srv_24108e9a3f77,Freelancer (média de mercado),1670000,2024-10-04T13:01:00-03:00
+srv_dd39d7936257,Quantum Automação,750000,2024-10-04T14:26:00-03:00
+srv_dd39d7936257,Órbita Digital,885000,2024-10-04T14:46:00-03:00
+srv_dd39d7936257,Freelancer (média de mercado),545000,2024-10-04T12:01:00-03:00
+srv_e6fdd7afdd84,Quantum Automação,1575000,2024-10-04T15:43:00-03:00
+srv_e6fdd7afdd84,Órbita Digital,1875000,2024-10-04T11:06:00-03:00
+srv_e6fdd7afdd84,Freelancer (média de mercado),1295000,2024-10-04T14:09:00-03:00
+srv_500e15c0b89b,Quantum Automação,915000,2024-10-04T14:33:00-03:00
+srv_500e15c0b89b,Órbita Digital,1095000,2024-10-04T12:17:00-03:00
+srv_500e15c0b89b,Freelancer (média de mercado),760000,2024-10-04T10:23:00-03:00
+srv_7781321e83c5,Quantum Automação,1460000,2024-10-04T13:36:00-03:00
+srv_7781321e83c5,Órbita Digital,1500000,2024-10-04T15:14:00-03:00
+srv_7781321e83c5,Freelancer (média de mercado),875000,2024-10-04T16:54:00-03:00
+srv_f1fac6e7170d,Quantum Automação,1390000,2024-10-04T16:41:00-03:00
+srv_f1fac6e7170d,Órbita Digital,1975000,2024-10-04T10:25:00-03:00
+srv_f1fac6e7170d,Freelancer (média de mercado),1035000,2024-10-04T14:30:00-03:00
+srv_3713b4663da0,Quantum Automação,730000,2024-10-04T10:44:00-03:00
+srv_3713b4663da0,Órbita Digital,895000,2024-10-04T13:54:00-03:00
+srv_3713b4663da0,Freelancer (média de mercado),560000,2024-10-04T16:21:00-03:00
+srv_7eb162f14806,Quantum Automação,1900000,2024-10-04T16:06:00-03:00
+srv_7eb162f14806,Órbita Digital,2500000,2024-10-04T10:14:00-03:00
+srv_7eb162f14806,Freelancer (média de mercado),1190000,2024-10-04T16:44:00-03:00
+srv_d8e049de0217,Quantum Automação,765000,2024-10-04T13:17:00-03:00
+srv_d8e049de0217,Órbita Digital,755000,2024-10-04T10:43:00-03:00
+srv_d8e049de0217,Freelancer (média de mercado),585000,2024-10-04T14:36:00-03:00
+srv_ba3df7ff43b4,Quantum Automação,1270000,2024-10-04T11:59:00-03:00
+srv_ba3df7ff43b4,Órbita Digital,1625000,2024-10-04T10:13:00-03:00
+srv_ba3df7ff43b4,Freelancer (média de mercado),905000,2024-10-04T16:52:00-03:00
+srv_0d18ab95668c,Quantum Automação,2160000,2024-10-04T13:59:00-03:00
+srv_0d18ab95668c,Órbita Digital,2230000,2024-10-04T11:36:00-03:00
+srv_0d18ab95668c,Freelancer (média de mercado),1330000,2024-10-04T16:54:00-03:00
+srv_49e1cd138da0,Quantum Automação,655000,2024-10-04T14:21:00-03:00
+srv_49e1cd138da0,Órbita Digital,785000,2024-10-04T15:08:00-03:00
+srv_49e1cd138da0,Freelancer (média de mercado),525000,2024-10-04T15:46:00-03:00
+srv_7f7f6c0a07c0,Quantum Automação,590000,2025-01-03T15:22:00-03:00
+srv_7f7f6c0a07c0,Órbita Digital,695000,2025-01-03T13:14:00-03:00
+srv_7f7f6c0a07c0,Freelancer (média de mercado),520000,2025-01-03T12:38:00-03:00
+srv_4d560a3df4e7,Quantum Automação,820000,2025-01-03T14:25:00-03:00
+srv_4d560a3df4e7,Órbita Digital,1055000,2025-01-03T12:01:00-03:00
+srv_4d560a3df4e7,Freelancer (média de mercado),580000,2025-01-03T16:28:00-03:00
+srv_67f5ae02af5b,Quantum Automação,1840000,2025-01-03T12:35:00-03:00
+srv_67f5ae02af5b,Órbita Digital,2490000,2025-01-03T13:11:00-03:00
+srv_67f5ae02af5b,Freelancer (média de mercado),1395000,2025-01-03T15:24:00-03:00
+srv_2877f5d90f56,Quantum Automação,1000000,2025-01-03T14:18:00-03:00
+srv_2877f5d90f56,Órbita Digital,1430000,2025-01-03T15:04:00-03:00
+srv_2877f5d90f56,Freelancer (média de mercado),660000,2025-01-03T11:24:00-03:00
+srv_5716dc2e343a,Quantum Automação,990000,2025-01-03T15:09:00-03:00
+srv_5716dc2e343a,Órbita Digital,1220000,2025-01-03T12:23:00-03:00
+srv_5716dc2e343a,Freelancer (média de mercado),575000,2025-01-03T10:19:00-03:00
+srv_51beb80eb7e6,Quantum Automação,1380000,2025-01-03T16:17:00-03:00
+srv_51beb80eb7e6,Órbita Digital,1515000,2025-01-03T10:11:00-03:00
+srv_51beb80eb7e6,Freelancer (média de mercado),965000,2025-01-03T14:35:00-03:00
+srv_c2baf0e02179,Quantum Automação,420000,2025-01-03T10:01:00-03:00
+srv_c2baf0e02179,Órbita Digital,450000,2025-01-03T14:05:00-03:00
+srv_c2baf0e02179,Freelancer (média de mercado),310000,2025-01-03T16:20:00-03:00
+srv_3de2885951b1,Quantum Automação,410000,2025-01-03T10:18:00-03:00
+srv_3de2885951b1,Órbita Digital,450000,2025-01-03T16:05:00-03:00
+srv_3de2885951b1,Freelancer (média de mercado),290000,2025-01-03T14:57:00-03:00
+srv_24108e9a3f77,Quantum Automação,2640000,2025-01-03T11:36:00-03:00
+srv_24108e9a3f77,Órbita Digital,2910000,2025-01-03T15:24:00-03:00
+srv_24108e9a3f77,Freelancer (média de mercado),1490000,2025-01-03T12:19:00-03:00
+srv_dd39d7936257,Quantum Automação,805000,2025-01-03T11:04:00-03:00
+srv_dd39d7936257,Órbita Digital,935000,2025-01-03T12:26:00-03:00
+srv_dd39d7936257,Freelancer (média de mercado),555000,2025-01-03T16:04:00-03:00
+srv_e6fdd7afdd84,Quantum Automação,1550000,2025-01-03T11:46:00-03:00
+srv_e6fdd7afdd84,Órbita Digital,1995000,2025-01-03T14:39:00-03:00
+srv_e6fdd7afdd84,Freelancer (média de mercado),1005000,2025-01-03T10:08:00-03:00
+srv_500e15c0b89b,Quantum Automação,935000,2025-01-03T13:21:00-03:00
+srv_500e15c0b89b,Órbita Digital,1290000,2025-01-03T13:51:00-03:00
+srv_500e15c0b89b,Freelancer (média de mercado),785000,2025-01-03T13:21:00-03:00
+srv_7781321e83c5,Quantum Automação,1325000,2025-01-03T16:55:00-03:00
+srv_7781321e83c5,Órbita Digital,1695000,2025-01-03T14:08:00-03:00
+srv_7781321e83c5,Freelancer (média de mercado),885000,2025-01-03T14:44:00-03:00
+srv_f1fac6e7170d,Quantum Automação,1445000,2025-01-03T12:11:00-03:00
+srv_f1fac6e7170d,Órbita Digital,2095000,2025-01-03T12:18:00-03:00
+srv_f1fac6e7170d,Freelancer (média de mercado),1195000,2025-01-03T15:31:00-03:00
+srv_3713b4663da0,Quantum Automação,900000,2025-01-03T16:15:00-03:00
+srv_3713b4663da0,Órbita Digital,945000,2025-01-03T12:52:00-03:00
+srv_3713b4663da0,Freelancer (média de mercado),640000,2025-01-03T12:07:00-03:00
+srv_7eb162f14806,Quantum Automação,2065000,2025-01-03T11:37:00-03:00
+srv_7eb162f14806,Órbita Digital,2590000,2025-01-03T11:43:00-03:00
+srv_7eb162f14806,Freelancer (média de mercado),1480000,2025-01-03T10:46:00-03:00
+srv_d8e049de0217,Quantum Automação,710000,2025-01-03T15:13:00-03:00
+srv_d8e049de0217,Órbita Digital,855000,2025-01-03T12:53:00-03:00
+srv_d8e049de0217,Freelancer (média de mercado),545000,2025-01-03T16:54:00-03:00
+srv_ba3df7ff43b4,Quantum Automação,1325000,2025-01-03T13:43:00-03:00
+srv_ba3df7ff43b4,Órbita Digital,1510000,2025-01-03T15:19:00-03:00
+srv_ba3df7ff43b4,Freelancer (média de mercado),800000,2025-01-03T15:09:00-03:00
+srv_0d18ab95668c,Quantum Automação,2190000,2025-01-03T16:24:00-03:00
+srv_0d18ab95668c,Órbita Digital,2250000,2025-01-03T14:30:00-03:00
+srv_0d18ab95668c,Freelancer (média de mercado),1530000,2025-01-03T14:32:00-03:00
+srv_49e1cd138da0,Quantum Automação,740000,2025-01-03T16:44:00-03:00
+srv_49e1cd138da0,Órbita Digital,805000,2025-01-03T10:50:00-03:00
+srv_49e1cd138da0,Freelancer (média de mercado),565000,2025-01-03T15:57:00-03:00
+srv_7f7f6c0a07c0,Quantum Automação,700000,2025-04-04T14:40:00-03:00
+srv_7f7f6c0a07c0,Órbita Digital,880000,2025-04-04T10:49:00-03:00
+srv_7f7f6c0a07c0,Freelancer (média de mercado),420000,2025-04-04T15:22:00-03:00
+srv_4d560a3df4e7,Quantum Automação,730000,2025-04-04T14:02:00-03:00
+srv_4d560a3df4e7,Órbita Digital,970000,2025-04-04T15:43:00-03:00
+srv_4d560a3df4e7,Freelancer (média de mercado),590000,2025-04-04T16:21:00-03:00
+srv_67f5ae02af5b,Quantum Automação,2050000,2025-04-04T13:06:00-03:00
+srv_67f5ae02af5b,Órbita Digital,1970000,2025-04-04T12:14:00-03:00
+srv_67f5ae02af5b,Freelancer (média de mercado),1330000,2025-04-04T14:35:00-03:00
+srv_2877f5d90f56,Quantum Automação,1130000,2025-04-04T14:14:00-03:00
+srv_2877f5d90f56,Órbita Digital,1325000,2025-04-04T13:29:00-03:00
+srv_2877f5d90f56,Freelancer (média de mercado),865000,2025-04-04T14:44:00-03:00
+srv_5716dc2e343a,Quantum Automação,960000,2025-04-04T12:01:00-03:00
+srv_5716dc2e343a,Órbita Digital,1155000,2025-04-04T12:26:00-03:00
+srv_5716dc2e343a,Freelancer (média de mercado),785000,2025-04-04T10:07:00-03:00
+srv_51beb80eb7e6,Quantum Automação,1510000,2025-04-04T15:09:00-03:00
+srv_51beb80eb7e6,Órbita Digital,1640000,2025-04-04T12:29:00-03:00
+srv_51beb80eb7e6,Freelancer (média de mercado),1110000,2025-04-04T14:30:00-03:00
+srv_c2baf0e02179,Quantum Automação,410000,2025-04-04T10:28:00-03:00
+srv_c2baf0e02179,Órbita Digital,540000,2025-04-04T13:20:00-03:00
+srv_c2baf0e02179,Freelancer (média de mercado),255000,2025-04-04T10:51:00-03:00
+srv_3de2885951b1,Quantum Automação,400000,2025-04-04T10:54:00-03:00
+srv_3de2885951b1,Órbita Digital,445000,2025-04-04T10:43:00-03:00
+srv_3de2885951b1,Freelancer (média de mercado),300000,2025-04-04T15:15:00-03:00
+srv_24108e9a3f77,Quantum Automação,2430000,2025-04-04T14:10:00-03:00
+srv_24108e9a3f77,Órbita Digital,2800000,2025-04-04T13:29:00-03:00
+srv_24108e9a3f77,Freelancer (média de mercado),1550000,2025-04-04T13:40:00-03:00
+srv_dd39d7936257,Quantum Automação,800000,2025-04-04T15:42:00-03:00
+srv_dd39d7936257,Órbita Digital,1020000,2025-04-04T10:47:00-03:00
+srv_dd39d7936257,Freelancer (média de mercado),635000,2025-04-04T11:28:00-03:00
+srv_e6fdd7afdd84,Quantum Automação,1645000,2025-04-04T13:00:00-03:00
+srv_e6fdd7afdd84,Órbita Digital,2055000,2025-04-04T11:17:00-03:00
+srv_e6fdd7afdd84,Freelancer (média de mercado),1255000,2025-04-04T16:50:00-03:00
+srv_500e15c0b89b,Quantum Automação,895000,2025-04-04T10:51:00-03:00
+srv_500e15c0b89b,Órbita Digital,1310000,2025-04-04T11:23:00-03:00
+srv_500e15c0b89b,Freelancer (média de mercado),655000,2025-04-04T13:07:00-03:00
+srv_7781321e83c5,Quantum Automação,1295000,2025-04-04T16:31:00-03:00
+srv_7781321e83c5,Órbita Digital,1660000,2025-04-04T15:20:00-03:00
+srv_7781321e83c5,Freelancer (média de mercado),1000000,2025-04-04T14:25:00-03:00
+srv_f1fac6e7170d,Quantum Automação,1590000,2025-04-04T12:22:00-03:00
+srv_f1fac6e7170d,Órbita Digital,2060000,2025-04-04T14:11:00-03:00
+srv_f1fac6e7170d,Freelancer (média de mercado),1240000,2025-04-04T15:51:00-03:00
+srv_3713b4663da0,Quantum Automação,790000,2025-04-04T14:37:00-03:00
+srv_3713b4663da0,Órbita Digital,890000,2025-04-04T11:20:00-03:00
+srv_3713b4663da0,Freelancer (média de mercado),505000,2025-04-04T12:07:00-03:00
+srv_7eb162f14806,Quantum Automação,1790000,2025-04-04T15:09:00-03:00
+srv_7eb162f14806,Órbita Digital,2325000,2025-04-04T13:38:00-03:00
+srv_7eb162f14806,Freelancer (média de mercado),1180000,2025-04-04T13:27:00-03:00
+srv_d8e049de0217,Quantum Automação,680000,2025-04-04T15:34:00-03:00
+srv_d8e049de0217,Órbita Digital,925000,2025-04-04T15:59:00-03:00
+srv_d8e049de0217,Freelancer (média de mercado),610000,2025-04-04T14:10:00-03:00
+srv_ba3df7ff43b4,Quantum Automação,1255000,2025-04-04T11:11:00-03:00
+srv_ba3df7ff43b4,Órbita Digital,1450000,2025-04-04T13:39:00-03:00
+srv_ba3df7ff43b4,Freelancer (média de mercado),745000,2025-04-04T12:00:00-03:00
+srv_0d18ab95668c,Quantum Automação,2110000,2025-04-04T11:52:00-03:00
+srv_0d18ab95668c,Órbita Digital,2485000,2025-04-04T14:32:00-03:00
+srv_0d18ab95668c,Freelancer (média de mercado),1590000,2025-04-04T13:43:00-03:00
+srv_49e1cd138da0,Quantum Automação,685000,2025-04-04T15:53:00-03:00
+srv_49e1cd138da0,Órbita Digital,820000,2025-04-04T11:05:00-03:00
+srv_49e1cd138da0,Freelancer (média de mercado),500000,2025-04-04T16:48:00-03:00
+srv_7f7f6c0a07c0,Quantum Automação,625000,2025-07-04T10:17:00-03:00
+srv_7f7f6c0a07c0,Órbita Digital,745000,2025-07-04T12:10:00-03:00
+srv_7f7f6c0a07c0,Freelancer (média de mercado),520000,2025-07-04T14:47:00-03:00
+srv_4d560a3df4e7,Quantum Automação,840000,2025-07-04T13:35:00-03:00
+srv_4d560a3df4e7,Órbita Digital,965000,2025-07-04T14:07:00-03:00
+srv_4d560a3df4e7,Freelancer (média de mercado),515000,2025-07-04T14:52:00-03:00
+srv_67f5ae02af5b,Quantum Automação,2080000,2025-07-04T14:52:00-03:00
+srv_67f5ae02af5b,Órbita Digital,2435000,2025-07-04T16:46:00-03:00
+srv_67f5ae02af5b,Freelancer (média de mercado),1310000,2025-07-04T11:27:00-03:00
+srv_2877f5d90f56,Quantum Automação,1030000,2025-07-04T16:41:00-03:00
+srv_2877f5d90f56,Órbita Digital,1445000,2025-07-04T12:55:00-03:00
+srv_2877f5d90f56,Freelancer (média de mercado),945000,2025-07-04T13:16:00-03:00
+srv_5716dc2e343a,Quantum Automação,940000,2025-07-04T16:05:00-03:00
+srv_5716dc2e343a,Órbita Digital,1155000,2025-07-04T10:49:00-03:00
+srv_5716dc2e343a,Freelancer (média de mercado),770000,2025-07-04T11:51:00-03:00
+srv_51beb80eb7e6,Quantum Automação,1500000,2025-07-04T15:22:00-03:00
+srv_51beb80eb7e6,Órbita Digital,1890000,2025-07-04T14:40:00-03:00
+srv_51beb80eb7e6,Freelancer (média de mercado),985000,2025-07-04T14:08:00-03:00
+srv_c2baf0e02179,Quantum Automação,455000,2025-07-04T16:13:00-03:00
+srv_c2baf0e02179,Órbita Digital,560000,2025-07-04T14:22:00-03:00
+srv_c2baf0e02179,Freelancer (média de mercado),310000,2025-07-04T14:34:00-03:00
+srv_3de2885951b1,Quantum Automação,360000,2025-07-04T15:18:00-03:00
+srv_3de2885951b1,Órbita Digital,445000,2025-07-04T12:54:00-03:00
+srv_3de2885951b1,Freelancer (média de mercado),275000,2025-07-04T15:52:00-03:00
+srv_24108e9a3f77,Quantum Automação,2240000,2025-07-04T16:50:00-03:00
+srv_24108e9a3f77,Órbita Digital,2895000,2025-07-04T10:17:00-03:00
+srv_24108e9a3f77,Freelancer (média de mercado),1975000,2025-07-04T11:44:00-03:00
+srv_dd39d7936257,Quantum Automação,935000,2025-07-04T11:09:00-03:00
+srv_dd39d7936257,Órbita Digital,1105000,2025-07-04T16:15:00-03:00
+srv_dd39d7936257,Freelancer (média de mercado),675000,2025-07-04T15:25:00-03:00
+srv_e6fdd7afdd84,Quantum Automação,1630000,2025-07-04T14:40:00-03:00
+srv_e6fdd7afdd84,Órbita Digital,1855000,2025-07-04T13:24:00-03:00
+srv_e6fdd7afdd84,Freelancer (média de mercado),1140000,2025-07-04T15:50:00-03:00
+srv_500e15c0b89b,Quantum Automação,1080000,2025-07-04T10:25:00-03:00
+srv_500e15c0b89b,Órbita Digital,1215000,2025-07-04T12:44:00-03:00
+srv_500e15c0b89b,Freelancer (média de mercado),825000,2025-07-04T12:29:00-03:00
+srv_7781321e83c5,Quantum Automação,1505000,2025-07-04T12:37:00-03:00
+srv_7781321e83c5,Órbita Digital,1450000,2025-07-04T16:54:00-03:00
+srv_7781321e83c5,Freelancer (média de mercado),1060000,2025-07-04T15:29:00-03:00
+srv_f1fac6e7170d,Quantum Automação,1625000,2025-07-04T15:22:00-03:00
+srv_f1fac6e7170d,Órbita Digital,2090000,2025-07-04T16:34:00-03:00
+srv_f1fac6e7170d,Freelancer (média de mercado),1080000,2025-07-04T13:52:00-03:00
+srv_3713b4663da0,Quantum Automação,785000,2025-07-04T12:20:00-03:00
+srv_3713b4663da0,Órbita Digital,1100000,2025-07-04T12:35:00-03:00
+srv_3713b4663da0,Freelancer (média de mercado),610000,2025-07-04T14:54:00-03:00
+srv_7eb162f14806,Quantum Automação,1930000,2025-07-04T12:57:00-03:00
+srv_7eb162f14806,Órbita Digital,2455000,2025-07-04T10:02:00-03:00
+srv_7eb162f14806,Freelancer (média de mercado),1170000,2025-07-04T16:53:00-03:00
+srv_d8e049de0217,Quantum Automação,730000,2025-07-04T10:59:00-03:00
+srv_d8e049de0217,Órbita Digital,970000,2025-07-04T13:29:00-03:00
+srv_d8e049de0217,Freelancer (média de mercado),425000,2025-07-04T13:12:00-03:00
+srv_ba3df7ff43b4,Quantum Automação,1410000,2025-07-04T11:56:00-03:00
+srv_ba3df7ff43b4,Órbita Digital,1605000,2025-07-04T11:55:00-03:00
+srv_ba3df7ff43b4,Freelancer (média de mercado),1050000,2025-07-04T12:05:00-03:00
+srv_0d18ab95668c,Quantum Automação,2210000,2025-07-04T12:05:00-03:00
+srv_0d18ab95668c,Órbita Digital,2505000,2025-07-04T15:10:00-03:00
+srv_0d18ab95668c,Freelancer (média de mercado),1270000,2025-07-04T15:19:00-03:00
+srv_49e1cd138da0,Quantum Automação,725000,2025-07-04T16:14:00-03:00
+srv_49e1cd138da0,Órbita Digital,825000,2025-07-04T10:45:00-03:00
+srv_49e1cd138da0,Freelancer (média de mercado),420000,2025-07-04T11:30:00-03:00
+srv_7f7f6c0a07c0,Quantum Automação,610000,2025-10-03T14:14:00-03:00
+srv_7f7f6c0a07c0,Órbita Digital,815000,2025-10-03T13:00:00-03:00
+srv_7f7f6c0a07c0,Freelancer (média de mercado),390000,2025-10-03T12:52:00-03:00
+srv_4d560a3df4e7,Quantum Automação,740000,2025-10-03T16:27:00-03:00
+srv_4d560a3df4e7,Órbita Digital,1025000,2025-10-03T13:04:00-03:00
+srv_4d560a3df4e7,Freelancer (média de mercado),515000,2025-10-03T10:46:00-03:00
+srv_67f5ae02af5b,Quantum Automação,2030000,2025-10-03T10:20:00-03:00
+srv_67f5ae02af5b,Órbita Digital,2230000,2025-10-03T12:08:00-03:00
+srv_67f5ae02af5b,Freelancer (média de mercado),1295000,2025-10-03T16:48:00-03:00
+srv_2877f5d90f56,Quantum Automação,1225000,2025-10-03T15:43:00-03:00
+srv_2877f5d90f56,Órbita Digital,1245000,2025-10-03T14:36:00-03:00
+srv_2877f5d90f56,Freelancer (média de mercado),660000,2025-10-03T15:10:00-03:00
+srv_5716dc2e343a,Quantum Automação,965000,2025-10-03T15:13:00-03:00
+srv_5716dc2e343a,Órbita Digital,1225000,2025-10-03T11:58:00-03:00
+srv_5716dc2e343a,Freelancer (média de mercado),675000,2025-10-03T15:28:00-03:00
+srv_51beb80eb7e6,Quantum Automação,1555000,2025-10-03T10:57:00-03:00
+srv_51beb80eb7e6,Órbita Digital,1565000,2025-10-03T16:07:00-03:00
+srv_51beb80eb7e6,Freelancer (média de mercado),1060000,2025-10-03T13:22:00-03:00
+srv_c2baf0e02179,Quantum Automação,475000,2025-10-03T12:50:00-03:00
+srv_c2baf0e02179,Órbita Digital,475000,2025-10-03T12:41:00-03:00
+srv_c2baf0e02179,Freelancer (média de mercado),260000,2025-10-03T14:38:00-03:00
+srv_3de2885951b1,Quantum Automação,400000,2025-10-03T14:18:00-03:00
+srv_3de2885951b1,Órbita Digital,510000,2025-10-03T15:01:00-03:00
+srv_3de2885951b1,Freelancer (média de mercado),315000,2025-10-03T15:56:00-03:00
+srv_24108e9a3f77,Quantum Automação,2370000,2025-10-03T14:38:00-03:00
+srv_24108e9a3f77,Órbita Digital,3005000,2025-10-03T15:25:00-03:00
+srv_24108e9a3f77,Freelancer (média de mercado),1625000,2025-10-03T10:50:00-03:00
+srv_dd39d7936257,Quantum Automação,950000,2025-10-03T11:31:00-03:00
+srv_dd39d7936257,Órbita Digital,1030000,2025-10-03T11:31:00-03:00
+srv_dd39d7936257,Freelancer (média de mercado),655000,2025-10-03T10:33:00-03:00
+srv_e6fdd7afdd84,Quantum Automação,1785000,2025-10-03T10:23:00-03:00
+srv_e6fdd7afdd84,Órbita Digital,2225000,2025-10-03T11:24:00-03:00
+srv_e6fdd7afdd84,Freelancer (média de mercado),1330000,2025-10-03T14:26:00-03:00
+srv_500e15c0b89b,Quantum Automação,980000,2025-10-03T15:11:00-03:00
+srv_500e15c0b89b,Órbita Digital,1305000,2025-10-03T16:04:00-03:00
+srv_500e15c0b89b,Freelancer (média de mercado),590000,2025-10-03T10:00:00-03:00
+srv_7781321e83c5,Quantum Automação,1320000,2025-10-03T10:59:00-03:00
+srv_7781321e83c5,Órbita Digital,1490000,2025-10-03T16:25:00-03:00
+srv_7781321e83c5,Freelancer (média de mercado),990000,2025-10-03T15:45:00-03:00
+srv_f1fac6e7170d,Quantum Automação,1600000,2025-10-03T13:27:00-03:00
+srv_f1fac6e7170d,Órbita Digital,2035000,2025-10-03T10:40:00-03:00
+srv_f1fac6e7170d,Freelancer (média de mercado),1150000,2025-10-03T14:09:00-03:00
+srv_3713b4663da0,Quantum Automação,805000,2025-10-03T12:05:00-03:00
+srv_3713b4663da0,Órbita Digital,1025000,2025-10-03T11:51:00-03:00
+srv_3713b4663da0,Freelancer (média de mercado),525000,2025-10-03T12:25:00-03:00
+srv_7eb162f14806,Quantum Automação,1995000,2025-10-03T16:53:00-03:00
+srv_7eb162f14806,Órbita Digital,2465000,2025-10-03T15:04:00-03:00
+srv_7eb162f14806,Freelancer (média de mercado),1295000,2025-10-03T13:46:00-03:00
+srv_d8e049de0217,Quantum Automação,815000,2025-10-03T11:03:00-03:00
+srv_d8e049de0217,Órbita Digital,840000,2025-10-03T13:07:00-03:00
+srv_d8e049de0217,Freelancer (média de mercado),520000,2025-10-03T14:03:00-03:00
+srv_ba3df7ff43b4,Quantum Automação,1235000,2025-10-03T15:42:00-03:00
+srv_ba3df7ff43b4,Órbita Digital,1660000,2025-10-03T10:00:00-03:00
+srv_ba3df7ff43b4,Freelancer (média de mercado),985000,2025-10-03T15:00:00-03:00
+srv_0d18ab95668c,Quantum Automação,2010000,2025-10-03T12:33:00-03:00
+srv_0d18ab95668c,Órbita Digital,2635000,2025-10-03T16:46:00-03:00
+srv_0d18ab95668c,Freelancer (média de mercado),1400000,2025-10-03T12:08:00-03:00
+srv_49e1cd138da0,Quantum Automação,740000,2025-10-03T16:17:00-03:00
+srv_49e1cd138da0,Órbita Digital,900000,2025-10-03T10:49:00-03:00
+srv_49e1cd138da0,Freelancer (média de mercado),570000,2025-10-03T12:51:00-03:00
+srv_7f7f6c0a07c0,Quantum Automação,670000,2026-01-02T14:04:00-03:00
+srv_7f7f6c0a07c0,Órbita Digital,770000,2026-01-02T14:40:00-03:00
+srv_7f7f6c0a07c0,Freelancer (média de mercado),405000,2026-01-02T13:32:00-03:00
+srv_4d560a3df4e7,Quantum Automação,790000,2026-01-02T13:54:00-03:00
+srv_4d560a3df4e7,Órbita Digital,1000000,2026-01-02T12:10:00-03:00
+srv_4d560a3df4e7,Freelancer (média de mercado),525000,2026-01-02T10:57:00-03:00
+srv_67f5ae02af5b,Quantum Automação,1960000,2026-01-02T15:07:00-03:00
+srv_67f5ae02af5b,Órbita Digital,2170000,2026-01-02T14:00:00-03:00
+srv_67f5ae02af5b,Freelancer (média de mercado),1140000,2026-01-02T16:00:00-03:00
+srv_2877f5d90f56,Quantum Automação,1085000,2026-01-02T13:23:00-03:00
+srv_2877f5d90f56,Órbita Digital,1345000,2026-01-02T11:11:00-03:00
+srv_2877f5d90f56,Freelancer (média de mercado),945000,2026-01-02T16:02:00-03:00
+srv_5716dc2e343a,Quantum Automação,1000000,2026-01-02T15:47:00-03:00
+srv_5716dc2e343a,Órbita Digital,1250000,2026-01-02T11:20:00-03:00
+srv_5716dc2e343a,Freelancer (média de mercado),640000,2026-01-02T15:20:00-03:00
+srv_51beb80eb7e6,Quantum Automação,1390000,2026-01-02T10:36:00-03:00
+srv_51beb80eb7e6,Órbita Digital,1710000,2026-01-02T14:43:00-03:00
+srv_51beb80eb7e6,Freelancer (média de mercado),1190000,2026-01-02T11:14:00-03:00
+srv_c2baf0e02179,Quantum Automação,465000,2026-01-02T10:25:00-03:00
+srv_c2baf0e02179,Órbita Digital,470000,2026-01-02T13:55:00-03:00
+srv_c2baf0e02179,Freelancer (média de mercado),285000,2026-01-02T16:19:00-03:00
+srv_3de2885951b1,Quantum Automação,380000,2026-01-02T14:29:00-03:00
+srv_3de2885951b1,Órbita Digital,420000,2026-01-02T11:18:00-03:00
+srv_3de2885951b1,Freelancer (média de mercado),290000,2026-01-02T12:47:00-03:00
+srv_24108e9a3f77,Quantum Automação,2565000,2026-01-02T13:23:00-03:00
+srv_24108e9a3f77,Órbita Digital,3100000,2026-01-02T13:49:00-03:00
+srv_24108e9a3f77,Freelancer (média de mercado),1960000,2026-01-02T15:57:00-03:00
+srv_dd39d7936257,Quantum Automação,895000,2026-01-02T16:15:00-03:00
+srv_dd39d7936257,Órbita Digital,975000,2026-01-02T13:01:00-03:00
+srv_dd39d7936257,Freelancer (média de mercado),565000,2026-01-02T12:40:00-03:00
+srv_e6fdd7afdd84,Quantum Automação,1790000,2026-01-02T10:21:00-03:00
+srv_e6fdd7afdd84,Órbita Digital,1755000,2026-01-02T15:24:00-03:00
+srv_e6fdd7afdd84,Freelancer (média de mercado),1340000,2026-01-02T15:19:00-03:00
+srv_500e15c0b89b,Quantum Automação,935000,2026-01-02T14:15:00-03:00
+srv_500e15c0b89b,Órbita Digital,1210000,2026-01-02T10:09:00-03:00
+srv_500e15c0b89b,Freelancer (média de mercado),785000,2026-01-02T10:02:00-03:00
+srv_7781321e83c5,Quantum Automação,1535000,2026-01-02T16:33:00-03:00
+srv_7781321e83c5,Órbita Digital,1665000,2026-01-02T12:29:00-03:00
+srv_7781321e83c5,Freelancer (média de mercado),1175000,2026-01-02T10:37:00-03:00
+srv_f1fac6e7170d,Quantum Automação,1480000,2026-01-02T11:40:00-03:00
+srv_f1fac6e7170d,Órbita Digital,2120000,2026-01-02T10:37:00-03:00
+srv_f1fac6e7170d,Freelancer (média de mercado),1175000,2026-01-02T13:42:00-03:00
+srv_3713b4663da0,Quantum Automação,940000,2026-01-02T11:18:00-03:00
+srv_3713b4663da0,Órbita Digital,970000,2026-01-02T12:59:00-03:00
+srv_3713b4663da0,Freelancer (média de mercado),675000,2026-01-02T15:53:00-03:00
+srv_7eb162f14806,Quantum Automação,2080000,2026-01-02T12:28:00-03:00
+srv_7eb162f14806,Órbita Digital,2255000,2026-01-02T10:12:00-03:00
+srv_7eb162f14806,Freelancer (média de mercado),1220000,2026-01-02T16:37:00-03:00
+srv_d8e049de0217,Quantum Automação,690000,2026-01-02T10:10:00-03:00
+srv_d8e049de0217,Órbita Digital,895000,2026-01-02T12:26:00-03:00
+srv_d8e049de0217,Freelancer (média de mercado),460000,2026-01-02T12:49:00-03:00
+srv_ba3df7ff43b4,Quantum Automação,1225000,2026-01-02T12:29:00-03:00
+srv_ba3df7ff43b4,Órbita Digital,1480000,2026-01-02T10:05:00-03:00
+srv_ba3df7ff43b4,Freelancer (média de mercado),810000,2026-01-02T15:19:00-03:00
+srv_0d18ab95668c,Quantum Automação,2340000,2026-01-02T15:38:00-03:00
+srv_0d18ab95668c,Órbita Digital,2335000,2026-01-02T16:54:00-03:00
+srv_0d18ab95668c,Freelancer (média de mercado),1455000,2026-01-02T10:45:00-03:00
+srv_49e1cd138da0,Quantum Automação,670000,2026-01-02T12:25:00-03:00
+srv_49e1cd138da0,Órbita Digital,860000,2026-01-02T15:19:00-03:00
+srv_49e1cd138da0,Freelancer (média de mercado),460000,2026-01-02T11:01:00-03:00
+srv_7f7f6c0a07c0,Quantum Automação,750000,2026-04-03T16:28:00-03:00
+srv_7f7f6c0a07c0,Órbita Digital,840000,2026-04-03T14:15:00-03:00
+srv_7f7f6c0a07c0,Freelancer (média de mercado),415000,2026-04-03T10:51:00-03:00
+srv_4d560a3df4e7,Quantum Automação,875000,2026-04-03T10:00:00-03:00
+srv_4d560a3df4e7,Órbita Digital,880000,2026-04-03T16:14:00-03:00
+srv_4d560a3df4e7,Freelancer (média de mercado),505000,2026-04-03T16:25:00-03:00
+srv_67f5ae02af5b,Quantum Automação,1900000,2026-04-03T15:41:00-03:00
+srv_67f5ae02af5b,Órbita Digital,2105000,2026-04-03T14:16:00-03:00
+srv_67f5ae02af5b,Freelancer (média de mercado),1600000,2026-04-03T10:01:00-03:00
+srv_2877f5d90f56,Quantum Automação,1280000,2026-04-03T11:57:00-03:00
+srv_2877f5d90f56,Órbita Digital,1455000,2026-04-03T16:08:00-03:00
+srv_2877f5d90f56,Freelancer (média de mercado),700000,2026-04-03T16:53:00-03:00
+srv_5716dc2e343a,Quantum Automação,1065000,2026-04-03T10:02:00-03:00
+srv_5716dc2e343a,Órbita Digital,1350000,2026-04-03T10:10:00-03:00
+srv_5716dc2e343a,Freelancer (média de mercado),825000,2026-04-03T13:52:00-03:00
+srv_51beb80eb7e6,Quantum Automação,1545000,2026-04-03T13:01:00-03:00
+srv_51beb80eb7e6,Órbita Digital,1730000,2026-04-03T13:11:00-03:00
+srv_51beb80eb7e6,Freelancer (média de mercado),990000,2026-04-03T11:17:00-03:00
+srv_c2baf0e02179,Quantum Automação,420000,2026-04-03T11:02:00-03:00
+srv_c2baf0e02179,Órbita Digital,550000,2026-04-03T14:15:00-03:00
+srv_c2baf0e02179,Freelancer (média de mercado),330000,2026-04-03T13:26:00-03:00
+srv_3de2885951b1,Quantum Automação,435000,2026-04-03T13:03:00-03:00
+srv_3de2885951b1,Órbita Digital,435000,2026-04-03T13:08:00-03:00
+srv_3de2885951b1,Freelancer (média de mercado),275000,2026-04-03T15:56:00-03:00
+srv_24108e9a3f77,Quantum Automação,2690000,2026-04-03T11:40:00-03:00
+srv_24108e9a3f77,Órbita Digital,3460000,2026-04-03T14:50:00-03:00
+srv_24108e9a3f77,Freelancer (média de mercado),1480000,2026-04-03T13:50:00-03:00
+srv_dd39d7936257,Quantum Automação,935000,2026-04-03T13:34:00-03:00
+srv_dd39d7936257,Órbita Digital,1165000,2026-04-03T12:58:00-03:00
+srv_dd39d7936257,Freelancer (média de mercado),650000,2026-04-03T12:24:00-03:00
+srv_e6fdd7afdd84,Quantum Automação,1605000,2026-04-03T10:20:00-03:00
+srv_e6fdd7afdd84,Órbita Digital,2095000,2026-04-03T10:57:00-03:00
+srv_e6fdd7afdd84,Freelancer (média de mercado),1335000,2026-04-03T12:03:00-03:00
+srv_500e15c0b89b,Quantum Automação,1100000,2026-04-03T13:33:00-03:00
+srv_500e15c0b89b,Órbita Digital,1205000,2026-04-03T14:14:00-03:00
+srv_500e15c0b89b,Freelancer (média de mercado),865000,2026-04-03T10:15:00-03:00
+srv_7781321e83c5,Quantum Automação,1470000,2026-04-03T12:34:00-03:00
+srv_7781321e83c5,Órbita Digital,1865000,2026-04-03T15:03:00-03:00
+srv_7781321e83c5,Freelancer (média de mercado),1110000,2026-04-03T11:36:00-03:00
+srv_f1fac6e7170d,Quantum Automação,1755000,2026-04-03T16:24:00-03:00
+srv_f1fac6e7170d,Órbita Digital,1905000,2026-04-03T16:54:00-03:00
+srv_f1fac6e7170d,Freelancer (média de mercado),1020000,2026-04-03T11:37:00-03:00
+srv_3713b4663da0,Quantum Automação,830000,2026-04-03T15:44:00-03:00
+srv_3713b4663da0,Órbita Digital,1010000,2026-04-03T14:01:00-03:00
+srv_3713b4663da0,Freelancer (média de mercado),660000,2026-04-03T12:36:00-03:00
+srv_7eb162f14806,Quantum Automação,2030000,2026-04-03T14:12:00-03:00
+srv_7eb162f14806,Órbita Digital,2640000,2026-04-03T16:56:00-03:00
+srv_7eb162f14806,Freelancer (média de mercado),1670000,2026-04-03T14:19:00-03:00
+srv_d8e049de0217,Quantum Automação,705000,2026-04-03T10:05:00-03:00
+srv_d8e049de0217,Órbita Digital,810000,2026-04-03T14:14:00-03:00
+srv_d8e049de0217,Freelancer (média de mercado),445000,2026-04-03T13:00:00-03:00
+srv_ba3df7ff43b4,Quantum Automação,1270000,2026-04-03T14:12:00-03:00
+srv_ba3df7ff43b4,Órbita Digital,1725000,2026-04-03T12:45:00-03:00
+srv_ba3df7ff43b4,Freelancer (média de mercado),825000,2026-04-03T16:54:00-03:00
+srv_0d18ab95668c,Quantum Automação,2385000,2026-04-03T10:01:00-03:00
+srv_0d18ab95668c,Órbita Digital,2435000,2026-04-03T15:58:00-03:00
+srv_0d18ab95668c,Freelancer (média de mercado),1365000,2026-04-03T10:54:00-03:00
+srv_49e1cd138da0,Quantum Automação,720000,2026-04-03T12:04:00-03:00
+srv_49e1cd138da0,Órbita Digital,840000,2026-04-03T15:25:00-03:00
+srv_49e1cd138da0,Freelancer (média de mercado),525000,2026-04-03T12:19:00-03:00
+srv_7f7f6c0a07c0,Quantum Automação,665000,2026-07-03T11:46:00-03:00
+srv_7f7f6c0a07c0,Órbita Digital,935000,2026-07-03T16:40:00-03:00
+srv_7f7f6c0a07c0,Freelancer (média de mercado),575000,2026-07-03T15:20:00-03:00
+srv_4d560a3df4e7,Quantum Automação,775000,2026-07-03T14:44:00-03:00
+srv_4d560a3df4e7,Órbita Digital,1110000,2026-07-03T14:50:00-03:00
+srv_4d560a3df4e7,Freelancer (média de mercado),560000,2026-07-03T15:37:00-03:00
+srv_67f5ae02af5b,Quantum Automação,2100000,2026-07-03T13:19:00-03:00
+srv_67f5ae02af5b,Órbita Digital,2530000,2026-07-03T12:08:00-03:00
+srv_67f5ae02af5b,Freelancer (média de mercado),1235000,2026-07-03T10:44:00-03:00
+srv_2877f5d90f56,Quantum Automação,1285000,2026-07-03T13:54:00-03:00
+srv_2877f5d90f56,Órbita Digital,1600000,2026-07-03T14:02:00-03:00
+srv_2877f5d90f56,Freelancer (média de mercado),735000,2026-07-03T12:58:00-03:00
+srv_5716dc2e343a,Quantum Automação,1080000,2026-07-03T14:14:00-03:00
+srv_5716dc2e343a,Órbita Digital,1270000,2026-07-03T10:59:00-03:00
+srv_5716dc2e343a,Freelancer (média de mercado),720000,2026-07-03T12:47:00-03:00
+srv_51beb80eb7e6,Quantum Automação,1360000,2026-07-03T12:20:00-03:00
+srv_51beb80eb7e6,Órbita Digital,1650000,2026-07-03T10:52:00-03:00
+srv_51beb80eb7e6,Freelancer (média de mercado),1140000,2026-07-03T15:46:00-03:00
+srv_c2baf0e02179,Quantum Automação,485000,2026-07-03T13:00:00-03:00
+srv_c2baf0e02179,Órbita Digital,510000,2026-07-03T11:44:00-03:00
+srv_c2baf0e02179,Freelancer (média de mercado),265000,2026-07-03T12:50:00-03:00
+srv_3de2885951b1,Quantum Automação,370000,2026-07-03T10:03:00-03:00
+srv_3de2885951b1,Órbita Digital,475000,2026-07-03T15:26:00-03:00
+srv_3de2885951b1,Freelancer (média de mercado),340000,2026-07-03T13:31:00-03:00
+srv_24108e9a3f77,Quantum Automação,2765000,2026-07-03T12:34:00-03:00
+srv_24108e9a3f77,Órbita Digital,2995000,2026-07-03T16:30:00-03:00
+srv_24108e9a3f77,Freelancer (média de mercado),2010000,2026-07-03T14:41:00-03:00
+srv_dd39d7936257,Quantum Automação,955000,2026-07-03T11:10:00-03:00
+srv_dd39d7936257,Órbita Digital,1085000,2026-07-03T16:54:00-03:00
+srv_dd39d7936257,Freelancer (média de mercado),530000,2026-07-03T10:20:00-03:00
+srv_e6fdd7afdd84,Quantum Automação,1620000,2026-07-03T10:04:00-03:00
+srv_e6fdd7afdd84,Órbita Digital,1980000,2026-07-03T13:10:00-03:00
+srv_e6fdd7afdd84,Freelancer (média de mercado),1315000,2026-07-03T14:57:00-03:00
+srv_500e15c0b89b,Quantum Automação,1150000,2026-07-03T12:38:00-03:00
+srv_500e15c0b89b,Órbita Digital,1425000,2026-07-03T13:45:00-03:00
+srv_500e15c0b89b,Freelancer (média de mercado),615000,2026-07-03T15:10:00-03:00
+srv_7781321e83c5,Quantum Automação,1470000,2026-07-03T13:10:00-03:00
+srv_7781321e83c5,Órbita Digital,1540000,2026-07-03T12:13:00-03:00
+srv_7781321e83c5,Freelancer (média de mercado),1200000,2026-07-03T13:44:00-03:00
+srv_f1fac6e7170d,Quantum Automação,1670000,2026-07-03T15:34:00-03:00
+srv_f1fac6e7170d,Órbita Digital,1875000,2026-07-03T12:19:00-03:00
+srv_f1fac6e7170d,Freelancer (média de mercado),1060000,2026-07-03T10:25:00-03:00
+srv_3713b4663da0,Quantum Automação,885000,2026-07-03T16:31:00-03:00
+srv_3713b4663da0,Órbita Digital,960000,2026-07-03T12:00:00-03:00
+srv_3713b4663da0,Freelancer (média de mercado),605000,2026-07-03T12:52:00-03:00
+srv_7eb162f14806,Quantum Automação,2095000,2026-07-03T14:30:00-03:00
+srv_7eb162f14806,Órbita Digital,2260000,2026-07-03T10:13:00-03:00
+srv_7eb162f14806,Freelancer (média de mercado),1265000,2026-07-03T12:05:00-03:00
+srv_d8e049de0217,Quantum Automação,765000,2026-07-03T10:19:00-03:00
+srv_d8e049de0217,Órbita Digital,1000000,2026-07-03T13:31:00-03:00
+srv_d8e049de0217,Freelancer (média de mercado),625000,2026-07-03T12:05:00-03:00
+srv_ba3df7ff43b4,Quantum Automação,1370000,2026-07-03T13:11:00-03:00
+srv_ba3df7ff43b4,Órbita Digital,1560000,2026-07-03T13:23:00-03:00
+srv_ba3df7ff43b4,Freelancer (média de mercado),835000,2026-07-03T10:16:00-03:00
+srv_0d18ab95668c,Quantum Automação,2210000,2026-07-03T12:14:00-03:00
+srv_0d18ab95668c,Órbita Digital,2950000,2026-07-03T14:03:00-03:00
+srv_0d18ab95668c,Freelancer (média de mercado),1385000,2026-07-03T15:42:00-03:00
+srv_49e1cd138da0,Quantum Automação,665000,2026-07-03T15:22:00-03:00
+srv_49e1cd138da0,Órbita Digital,950000,2026-07-03T13:48:00-03:00
+srv_49e1cd138da0,Freelancer (média de mercado),530000,2026-07-03T14:03:00-03:00
